@@ -1,13 +1,26 @@
-from model.Character import Character
+from vk_api.keyboard import VkKeyboard
 from random import choice
-def get_character_by_id(user_id):
-	try:
-		return Character().get(vk_id=user_id)
-	except:
-		Character(
-			vk_id=user_id,
-			name = "Крыса"
-			).save()			
+import interface
+
+def send_some_msg(vk_session, user_id, inter, chat_id=None):
+
+	if (chat_id == None):
+		post = {"user_id": user_id, "random_id": 0}
+	else:
+		post = {"chat_id": chat_id, "random_id": 0}
+
+	post["message"] = inter.get('msg')
+
+	if inter.get('key') == "cls_keyboard":
+		post["keyboard"] = VkKeyboard.get_empty_keyboard()
+	elif inter.get('key'):
+		post["keyboard"] = inter.get('key').get_keyboard()
+
+	if (inter.get('photo') is not None):
+		post["attachment"] = inter.get('photo')
+	post["disable_mentions"] = 1
+
+	return vk_session.method("messages.send", post)
 
 
 def card_generation() -> list:

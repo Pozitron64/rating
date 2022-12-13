@@ -84,9 +84,10 @@ def user_work_menu():
 	return keyboard
 
 
-def user_rat_modify_menu(user_id):
+
+def user_rat_modify_menu(user):
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	if bd_function.select("points", "vk_id", user_id, "Character")[0]:
+	if user.points > 0:
 		keyboard.add_button(label="+3 хп",
 							color=VkKeyboardColor.POSITIVE)
 		keyboard.add_button(label="+1 атака",
@@ -298,9 +299,9 @@ def chat_work_menu():
 	return keyboard
 
 
-def chat_rat_modify_menu(user_id):
+def chat_rat_modify_menu(user):
 	keyboard = VkKeyboard(one_time=False, inline=True)
-	if bd_function.select("points", "vk_id", user_id, "Character")[0]:
+	if user.points > 0:
 		keyboard.add_button(label="+3 хп",
 							color=VkKeyboardColor.POSITIVE)
 		keyboard.add_button(label="+1 атака",

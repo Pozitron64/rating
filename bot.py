@@ -3,10 +3,14 @@ import datetime
 from vk_api import VkApi
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 
+import handler
+import utils
 import config
 
+from objects.User import User
 
 class Vk_bot:
+
 
 	def __init__(self):
 		GROUP_ID = config.group_id_test
@@ -18,14 +22,24 @@ class Vk_bot:
 
 	def run(self):
 		while (True):
-			try:
+			# try:
 				for event in self.longpoll.listen():
 					if event.type == VkBotEventType.MESSAGE_NEW:
+						msg = event.message.get("text")
+						if "[club217584897|@public217584897] " in msg:
+							msg = msg[33:]
+						user = User(event.message.get("from_id"))
+						handler.my_rat(self.vk_session,user.user,msg,event.chat_id)
+						handler.my_hole(self.vk_session,user.user,msg,event.chat_id)
+						handler.street(self.vk_session,user.user,msg,event.chat_id)
+						handler.food_serch(self.vk_session,user.user,msg,event.chat_id)
+						
+			# except Exception as e:
+			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")
+			# 	my_fail.write(f"{datetime.datetime.now()} - {e}\n")
+			# 	my_fail.close()
+			# 	# send_some_msg(self.vk_session, 222429122,
+			# 	# 				  f"Чел там пизда - {e}", None, 4)
 
-						pass
-			except Exception as e:
-				my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")
-				my_fail.write(f"{datetime.datetime.now()} - {e}\n")
-				my_fail.close()
-				all.send_some_msg(self.vk_session, 222429122,
-								  f"Чел там пизда - {e}", None, 4)
+	
+	

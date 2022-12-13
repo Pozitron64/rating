@@ -1,9 +1,11 @@
 from peewee import *
 
-from model.BaseModel import BaseModel
+from model.BaseModel import BaseModel, conn
+
+
 
 class Character(BaseModel):
-	vk_id = IntegerField(primary_key=False, column_name='vk_id')
+	vk_id = IntegerField(primary_key=True, column_name='vk_id')
 	name = TextField(column_name='name')
 	lvl = IntegerField(column_name='lvl')
 	premium = TextField(column_name='premium')
@@ -15,16 +17,19 @@ class Character(BaseModel):
 	energy_max = IntegerField(column_name='energy_max')
 	status = TextField(column_name='status')
 	points = IntegerField(column_name='points')
-	evolve_damage = IntegerField(column_name='evolve')
-	evolve_health = IntegerField(column_name='evolve')
-	evolve_energy = IntegerField(column_name='evolve')
+	evolve_damage = IntegerField(column_name='evolve_damage')
+	evolve_health = IntegerField(column_name='evolve_health')
+	evolve_energy = IntegerField(column_name='evolve_energy')
 	required = TextField(column_name='required')
-	work_start = DateTimeField(column_name='work_start')
 	xp = IntegerField(column_name='xp')
 	bet = IntegerField(column_name='bet')
 	photo_id = IntegerField(column_name='photo_id')
 	number_lose = IntegerField(column_name='number_lose')
 	number_win = IntegerField(column_name='number_win')
 
+
 	class Meta:
 		table_name = "Character"
+
+# if __name__ =="__main__":
+# 	conn.create_tables([Character])

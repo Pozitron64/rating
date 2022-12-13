@@ -11,6 +11,7 @@ vkToken_test = "vk1.a.J_EYu90y2TGGSdzGqY2UVfdEsjOfUAbM98aHRBLM7-2TiOmQIum6okVKE7
 group_id_test = "217584897"
 
 
+
 album_for_messages = "290686848"
 
 points_per_lvl = 2
@@ -22,3 +23,5 @@ work_time_in_min2 = 120
 work_time_in_min3 = 480
 payment = 100
 evolve_cost = 200
+
+price_fight = 50

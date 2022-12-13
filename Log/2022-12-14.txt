@@ -1,0 +1,4 @@
+2022-12-14 01:24:23.369420 - 'User' object has no attribute 'status'
+2022-12-14 01:25:06.310040 - 'User' object has no attribute 'status'
+2022-12-14 01:25:21.594065 - 'User' object has no attribute 'status'
+2022-12-14 01:25:55.810236 - 'function' object is not subscriptable

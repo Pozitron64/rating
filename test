@@ -1,0 +1,8 @@
+from objects.User import User
+vk_id = 2
+user = User(vk_id)
+print(user.user.name)
+user.user.name ="Loh"
+print(user.user.name)
+user.user.save()
+# print(bj)
