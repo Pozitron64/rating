@@ -54,20 +54,28 @@ def food_search(user,chat_id):
 	return out
 
 
-def blackjack(user,chat_id,bj):
 
-	dealer_sum =bj.dealer_sum
-	dealer_check_A =bj.dealer_check_A if bj.dealer_sum +bj.dealer_check_A else 0
 
-	player_sum =bj.player_sum
-	player_check_A =bj.player_check_A if bj.player_sum +bj.player_check_A else 0
+def blackjack(bj):
+
+	dealer_sum =bj.bj.dealer_sum
+	dealer_check_A =bj.bj.dealer_check_A if bj.bj.dealer_sum +bj.bj.dealer_check_A else 0
+
+	player_sum =bj.bj.player_sum
+	player_check_A =bj.bj.player_check_A if bj.bj.player_sum +bj.bj.player_check_A else 0
 	
 	st = f"Карты дилера ({dealer_sum+dealer_check_A}): \n"
-	st += f"{bj.dealer_card} \n \n "
+	st += f"{bj.bj.dealer_card} \n \n "
 	st += f"Ваши карты ({player_sum+player_check_A}): \n"
-	st += f"{bj.player_card} \n"
+	st += f"{bj.bj.player_card} \n \n"
 	
 	msg = st
+	return msg
+	
+
+def blackjack_show(user,chat_id,bj):
+
+	msg = blackjack(bj)
 	key = keyboard.black_jack_play() if (chat_id == None) else None
 	photo= None
 
@@ -105,8 +113,34 @@ def fight_wrong(user,chat_id):
 	return out	
 
 
-def win(user,chat_id):
-	msg = f'Ты победил! &#128524\n + {interface_money(user)}'
+def wrong_game_not_started(user,chat_id):
+	msg = 'Игра еще не начата\n'
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out
+
+
+def wrong_game_already_started(user,chat_id):
+	msg = 'игра уже идет\n'
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out
+
+
+def winbj(user,chat_id,bj):
+	msg = blackjack(user,chat_id,bj) + f'Блэк Джек &#128526;\n' 
 	key = None
 	photo= None
 
@@ -118,8 +152,8 @@ def win(user,chat_id):
 	return out	
 
 
-def winbj(user,chat_id):
-	msg = f'Блэк Джек &#128526;\n + {interface_money(user)}'
+def win_blackjack(user,chat_id,bj):
+	msg = blackjack(bj) + win(user) 
 	key = None
 	photo= None
 
@@ -131,30 +165,44 @@ def winbj(user,chat_id):
 	return out	
 
 
-def draw(user,chat_id):
+def loss_blackjeck(user,chat_id,bj):
+	msg = blackjack(bj) + loss(user) 
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out	
+
+def draw_blackjack(user,chat_id,bj):
+	msg = blackjack(bj) + draw(user) 
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out	
+
+
+def win(user,chat_id=None):
+	msg = f'Ты победил! +{user.bet}&#128524; \n ' + interface_money(user)
+	return msg
+
+
+def draw(user,chat_id=None):
 	msg = f'Ничья &#128533; \n + {interface_money(user)}'
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
+	return msg
 
 
-def loss(user,chat_id):
+def loss(user,chat_id=None):
 	msg = f'Ты проиграл! &#128577;\n + {interface_money(user)}'
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
+	return msg
 
 def interface_name(user):
 	return f"🐀 Имя крысы: {user.name}\n"
@@ -176,9 +224,8 @@ def interface_premium(user):
 	return f"{'&#9989; Премиум аккаунт ' if user.premium == 'admin' else '&#10060; Обычный работяга'}\n"
 
 
-
 def interface_money(user):
-	return f"🧀 Хавчик: {user.money}\n"
+	return f"🧀 Хавчик: {user.user.money}\n"
 
 
 def interface_damage(user):

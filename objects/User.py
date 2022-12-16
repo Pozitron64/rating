@@ -48,4 +48,4 @@ class User():
 			self.save()
 			return money
 		else:
-			raise Exception("деняг нет")
+			raise Exception('деняг нет')

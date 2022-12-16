@@ -5,35 +5,45 @@ from math import ceil
 
 class BlackJack:
 	def __init__(self, user:User,bet=0) -> None:
+		self.status_chek(user)
 		user_id = user.user.vk_id
 		self.user = user
+		self.user.user.bet = bet
+		self.user.save()
 		try:
 			self.bj = self.get_bj_by_id(user_id)
 		except:
-			BJ().create(
-				vk_id = user_id,
-				player_sum = 0,
-				player_card = "",
-				dealer_sum = 0 ,
-				dealer_card = "",
-				player_check_A = 0 ,
-				dealer_check_A = 0,
-				bet = bet,
-				count_card = 0
-				)
-			self.bj = self.get_bj_by_id(user_id)
-		
+			raise Exception('игра еще не начата')
+
 
 	def start(self):
+		user_id = self.user.user.vk_id
+		bet = self.bj.bet
+		
+		if self.get_bj_by_id(user_id):
+			raise Exception('игра уже идет')
+		else:
+			BJ().create(
+					vk_id = user_id,
+					player_sum = 0,
+					player_card = "",
+					dealer_sum = 0 ,
+					dealer_card = "",
+					player_check_A = 0 ,
+					dealer_check_A = 0,
+					bet = bet,
+					count_card = 0
+					)
+			self.bj = self.get_bj_by_id(user_id)
 		try:
 			self.user.take_money(self.bj.bet)
 			self.player_take_card()
 			self.player_take_card()
 			self.dealer_take_card()
-		except Exception as e:
-			return "У вас нет столько хавчика"
+		except Exception as exception:
+			if exception.args[0] == 'деняг нет':
+				raise Exception('у вас нет столько хавчика')
 
-		
 
 	def get_bj_by_id(self,user_id):
 		return BJ().get(vk_id=user_id)
@@ -41,14 +51,13 @@ class BlackJack:
 
 	def player_take_card (self):
 			new_card=card_generation()
-			print(type(new_card[1]),type(self.bj.player_sum))
 			self.bj.player_card = self.bj.player_card + new_card[0]
 			self.bj.player_sum = self.bj.player_sum + new_card[1]
 			self.bj.count_card = self.bj.count_card + 1
 			if new_card[1]==1:
 				self.bj.player_check_A=10
-				self.save
-			self.save
+				self.save()
+			self.save()
 
 
 	def dealer_take_card (self):
@@ -127,6 +136,13 @@ class BlackJack:
 					return "loss" 
 		else:
 			return "loss"
+
+
+	def status_chek(self,user):
+		if user.user.status in ('fight'):
+			raise Exception('Крыса дерется')
+		if user.user.status in ('nsme_setup'):
+			raise Exception('Крыса меняет имя')
 
 	def delete_model(self):
 		self.bj.delete_instance()
