@@ -4,7 +4,7 @@ from utils import card_generation
 from math import ceil
 
 class BlackJack:
-	def __init__(self, user:User,bet=0) -> None:
+	def __init__(self, user:User ,bet=0) -> None:
 		self.status_chek(user)
 		user_id = user.user.vk_id
 		self.user = user
@@ -13,17 +13,10 @@ class BlackJack:
 		try:
 			self.bj = self.get_bj_by_id(user_id)
 		except:
-			raise Exception('игра еще не начата')
-
-
-	def start(self):
-		user_id = self.user.user.vk_id
-		bet = self.bj.bet
-		
-		if self.get_bj_by_id(user_id):
-			raise Exception('игра уже идет')
-		else:
-			BJ().create(
+			if bet == 0:
+				raise Exception('игра еще не начата')
+			else:
+				BJ().create(
 					vk_id = user_id,
 					player_sum = 0,
 					player_card = "",
@@ -35,6 +28,14 @@ class BlackJack:
 					count_card = 0
 					)
 			self.bj = self.get_bj_by_id(user_id)
+
+
+	def start(self):
+		user_id = self.user.user.vk_id
+		
+		if self.get_bj_by_id(user_id).player_card != "":
+			raise Exception('игра уже идет')
+		
 		try:
 			self.user.take_money(self.bj.bet)
 			self.player_take_card()
@@ -146,7 +147,6 @@ class BlackJack:
 
 	def delete_model(self):
 		self.bj.delete_instance()
-		print("удалил")
 
 
 

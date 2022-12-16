@@ -69,7 +69,7 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 	msg = msg.split()
 	if len(msg)==3:
 		if msg[0]+msg[1] in ('блэкджек','блэкджэк','блекджек','блекджек'):
-			# try:	
+			try:	
 				bj= BlackJack(user,msg[2])
 				bj.start()
 				if bj.win_chek() == "BJ":
@@ -77,13 +77,13 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 					bj.delete_model()
 					return
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_show(user.user,chat_id,bj),chat_id)
-			# except Exception as exception:
-			# 	if ('крыса дерется') in exception.args:
-			# 		utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-			# 	if ('крыса меняет имя') in exception.args:
-			# 		utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-			# 	if ('игра уже идет') in exception.args:
-			# 		utils.send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_aready_start(user,chat_id),chat_id)
+			except Exception as exception:
+				if ('крыса дерется') in exception.args:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+				if ('крыса меняет имя') in exception.args:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+				if ('игра уже идет') in exception.args:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
 
 
 	elif msg[0] in ('еще','ещё','еше'):
