@@ -36,7 +36,7 @@ def card_generation() -> list:
 		value = 1
 	card += choice(suits)
 	card += "] "
-	out = [card, value]
+	out = [card, int(value)]
 	return out
 
 

@@ -5,7 +5,6 @@ class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
 		self.user = self.get_character_by_id(user_id)
-		pass
 
 
 	def get_character_by_id(self,user_id):
@@ -38,4 +37,15 @@ class User():
 			return Character().get(vk_id=user_id)
 
 	def save(self):
-		self.user().save()
+		self.user.save()
+
+	def play_roullete(self,bet,outcome):
+		pass
+
+	def take_money(self,money):
+		if self.user.money > money:
+			self.user.money =self.user.money - money
+			self.save()
+			return money
+		else:
+			raise Exception("деняг нет")

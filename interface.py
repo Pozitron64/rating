@@ -16,7 +16,7 @@ def rat(user,chat_id):
 
 
 def hole(user,chat_id):
-	msg = 'Вы у себя дома, чем займетесь?'
+	msg = 'Вы у себя дома, чем займетесь?\n'
 	key = keyboard.chat_my_rat_menu() if (chat_id == None) else keyboard.chat_my_rat_menu()
 	photo= f'photo-{config.group_id}_{457239028}_eea58abbd82cc85434'
 
@@ -29,7 +29,7 @@ def hole(user,chat_id):
 
 
 def street(user,chat_id):
-	msg = 'Куда пойдем?'
+	msg = 'Куда пойдем?\n'
 	key = keyboard.user_main_menu if (chat_id == None) else keyboard.chat_main_menu()
 	photo= None
 
@@ -42,8 +42,8 @@ def street(user,chat_id):
 
 
 def food_search(user,chat_id):
-	msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?'
-	key = keyboard.user_taverna_menu if (chat_id == None) else keyboard.chat_taverna_menu()
+	msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?\n'
+	key = keyboard.user_taverna_menu() if (chat_id == None) else keyboard.chat_taverna_menu()
 	photo= None
 
 	out ={
@@ -54,8 +54,33 @@ def food_search(user,chat_id):
 	return out
 
 
+def blackjack(user,chat_id,bj):
+
+	dealer_sum =bj.dealer_sum
+	dealer_check_A =bj.dealer_check_A if bj.dealer_sum +bj.dealer_check_A else 0
+
+	player_sum =bj.player_sum
+	player_check_A =bj.player_check_A if bj.player_sum +bj.player_check_A else 0
+	
+	st = f"Карты дилера ({dealer_sum+dealer_check_A}): \n"
+	st += f"{bj.dealer_card} \n \n "
+	st += f"Ваши карты ({player_sum+player_check_A}): \n"
+	st += f"{bj.player_card} \n"
+	
+	msg = st
+	key = keyboard.black_jack_play() if (chat_id == None) else None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out
+	
+
 def name_setup_wrong(user,chat_id):
-	msg = 'Для начала заверши смену имени 😕'
+	msg = 'Для начала заверши смену имени 😕\n'
 	key = None
 	photo= None
 
@@ -68,7 +93,7 @@ def name_setup_wrong(user,chat_id):
 
 
 def fight_wrong(user,chat_id):
-	msg = 'Ты находишься в драке, сосредоточься на битве💪🏻'
+	msg = 'Ты находишься в драке, сосредоточься на битве💪🏻\n'
 	key = None
 	photo= None
 
@@ -79,6 +104,57 @@ def fight_wrong(user,chat_id):
 	}
 	return out	
 
+
+def win(user,chat_id):
+	msg = f'Ты победил! &#128524\n + {interface_money(user)}'
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out	
+
+
+def winbj(user,chat_id):
+	msg = f'Блэк Джек &#128526;\n + {interface_money(user)}'
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out	
+
+
+def draw(user,chat_id):
+	msg = f'Ничья &#128533; \n + {interface_money(user)}'
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out	
+
+
+def loss(user,chat_id):
+	msg = f'Ты проиграл! &#128577;\n + {interface_money(user)}'
+	key = None
+	photo= None
+
+	out ={
+		'msg' : msg,
+		'key' : key,
+		'photo': photo,
+	}
+	return out	
 
 def interface_name(user):
 	return f"🐀 Имя крысы: {user.name}\n"

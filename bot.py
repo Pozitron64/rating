@@ -33,6 +33,7 @@ class Vk_bot:
 						handler.my_hole(self.vk_session,user.user,msg,event.chat_id)
 						handler.street(self.vk_session,user.user,msg,event.chat_id)
 						handler.food_serch(self.vk_session,user.user,msg,event.chat_id)
+						handler.blackjeck(self.vk_session,user,msg,event.chat_id)
 						
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")

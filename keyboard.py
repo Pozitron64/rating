@@ -176,7 +176,7 @@ def black_jack_start(bet):
 	return keyboard
 
 
-def black_jack_play(bet):
+def black_jack_play():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label=f"еще", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label=f"пас", color=VkKeyboardColor.NEGATIVE)
