@@ -162,6 +162,3 @@ class BlackJack:
 	def delete_model(self):
 		self.bj.delete_instance()
 
-
-
-				
