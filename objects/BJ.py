@@ -5,10 +5,10 @@ from math import ceil
 
 class BlackJack:
 	def __init__(self, user:User ,bet=0) -> None:
-		self.status_chek(user)
+		self.status_check(user)
 		user_id = user.user.vk_id
 		self.user = user
-	
+
 		self.user.save()
 		try:
 			self.bj = self.get_bj_by_id(user_id)
@@ -120,7 +120,7 @@ class BlackJack:
 		if self.bust_check()=='BJ':
 			return 'BJ'
 		elif self.bust_check():
-			if self.bj.dealer_sum > 21:	
+			if self.bj.dealer_sum > 21:
 					return 'win'
 			elif self.bj.dealer_sum + self.bj.dealer_check_A <=21:
 				if self.bj.player_check_A +self.bj.player_sum<=21:
@@ -149,11 +149,11 @@ class BlackJack:
 					return 'draw'
 				elif self.bj.player_sum  < self.bj.dealer_sum:
 					return 'loss'
-		else: 
-			return 'loss'		
+		else:
+			return 'loss'
 
 
-	def status_chek(self,user):
+	def status_check(self,user):
 		if user.user.status in ('fight'):
 			raise Exception('крыса дерется')
 		if user.user.status in ('name_setup'):

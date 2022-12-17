@@ -2,9 +2,9 @@ from peewee import *
 
 from model.BaseModel import BaseModel
 
-class Fight(BaseModel):
-	vk_id1 = IntegerField(primary_key=False, column_name='vk_id1')
-	vk_id2 = IntegerField(primary_key=False, column_name='vk_id2')
+class Fight_model(BaseModel):
+	vk_id1 = IntegerField(primary_key=True, column_name='vk_id1')
+	vk_id2 = IntegerField(column_name='vk_id2')
 	number_round = IntegerField(column_name='number_round')
 	attack1 = TextField(column_name='attack1')
 	attack2 = TextField(column_name='attack2')
@@ -24,5 +24,7 @@ class Fight(BaseModel):
 	damage_friendly2 = IntegerField(column_name='damage_friendly2')
 	energy_friendly1 = IntegerField(column_name='energy_friendly1')
 	energy_friendly2 = IntegerField(column_name='energy_friendly2')
+	
+	
 	class Meta:
-		table_name = "Fight"
+		table_name = "Fight_model"
