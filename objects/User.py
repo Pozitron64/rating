@@ -39,8 +39,10 @@ class User():
 	def save(self):
 		self.user.save()
 
-	def play_roullete(self,bet,outcome):
-		pass
+	def bet_change(self,bet):
+		if bet > 0:
+			self.user.bet = bet
+		self.save()
 
 	def take_money(self,money):
 		if self.user.money > money:

@@ -87,7 +87,7 @@ def user_work_menu():
 
 def user_rat_modify_menu(user):
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	if user.points > 0:
+	if user.user.points > 0:
 		keyboard.add_button(label="+3 хп",
 							color=VkKeyboardColor.POSITIVE)
 		keyboard.add_button(label="+1 атака",

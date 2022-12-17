@@ -9,43 +9,63 @@ from objects.BJ import BlackJack
 
 def my_rat(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('мой крысюк', "моя крыса"):
-		if user.status in ("wait","work"):
-			utils.send_some_msg(vk_session,user.vk_id,interface.rat(user,chat_id),chat_id)
+		if user.user.status in ("wait","work"):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
 		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
 	
 
 
 def my_hole(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'моя нора':
-		if user.status in ("wait","work"):
-				utils.send_some_msg(vk_session,user.vk_id,interface.hole(user,chat_id),chat_id)
+		if user.user.status in ("wait","work"):
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
 		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
 	
 
 def street(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('выйти', 'на улицу'):
-		if user.status in ("wait","work"):
-			utils.send_some_msg(vk_session,user.vk_id,interface.street(user,chat_id),chat_id)
+		if user.user.status in ("wait","work"):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
 		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
 
 
 def food_serch(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('поиск еды'):
-		if user.status in ("wait","work"):
-			utils.send_some_msg(vk_session,user.vk_id,interface.food_search(user,chat_id),chat_id)
+		if user.user.status in ("wait","work"):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.food_search(user,chat_id),chat_id)
 		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+
+
+def casino_menu(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('казино'):
+		if user.user.status in ("wait","work"):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.casino_menu(user,chat_id),chat_id)
+		elif event_message.lower() in ('name_setup'):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+		elif event_message.lower() in ('fight'):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	
+
+def evolve_menu(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('казино'):
+		if user.user.status in ("wait","work"):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.evolve_menu(user,chat_id),chat_id)
+		elif event_message.lower() in ('name_setup'):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+		elif event_message.lower() in ('fight'):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
 	
 
 # def roulette(vk_session, user, event_message, chat_id=None):
@@ -64,6 +84,23 @@ def food_serch(vk_session, user, event_message, chat_id=None):
 # 			utils.send_some_msg(vk_session,user.vk_id,interface.roullete_wrong(user,chat_id),chat_id)
 
 
+def bet_change(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	msg = msg.split()
+	if len(msg)==2:
+		if msg[0] == 'ставка':
+			if msg[1] == 'x2':
+				user.bet_change(user.user.bet*2)
+			elif msg[1] == 'x0.5':
+				user.bet_change(user.user.bet//2)
+			elif msg[1] == '+1':
+				user.bet_change(user.user.bet + 1)
+			elif utils.is_int(msg[1]):
+				user.bet_change(int(msg[1]))
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
+
+
+
 def blackjeck(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg = msg.split()
@@ -73,52 +110,40 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 				bj= BlackJack(user,msg[2])
 				bj.start()
 				if bj.win_chek() == "BJ":
-					utils.send_some_msg(vk_session,user.user.vk_id,interface.winbj(user,chat_id),chat_id)
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.winbj(user,chat_id,bj),chat_id)
 					bj.delete_model()
 					return
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_show(user.user,chat_id,bj),chat_id)
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_show(user,chat_id,bj),chat_id)
 			except Exception as exception:
-				if ('крыса дерется') in exception.args:
-					utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-				if ('крыса меняет имя') in exception.args:
-					utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-				if ('игра уже идет') in exception.args:
-					utils.send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
+				utils.exceptions(vk_session,user,chat_id,exception)
 
 
 	elif msg[0] in ('еще','ещё','еше'):
 		try:
 			bj = BlackJack(user)
 			bj.player_take_card()
-			if bj.win_chek() == 'loss':
+			if not bj.bust_check():
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_blackjeck(user,chat_id,bj),chat_id)
 				bj.delete_model()
 				return				
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_show(user,chat_id,bj),chat_id)
 		except Exception as exception:
-			if 'крыса дерется' in exception.args:
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-			if ('крыса меняет имя') in exception.args :
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-			if ('игра еще не начата') in exception.args:
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
+			utils.exceptions(vk_session,user,chat_id,exception)
+			
 
 	elif msg[0] in ('пас','стоп','хватит'):
 		try:
 			bj = BlackJack(user)
-			if bj.end_game() == "win":
+			result= bj.end_game()
+			if result == "win":
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.win_blackjack(user,chat_id,bj),chat_id)
-			if bj.end_game() == "draw":
+			if result == "draw":
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.draw_blackjack(user,chat_id,bj),chat_id)
-			if bj.end_game() == "loss":
+			if result == "loss":
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_blackjeck(user,chat_id,bj),chat_id)
 			bj.delete_model()
 		except Exception as exception:
-			if 'крыса дерется' in exception.args:
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-			if ('крыса меняет имя') in exception.args :
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-			if ('игра еще не начата') in exception.args:
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
+			utils.exceptions(vk_session,user,chat_id,exception)
+			
 				
 

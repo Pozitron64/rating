@@ -40,3 +40,20 @@ def card_generation() -> list:
 	return out
 
 
+def is_int(s):
+    try:
+        int(s)
+        return True
+    except ValueError:
+        return False
+
+
+def exceptions(vk_session,user,chat_id,exception):
+	if ('крыса дерется') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	if ('крыса меняет имя') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+	if ('игра уже идет') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
+	if ('игра еще не начата') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)

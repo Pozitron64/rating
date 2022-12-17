@@ -8,7 +8,7 @@ class BlackJack:
 		self.status_chek(user)
 		user_id = user.user.vk_id
 		self.user = user
-		self.user.user.bet = bet
+	
 		self.user.save()
 		try:
 			self.bj = self.get_bj_by_id(user_id)
@@ -35,7 +35,9 @@ class BlackJack:
 		
 		if self.get_bj_by_id(user_id).player_card != "":
 			raise Exception('игра уже идет')
-		
+
+		self.user.user.bet = self.bj.bet
+
 		try:
 			self.user.take_money(self.bj.bet)
 			self.player_take_card()
@@ -77,20 +79,15 @@ class BlackJack:
 
 	def end_game(self):
 		while True:	
-				if self.bj.dealer_sum + self.bj.dealer_check_A < 21:
-						if self.bj.dealer_sum + self.bj.dealer_check_A < 17:
-								self.dealer_take_card()
-						elif self.bj.dealer_sum < 17:
-								self.dealer_take_card()
-						else:
-								break
-				# elif self.bj.dealer_sum < 21:
-				# 		if self.bj.dealer_sum < 17:
-				# 				black_jeck.take_card(user_id, "dealer")
-				# 		else:
-				# 				break
+			if self.bj.dealer_sum + self.bj.dealer_check_A < 21:
+				if self.bj.dealer_sum + self.bj.dealer_check_A < 17:
+					self.dealer_take_card()
+				elif self.bj.dealer_sum + self.bj.dealer_check_A >21 and self.bj.dealer_sum<17:
+					self.dealer_take_card()
 				else:
-						break
+					break
+			else:
+				break
 
 		if self.win_chek() == "win":
 			self.user.user.money = self.user.user.money + self.bj.bet*2
@@ -109,41 +106,58 @@ class BlackJack:
 
 
 	def bust_check(self):
-		if self.bj.player_sum + self.bj.player_check_A*10 == 21 and self.bj.count_card == 2:
+		if self.bj.player_sum + self.bj.player_check_A == 21 and self.bj.count_card == 2:
 			return "BJ"
-		if self.bj.player_sum  + self.bj.player_check_A*10 < 21:
+		if self.bj.player_sum  + self.bj.player_check_A <= 21:
 			return True
-		if self.bj.player_sum < 21:
+		if self.bj.player_sum <= 21:
 			return True
 		else: 
 			return False
 
 
 	def win_chek(self):
-		if self.bust_check()=="BJ":
-			return "BJ"
+		if self.bust_check()=='BJ':
+			return 'BJ'
 		elif self.bust_check():
-			if self.bj.dealer_sum >21:	
-					return "win" 
-			if self.bj.dealer_sum == self.bj.player_sum:	
-					return "draw"
-			elif self.bj.dealer_sum == self.bj.player_sum + self.bj.player_check_A and self.bj.player_sum + self.bj.player_check_A<=21:
-					return "draw"
-			elif self.bj.dealer_sum < self.bj.player_sum:	
-					return "win"		
-			elif self.bj.dealer_sum < self.bj.player_sum + self.bj.player_check_A and self.bj.player_sum + self.bj.player_check_A<=21:
-					return "win"
-			else:
-					return "loss" 
-		else:
-			return "loss"
+			if self.bj.dealer_sum > 21:	
+					return 'win'
+			elif self.bj.dealer_sum + self.bj.dealer_check_A <=21:
+				if self.bj.player_check_A +self.bj.player_sum<=21:
+					if self.bj.player_check_A +self.bj.player_sum > self.bj.dealer_sum + self.bj.dealer_check_A:
+						return 'win'
+					elif self.bj.player_check_A +self.bj.player_sum == self.bj.dealer_sum + self.bj.dealer_check_A:
+						return 'draw'
+					elif self.bj.player_check_A +self.bj.player_sum < self.bj.dealer_sum + self.bj.dealer_check_A:
+						return 'loss'
+				elif self.bj.player_sum  > self.bj.dealer_sum + self.bj.dealer_check_A:
+					return 'win'
+				elif self.bj.player_sum  == self.bj.dealer_sum + self.bj.dealer_check_A:
+					return 'draw'
+				elif self.bj.player_sum  < self.bj.dealer_sum + self.bj.dealer_check_A:
+					return 'draw'
+			elif self.bj.player_check_A +self.bj.player_sum<=21:
+				if self.bj.player_check_A +self.bj.player_sum > self.bj.dealer_sum:
+						return 'win'
+				elif self.bj.player_check_A +self.bj.player_sum == self.bj.dealer_sum:
+						return 'draw'
+				elif self.bj.player_check_A +self.bj.player_sum < self.bj.dealer_sum:
+						return 'loss'
+				elif self.bj.player_sum  > self.bj.dealer_sum:
+					return 'win'
+				elif self.bj.player_sum  == self.bj.dealer_sum:
+					return 'draw'
+				elif self.bj.player_sum  < self.bj.dealer_sum:
+					return 'loss'
+		else: 
+			return 'loss'		
 
 
 	def status_chek(self,user):
 		if user.user.status in ('fight'):
-			raise Exception('Крыса дерется')
-		if user.user.status in ('nsme_setup'):
-			raise Exception('Крыса меняет имя')
+			raise Exception('крыса дерется')
+		if user.user.status in ('name_setup'):
+			raise Exception('крыса меняет имя')
 
 	def delete_model(self):
 		self.bj.delete_instance()

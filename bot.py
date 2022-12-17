@@ -29,11 +29,13 @@ class Vk_bot:
 						if "[club217584897|@public217584897] " in msg:
 							msg = msg[33:]
 						user = User(event.message.get("from_id"))
-						handler.my_rat(self.vk_session,user.user,msg,event.chat_id)
-						handler.my_hole(self.vk_session,user.user,msg,event.chat_id)
-						handler.street(self.vk_session,user.user,msg,event.chat_id)
-						handler.food_serch(self.vk_session,user.user,msg,event.chat_id)
+						handler.my_rat(self.vk_session,user,msg,event.chat_id)
+						handler.my_hole(self.vk_session,user,msg,event.chat_id)
+						handler.street(self.vk_session,user,msg,event.chat_id)
+						handler.food_serch(self.vk_session,user,msg,event.chat_id)
+						handler.casino_menu(self.vk_session,user,msg,event.chat_id)
 						handler.blackjeck(self.vk_session,user,msg,event.chat_id)
+						handler.bet_change(self.vk_session,user,msg,event.chat_id)
 						
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")

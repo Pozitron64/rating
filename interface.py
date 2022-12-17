@@ -2,241 +2,291 @@ import math
 import keyboard
 import config
 
-def rat(user,chat_id):
-	msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
-	key = keyboard.user_rat_modify_menu(user) if (chat_id == None) else keyboard.chat_rat_modify_menu(user)
-	photo= f'photo-{config.group_id}_{user.photo_id}_eea58abbd82cc85434'
 
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
+def rat(user, chat_id):
+    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
+        user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
+    key = keyboard.user_rat_modify_menu(user) if (
+        chat_id == None) else keyboard.chat_rat_modify_menu(user)
+    photo = f'photo-{config.group_id}_{user.user.photo_id}_eea58abbd82cc85434'
 
-
-def hole(user,chat_id):
-	msg = 'Вы у себя дома, чем займетесь?\n'
-	key = keyboard.chat_my_rat_menu() if (chat_id == None) else keyboard.chat_my_rat_menu()
-	photo= f'photo-{config.group_id}_{457239028}_eea58abbd82cc85434'
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
-def street(user,chat_id):
-	msg = 'Куда пойдем?\n'
-	key = keyboard.user_main_menu if (chat_id == None) else keyboard.chat_main_menu()
-	photo= None
+def hole(user, chat_id):
+    msg = 'Вы у себя дома, чем займетесь?\n'
+    key = keyboard.user_my_rat_menu() if (
+        chat_id == None) else keyboard.chat_my_rat_menu()
+    photo = f'photo-{config.group_id}_{457239028}_eea58abbd82cc85434'
 
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
-
-
-def food_search(user,chat_id):
-	msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?\n'
-	key = keyboard.user_taverna_menu() if (chat_id == None) else keyboard.chat_taverna_menu()
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
+def street(user, chat_id):
+    msg = 'Куда пойдем?\n'
+    key = keyboard.user_main_menu() if (
+        chat_id == None) else keyboard.chat_main_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def food_search(user, chat_id):
+    msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?\n'
+    key = keyboard.user_taverna_menu() if (
+        chat_id == None) else keyboard.chat_taverna_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def evolve_menu(user, chat_id):
+    msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе."'
+    key = keyboard.user_evolve_menu if not chat_id else keyboard.chat_evolve_menu
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def casino_menu(user, chat_id):
+    msg = 'Сыграем?\n'
+    key = keyboard.casino() if not chat_id else 0
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
 def blackjack(bj):
+    dealer_sum = bj.bj.dealer_sum
+    dealer_check_A = bj.bj.dealer_check_A if bj.bj.dealer_sum + \
+        bj.bj.dealer_check_A <= 21 else 0
+    player_sum = bj.bj.player_sum
+    player_check_A = bj.bj.player_check_A if bj.bj.player_sum + \
+        bj.bj.player_check_A <= 21 else 0
 
-	dealer_sum =bj.bj.dealer_sum
-	dealer_check_A =bj.bj.dealer_check_A if bj.bj.dealer_sum +bj.bj.dealer_check_A else 0
+    st = f"Карты дилера ({dealer_sum+dealer_check_A}): \n"
+    st += f"{bj.bj.dealer_card} \n \n "
+    st += f"Ваши карты ({player_sum+player_check_A}): \n" if not player_check_A else f"Ваши карты ({player_sum}/{player_sum+player_check_A}): \n"
+    st += f"{bj.bj.player_card} \n \n"
 
-	player_sum =bj.bj.player_sum
-	player_check_A =bj.bj.player_check_A if bj.bj.player_sum +bj.bj.player_check_A else 0
-	
-	st = f"Карты дилера ({dealer_sum+dealer_check_A}): \n"
-	st += f"{bj.bj.dealer_card} \n \n "
-	st += f"Ваши карты ({player_sum+player_check_A}): \n"
-	st += f"{bj.bj.player_card} \n \n"
-	
-	msg = st
-	return msg
-	
-
-def blackjack_show(user,chat_id,bj):
-
-	msg = blackjack(bj)
-	key = keyboard.black_jack_play() if (chat_id == None) else None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
-	
-
-def name_setup_wrong(user,chat_id):
-	msg = 'Для начала заверши смену имени 😕\n'
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
+    msg = st
+    return msg
 
 
-def fight_wrong(user,chat_id):
-	msg = 'Ты находишься в драке, сосредоточься на битве💪🏻\n'
-	key = None
-	photo= None
+def blackjack_menu(user, chat_id):
 
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
+    msg = 'Сыграем?'
+    key = keyboard.black_jack_start(
+        user.user.bet) if (chat_id == None) else None
+    photo = f'photo-{config.group_id}_{45723904}_eea58abbd82cc85434'
 
-
-def wrong_game_not_started(user,chat_id):
-	msg = 'Игра еще не начата\n'
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
-def wrong_game_already_started(user,chat_id):
-	msg = 'игра уже идет\n'
-	key = None
-	photo= None
+def blackjack_show(user, chat_id, bj):
 
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out
+    msg = blackjack(bj)
+    key = keyboard.black_jack_play() if (chat_id == None) else None
+    photo = None
 
-
-def winbj(user,chat_id,bj):
-	msg = blackjack(user,chat_id,bj) + f'Блэк Джек &#128526;\n' 
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
-def win_blackjack(user,chat_id,bj):
-	msg = blackjack(bj) + win(user) 
-	key = None
-	photo= None
+def winbj(user, chat_id, bj):
+    msg = blackjack(
+        bj) + f'Блэк Джек &#128526;\n +{math.ceil(user.user.bet*2.5)}🧀 \n' + balnce(user)
+    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+    photo = None
 
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
-
-
-def loss_blackjeck(user,chat_id,bj):
-	msg = blackjack(bj) + loss(user) 
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
-
-def draw_blackjack(user,chat_id,bj):
-	msg = blackjack(bj) + draw(user) 
-	key = None
-	photo= None
-
-	out ={
-		'msg' : msg,
-		'key' : key,
-		'photo': photo,
-	}
-	return out	
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
-def win(user,chat_id=None):
-	msg = f'Ты победил! +{user.bet}&#128524; \n ' + interface_money(user)
-	return msg
+def win_blackjack(user, chat_id, bj):
+    msg = blackjack(bj) + win(user)
+    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
-def draw(user,chat_id=None):
-	msg = f'Ничья &#128533; \n + {interface_money(user)}'
-	return msg
+def loss_blackjeck(user, chat_id, bj):
+    msg = blackjack(bj) + loss(user)
+    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
-def loss(user,chat_id=None):
-	msg = f'Ты проиграл! &#128577;\n + {interface_money(user)}'
-	return msg
+def draw_blackjack(user, chat_id, bj):
+    msg = blackjack(bj) + draw(user)
+    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def name_setup_wrong(user, chat_id):
+    msg = 'Для начала заверши смену имени 😕\n'
+    key = None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def fight_wrong(user, chat_id):
+    msg = 'Ты находишься в драке, сосредоточься на битве💪🏻\n'
+    key = None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def wrong_game_not_started(user, chat_id):
+    msg = 'Игра еще не начата\n'
+    key = None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def wrong_game_already_started(user, chat_id):
+    msg = 'игра уже идет\n'
+    key = None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def win(user, chat_id=None):
+    msg = f'Ты победил!\n +{user.user.bet*2}🧀 \n ' + balnce(user)
+    return msg
+
+
+def draw(user, chat_id=None):
+    msg = f'Ничья &#128533;\n +{user.user.bet}🧀 \n' + balnce(user)
+    return msg
+
+
+def loss(user, chat_id=None):
+    msg = f'Ты проиграл! \n ' + balnce(user)
+    return msg
+
 
 def interface_name(user):
-	return f"🐀 Имя крысы: {user.name}\n"
+    return f"🐀 Имя крысы: {user.user.name}\n"
 
 
 def interface_lvl(user):
-	return f"⭐ Уровень: {user.lvl} ({user.xp}/120) \n" #!!!!!!!
+    return f"⭐ Уровень: {user.user.lvl} ({user.user.xp}/120) \n"  # !!!!!!!
 
 
 def interface_points(user):
-	return f"👌 Очков улучшений: {user.points}\n"
+    return f"👌 Очков улучшений: {user.user.points}\n"
 
 
 def interface_clan_user(user):
-	return f"🕋 Клан: скоро будет 👍\n"
+    return f"🕋 Клан: скоро будет 👍\n"
 
 
 def interface_premium(user):
-	return f"{'&#9989; Премиум аккаунт ' if user.premium == 'admin' else '&#10060; Обычный работяга'}\n"
+    return f"{'&#9989; Премиум аккаунт ' if user.user.premium == 'admin' else '&#10060; Обычный работяга'}\n"
 
 
 def interface_money(user):
-	return f"🧀 Хавчик: {user.user.money}\n"
+    return f"🧀 Хавчик: {user.user.money}\n"
 
 
 def interface_damage(user):
-	return f"🔪 Урон: {math.ceil(user.damage * (user.evolve_damage * 0.1 + 1))}\n"
+    return f"🔪 Урон: {math.ceil(user.user.damage * (user.user.evolve_damage * 0.1 + 1))}\n"
 
 
 def interface_health(user):
-	return f"❤ Здоровье: {user.health_max}\n"
+    return f"❤ Здоровье: {user.user.health_max}\n"
 
 
 def interface_energy(user):
-	return f"⚡ Энергия: {user.energy_max}\n"
+    return f"⚡ Энергия: {user.user.energy_max}\n"
 
 
+def balnce(user):
+    return f"💳Баланс: {user.user.money}\n"
