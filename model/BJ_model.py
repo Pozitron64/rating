@@ -4,9 +4,9 @@ from model.BaseModel import BaseModel
 from model.Character import Character
 from utils import *
 
-class BJ(BaseModel):
+class BJ_model(BaseModel):
 	class Meta:
-		table_name = "BJ"
+		table_name = "BJ_model"
 
 	vk_id = IntegerField(primary_key=True,column_name='vk_id')
 	player_sum = IntegerField(column_name='player_sum')

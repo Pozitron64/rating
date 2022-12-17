@@ -56,7 +56,7 @@ def casino_menu(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 		elif event_message.lower() in ('fight'):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-	
+
 
 def evolve_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('казино'):
@@ -66,7 +66,13 @@ def evolve_menu(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 		elif event_message.lower() in ('fight'):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-	
+			utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+
+
+def go_fight_with_random(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'бой с рандомным крысюком':
+		duel = Fight.get_fight_by_user_id(user.user.vk_id)
+
 
 # def roulette(vk_session, user, event_message, chat_id=None):
 # 	msg = event_message.lower()
@@ -129,7 +135,7 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_show(user,chat_id,bj),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
-			
+
 
 	elif msg[0] in ('пас','стоп','хватит'):
 		try:
@@ -144,6 +150,6 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 			bj.delete_model()
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
-			
+
 				
 

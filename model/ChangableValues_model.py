@@ -2,7 +2,7 @@ from peewee import *
 
 from model.BaseModel import BaseModel
 
-class ChangableValues(BaseModel):
+class ChangableValues_model(BaseModel):
 	vk_id = IntegerField(primary_key=False, column_name='vk_id')
 	health_now = IntegerField(column_name='health_now')
 	energy_now = IntegerField(column_name='energy_now')
@@ -12,4 +12,4 @@ class ChangableValues(BaseModel):
 	hp_multiplier = FloatField(column_name='hp_multiplier')
 	energy_multiplier = FloatField(column_name='energy_multiplier')
 	class Meta:
-		table_name = "ChangableValues"
+		table_name = "ChangableValues_model"
