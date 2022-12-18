@@ -1,0 +1,88 @@
+from model.Work_model import Work_model
+from utils import *
+from datetime import datetime
+from random import randint
+
+class Work():
+	work1_payment = randint(20,50)
+	work2_payment = randint(80,139)
+	work3_payment = randint(170,240)
+
+	work1_time_in_min=15
+	work2_time_in_min=120
+	work3_time_in_min=480
+
+
+	def __init__(self,user) -> None:
+		self.user=user
+		self.status_check(user)
+		try:
+			self.work = self.get_work_by_id(self.user.user.vk_id)
+		except:
+			self.work = 0
+
+
+	def get_work_by_id(self,user_id):
+		return Work_model().get(vk_id=user_id)
+
+
+	def start(self,type_of_work):
+		try:
+			self.work = self.get_work_by_id(self.user.user.vk_id)
+			raise Exception('отправка уже работающей крысы на работу')
+		except Exception as exception:
+			if 'отправка уже работающей крысы на работу' in exception.args:
+				raise Exception('отправка уже работающей крысы на работу')
+			else:
+				Work_model().create(
+						vk_id = self.user.user.vk_id,
+						status_work = type_of_work,
+						date_start = datetime.now()
+							)
+				self.work = self.get_work_by_id(self.user.user.vk_id)
+
+
+	def end(self):
+		try:
+			self.work = self.get_work_by_id(self.user.user.vk_id)
+		except:
+			raise Exception('попытка вернуть крысу с работы, когда она не на работе')
+		self.time_check()
+		if self.work.status_work in ('work1'):
+			self.user.user.money += self.work1_payment
+			self.user.save()	
+			return self.work1_payment
+		if self.work.status_work in ('work2'):
+			self.user.user.money += self.work2_payment
+			self.user.save()	
+			return self.work2_payment
+		if self.work.status_work in ('work3'):
+			self.user.user.money += self.work3_payment
+			self.user.save()	
+			return self.work3_payment		
+
+
+	def time_check(self):
+		if self.work.status_work in ('work1'):
+			time = self.work1_time_in_min - (datetime.now() - self.work.date_start).total_seconds()//60
+			if time > 0:
+				raise Exception(f'попытка вернуться с работы раньше времнени')
+		if self.work.status_work in ('work2'):
+			time = self.work2_time_in_min - (datetime.now() - self.work.date_start).total_seconds()//60
+			if time > 0:
+				raise Exception(f'попытка вернуться с работы раньше времнени')
+		if self.work.status_work in ('work3'):
+			time = self.work3_time_in_min - (datetime.now() - self.work.date_start).total_seconds()//60
+			if time > 0:
+				raise Exception(f'попытка вернуться с работы раньше времнени')
+
+
+	def status_check(self,user):
+		if user.user.status in ('fight'):
+			raise Exception('крыса дерется')
+		if user.user.status in ('name_setup'):
+			raise Exception('крыса меняет имя')
+
+
+	def delete_model(self):
+		self.work.delete_instance()

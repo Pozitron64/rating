@@ -2,9 +2,9 @@ import config
 import interface
 
 import utils
-from model.Fight import Fight
+from model.Fight_model import Fight_model
 from objects.BJ import BlackJack
-
+from objects.Work import Work
 
 
 def my_rat(vk_session, user, event_message, chat_id=None):
@@ -71,7 +71,7 @@ def evolve_menu(vk_session, user, event_message, chat_id=None):
 
 def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'бой с рандомным крысюком':
-		duel = Fight.get_fight_by_user_id(user.user.vk_id)
+		duel = Fight_model.get_fight_by_user_id(user.user.vk_id)
 
 
 # def roulette(vk_session, user, event_message, chat_id=None):
@@ -105,6 +105,29 @@ def bet_change(vk_session, user, event_message, chat_id=None):
 				user.bet_change(int(msg[1]))
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
 
+
+def work(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	try:
+		if msg in ('пошарить по мусоркам'):
+			work = Work(user)
+			work.start('work1')
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.work1_start(user,work,chat_id,),chat_id)
+		elif msg in ('трудоустройство по специальности'):
+			work = Work(user)
+			work.start('work2')
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.work2_start(user,work,chat_id,),chat_id)
+		elif msg in ('кража еды из ресторана'):
+			work = Work(user)
+			work.start('work3')
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.work3_start(user,work,chat_id,),chat_id)
+		elif msg in ('завершить поиски'):
+			work = Work(user)
+			payment = work.end()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.work_end(user,work,payment,chat_id,),chat_id)
+			work.delete_model()
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def blackjeck(vk_session, user, event_message, chat_id=None):

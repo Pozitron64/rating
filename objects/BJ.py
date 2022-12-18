@@ -1,4 +1,4 @@
-from model.BJ import BJ
+from model.BJ_model import BJ_model
 from objects.User import User
 from utils import card_generation
 from math import ceil
@@ -8,15 +8,13 @@ class BlackJack:
 		self.status_check(user)
 		user_id = user.user.vk_id
 		self.user = user
-
-		self.user.save()
 		try:
 			self.bj = self.get_bj_by_id(user_id)
 		except:
 			if bet == 0:
 				raise Exception('игра еще не начата')
 			else:
-				BJ().create(
+				BJ_model().create(
 					vk_id = user_id,
 					player_sum = 0,
 					player_card = "",
@@ -49,18 +47,18 @@ class BlackJack:
 
 
 	def get_bj_by_id(self,user_id):
-		return BJ().get(vk_id=user_id)
+		return BJ_model().get(vk_id=user_id)
 
 
 	def player_take_card (self):
-			new_card=card_generation()
-			self.bj.player_card = self.bj.player_card + new_card[0]
-			self.bj.player_sum = self.bj.player_sum + new_card[1]
-			self.bj.count_card = self.bj.count_card + 1
-			if new_card[1]==1:
-				self.bj.player_check_A=10
-				self.save()
+		new_card=card_generation()
+		self.bj.player_card = self.bj.player_card + new_card[0]
+		self.bj.player_sum = self.bj.player_sum + new_card[1]
+		self.bj.count_card = self.bj.count_card + 1
+		if new_card[1]==1:
+			self.bj.player_check_A=10
 			self.save()
+		self.save()
 
 
 	def dealer_take_card (self):

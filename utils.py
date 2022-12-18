@@ -57,5 +57,9 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
 	if ('игра еще не начата') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
-	if ('игра еще не начата') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
+	if ('попытка вернуть крысу с работы, когда она не на работе') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_started(user,chat_id),chat_id)
+	if ('отправка уже работающей крысы на работу') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_already_started(user,chat_id),chat_id)
+	if ('попытка вернуться с работы раньше времнени') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_end(user,chat_id),chat_id)

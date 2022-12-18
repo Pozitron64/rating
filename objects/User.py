@@ -45,8 +45,8 @@ class User():
 		self.save()
 
 	def take_money(self,money):
-		if self.user.money > money:
-			self.user.money =self.user.money - money
+		if self.user.money >= money:
+			self.user.money = self.user.money - money
 			self.save()
 			return money
 		else:
