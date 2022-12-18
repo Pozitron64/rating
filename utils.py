@@ -53,6 +53,8 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
 	if ('крыса меняет имя') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+	if ('крыса работает') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_workig_now(user,chat_id),chat_id)
 	if ('игра уже идет') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
 	if ('игра еще не начата') in exception.args:
@@ -63,3 +65,7 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_already_started(user,chat_id),chat_id)
 	if ('попытка вернуться с работы раньше времнени') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_end(user,chat_id),chat_id)
+	if ('нет камня эволюции') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
+	if ('у крысы недостаточно денег') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)

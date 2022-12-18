@@ -43,7 +43,7 @@ class BlackJack:
 			self.dealer_take_card()
 		except Exception as exception:
 			if exception.args[0] == 'деняг нет':
-				raise Exception('у вас нет столько хавчика')
+				raise Exception('у крысы недостаточно денег')
 
 
 	def get_bj_by_id(self,user_id):

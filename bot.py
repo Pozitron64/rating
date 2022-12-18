@@ -37,6 +37,9 @@ class Vk_bot:
 						handler.blackjeck(self.vk_session,user,msg,event.chat_id)
 						handler.bet_change(self.vk_session,user,msg,event.chat_id)
 						handler.work(self.vk_session,user,msg,event.chat_id)
+						handler.evolve_menu(self.vk_session,user,msg,event.chat_id)
+						handler.evolve(self.vk_session,user,msg,event.chat_id)
+						handler.inventory(self.vk_session,user,msg,event.chat_id)
 						
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")

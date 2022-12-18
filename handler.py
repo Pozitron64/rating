@@ -8,65 +8,89 @@ from objects.Work import Work
 
 
 def my_rat(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('мой крысюк', "моя крыса"):
-		if user.user.status in ("wait","work"):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
-		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-	
-
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('мой крысюк', "моя крыса"):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)	
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
 
 def my_hole(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() == 'моя нора':
-		if user.user.status in ("wait","work"):
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() == 'моя нора':
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
-		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-	
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
+
 
 def street(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('выйти', 'на улицу'):
-		if user.user.status in ("wait","work"):
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('выйти', 'на улицу'):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
-		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def food_serch(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('поиск еды'):
-		if user.user.status in ("wait","work"):
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('поиск еды'):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.food_search(user,chat_id),chat_id)
-		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def casino_menu(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('казино'):
-		if user.user.status in ("wait","work"):
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('казино'):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.casino_menu(user,chat_id),chat_id)
-		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def inventory(vk_session, user, event_message, chat_id=None):
+	# try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('инвентарь'):
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+	# except Exception as exception:
+	# 	utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def evolve_menu(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('казино'):
-		if user.user.status in ("wait","work"):
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('пройти эволюцию'):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.evolve_menu(user,chat_id),chat_id)
-		elif event_message.lower() in ('name_setup'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-		elif event_message.lower() in ('fight'):
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-			utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)	
+
+
+def evolve(vk_session, user, event_message, chat_id=None):
+	try:
+		user.not_fight_check()
+		user.not_name_change_check()
+		if event_message.lower() in ('урон'):
+			user.damage_evolve()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat_evolve(user,chat_id),chat_id)
+		if event_message.lower() in ('здоровье'):
+			user.damage_evolve()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat_evolve(user,chat_id),chat_id)
+		if event_message.lower() in ('энергия'):
+			user.damage_evolve()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat_evolve(user,chat_id),chat_id)
+	except Exception as exception:
+		utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def go_fight_with_random(vk_session, user, event_message, chat_id=None):
@@ -91,19 +115,19 @@ def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 
 
 def bet_change(vk_session, user, event_message, chat_id=None):
-	msg = event_message.lower()
-	msg = msg.split()
-	if len(msg)==2:
-		if msg[0] == 'ставка':
-			if msg[1] == 'x2':
-				user.bet_change(user.user.bet*2)
-			elif msg[1] == 'x0.5':
-				user.bet_change(user.user.bet//2)
-			elif msg[1] == '+1':
-				user.bet_change(user.user.bet + 1)
-			elif utils.is_int(msg[1]):
-				user.bet_change(int(msg[1]))
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
+		msg = event_message.lower()
+		msg = msg.split()
+		if len(msg)==2:
+			if msg[0] == 'ставка':
+				if msg[1] == 'x2':
+					user.bet_change(user.user.bet*2)
+				elif msg[1] == 'x0.5':
+					user.bet_change(user.user.bet//2)
+				elif msg[1] == '+1':
+					user.bet_change(user.user.bet + 1)
+				elif utils.is_int(msg[1]):
+					user.bet_change(int(msg[1]))
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
 
 
 def work(vk_session, user, event_message, chat_id=None):

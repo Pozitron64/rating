@@ -63,7 +63,20 @@ def food_search(user, chat_id):
 
 def evolve_menu(user, chat_id):
 	msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе."'
-	key = keyboard.user_evolve_menu if not chat_id else keyboard.chat_evolve_menu
+	key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
+	photo = None
+
+	out = {
+			'msg': msg,
+			'key': key,
+			'photo': photo,
+	}
+	return out
+
+
+def rat_evolve(user, chat_id):
+	msg = f'Ваш крыс эволюционировал'
+	key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
 	photo = None
 
 	out = {
@@ -288,6 +301,32 @@ def wrong_no_many(user, chat_id):
 	return out
 
 
+def wrong_no_evolve_stone(user, chat_id):
+	msg = 'У вас нет камня эволюции, вы можете приобрести его в магзине за 3000🧀\n'
+	key = None
+	photo = None
+
+	out = {
+			'msg': msg,
+			'key': key,
+			'photo': photo,
+	}
+	return out
+
+
+def wrong_rat_working_now(user, chat_id):
+	msg = 'Ваш крыс на работе, заканчивай ее и приходи\n'
+	key = None
+	photo = None
+
+	out = {
+			'msg': msg,
+			'key': key,
+			'photo': photo,
+	}
+	return out
+
+
 def wrong_game_already_started(user, chat_id):
 	msg = 'игра уже идет\n'
 	key = None
@@ -362,6 +401,32 @@ def wrong_work_not_end(user,chat_id):
 	return out
 
 
+def wrong_rat_evolve(user, chat_id):
+	msg = f'у вас нет каменя эволюции'
+	key = keyboard.user_evolve_menu if not chat_id else keyboard.chat_evolve_menu
+	photo = None
+
+	out = {
+			'msg': msg,
+			'key': key,
+			'photo': photo,
+	}
+	return out
+
+
+def inventory(user, chat_id):
+	msg = f'Ваш инвентарь: \n' + kit(user) + energetics(user) + evolve_stone(user) + beer(user)
+	key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+	photo = None
+
+	out = {
+			'msg': msg,
+			'key': key,
+			'photo': photo,
+	}
+	return out
+
+
 def win(user, chat_id=None):
 	msg = f'Ты победил!\n +{user.user.bet*2}🧀 \n ' + balnce(user)
 	return msg
@@ -415,3 +480,20 @@ def interface_energy(user):
 
 def balnce(user):
     return f"💳Баланс: {user.user.money}\n"
+
+
+def kit(user):
+    return f"💊Аптечки: {user.inventory.kit}\n"
+
+
+def energetics(user):
+    return f"⛽Энргетики: {user.inventory.energetics}\n"
+
+
+def evolve_stone(user):
+    return f"🗿Камни эволюции: {user.inventory.evolve_stone}\n"
+
+
+def beer(user):
+    return f"🍺Пиво: {user.inventory.beer}\n"
+
