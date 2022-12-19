@@ -5,6 +5,7 @@ import utils
 from model.Fight_model import Fight_model
 from objects.BJ import BlackJack
 from objects.Work import Work
+from objects.Casino import Casino
 
 
 def my_rat(vk_session, user, event_message, chat_id=None):
@@ -98,21 +99,26 @@ def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 		duel = Fight_model.get_fight_by_user_id(user.user.vk_id)
 
 
-# def roulette(vk_session, user, event_message, chat_id=None):
-# 	msg = event_message.lower()
-# 	msg.spit()
-# 	if msg[0] in ('Рулетка'):
-# 		try:
-# 			if user.status in ("wait","work"):
-# 				user.play_roullete(msg[1],msg[2])
-# 				utils.send_some_msg(vk_session,user.vk_id,interface.roulette(user,chat_id),chat_id)
-# 			elif event_message.lower() in ('name_setup'):
-# 				utils.send_some_msg(vk_session,user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-# 			elif event_message.lower() in ('fight'):
-# 				utils.send_some_msg(vk_session,user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-# 		except:
-# 			utils.send_some_msg(vk_session,user.vk_id,interface.roullete_wrong(user,chat_id),chat_id)
+def roulette(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
 
+
+def roulette(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	msg= msg.split()
+	if len(msg) == 3:
+		if msg[0] in ('рулетка'):
+			try:
+					casino = Casino(user)
+					casino.status_check(user)
+					win = casino.roullete(int(msg[1]),msg[2])
+					if win[1] > 0:
+						utils.send_some_msg(vk_session,user.user.vk_id,interface.win_roullete(user,chat_id,win),chat_id)
+					else:
+						utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_roullete(user,chat_id,win),chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
+		
 
 def bet_change(vk_session, user, event_message, chat_id=None):
 		msg = event_message.lower()
@@ -128,7 +134,7 @@ def bet_change(vk_session, user, event_message, chat_id=None):
 				elif utils.is_int(msg[1]):
 					user.bet_change(int(msg[1]))
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
-
+		
 
 def work(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
