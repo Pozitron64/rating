@@ -135,6 +135,12 @@ def user_confirm_meny():
 	return keyboard
 
 
+def cancel_fight():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Отменить бой", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
 def casino():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Рулеточка", color=VkKeyboardColor.POSITIVE)

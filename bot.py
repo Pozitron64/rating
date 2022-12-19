@@ -40,6 +40,7 @@ class Vk_bot:
 						handler.evolve_menu(self.vk_session,user,msg,event.chat_id)
 						handler.evolve(self.vk_session,user,msg,event.chat_id)
 						handler.inventory(self.vk_session,user,msg,event.chat_id)
+						handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
 						
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")
