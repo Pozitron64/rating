@@ -474,6 +474,32 @@ def check_fight(user):
     return out
 
 
+def error_agree_fight(user):
+    msg = f'Тебе не предлагали сражаться'
+    key = keyboard.user_main_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def desagree_fight(user):
+    msg = f'{user.user.name} отказался от дружеского поединка'
+    key = keyboard.user_main_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
 def win(user, chat_id=None):
     msg = f'Ты победил!\n +{user.user.bet*2}🧀 \n ' + balnce(user)
     return msg

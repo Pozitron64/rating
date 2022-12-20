@@ -25,3 +25,4 @@ payment = 100
 evolve_cost = 200
 
 price_fight = 50
+coef_low_attack = 0.25
