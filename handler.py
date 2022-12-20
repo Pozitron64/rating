@@ -4,6 +4,7 @@ import interface
 import utils
 from model.Fight_model import Fight_model
 from objects.BJ import BlackJack
+from objects.Fight import Fight
 from objects.Work import Work
 from objects.Casino import Casino
 
@@ -96,7 +97,19 @@ def evolve(vk_session, user, event_message, chat_id=None):
 
 def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'бой с рандомным крысюком':
-		duel = Fight_model.get_fight_by_user_id(user.user.vk_id)
+		duel = Fight(user)
+		duel.start(user, "real", vk_session)
+
+
+def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
+	msg = event_message.split(" ")
+	if len(msg) == 2:
+		if msg[0].lower() == 'бой':
+			duel = Fight(user)
+			user2 = user.get_character_by_name(msg[1])
+			duel.start(user, "friendly", vk_session, user2)
+
+
 
 
 def roulette(vk_session, user, event_message, chat_id=None):

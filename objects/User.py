@@ -58,6 +58,11 @@ class User():
 			)
 			return Character().get(vk_id=user_id)
 
+	def get_character_by_name(self, name):
+		try:
+			return Character().get(name=name)
+		except:
+			raise Exception('крысы с таким именем нет')
 
 	def save(self):
 		self.user.save()
