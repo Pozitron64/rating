@@ -428,7 +428,7 @@ def inventory(user, chat_id):
 
 
 def waiting_fight(user):
-    msg = f'Поиск соперника...'
+    msg = f'Ожидание соперника...'
     key = keyboard.cancel_fight()
     photo = None
 
@@ -441,16 +441,29 @@ def waiting_fight(user):
 
 
 def start_fight(user1, user2):
-    msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n"' \
-		  f'Характеристики {user1.user.name}\n"' \
-		  f'&#128298; Урон: {user1.user.damage} / {user1.user.damage} \n "' \
-		  f'&#10084; Здоровье: {user1.user.health_max} / {user1.user.health_max} \n"' \
-		  f'&#9889; Энергия: {user1.user.energy_max} / {user1.user.energy_max} \n"' \
-		  f'Характеристики {user2.user.name}\n"' \
-		  f'&#128298; Урон: {user2.user.damage} / {user2.user.damage} \n"' \
-		  f'&#10084; Здоровье: {user2.user.health_max} / {user2.user.health_max} \n"' \
-		  f'&#9889; Энергия: {user2.user.energy_max} / {user2.user.energy_max} \n")\n'
-    key = keyboard.user_fight_attack_menu
+    msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
+          f'Характеристики {user1.user.name}\n' \
+          f'&#128298; Урон: {user1.user.damage} / {user1.user.damage} \n ' \
+          f'&#10084; Здоровье: {user1.user.health_max} / {user1.user.health_max} \n' \
+          f'&#9889; Энергия: {user1.user.energy_max} / {user1.user.energy_max} \n' \
+          f'Характеристики {user2.user.name}\n"' \
+          f'&#128298; Урон: {user2.user.damage} / {user2.user.damage} \n' \
+          f'&#10084; Здоровье: {user2.user.health_max} / {user2.user.health_max} \n' \
+          f'&#9889; Энергия: {user2.user.energy_max} / {user2.user.energy_max} \n'
+    key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def check_fight(user):
+    msg = f'{user.user.name} вызвал вас на дружеский поединок'
+    key = keyboard.chat_check_fight_menu()
     photo = None
 
     out = {

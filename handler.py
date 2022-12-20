@@ -111,6 +111,21 @@ def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 		duel.start(user, "real", vk_session)
 
 
+def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
+	msg = event_message.split(" ")
+	if len(msg) == 2:
+		if msg[0].lower() == 'бой':
+			duel = Fight(user)
+			user2 = user.get_character_by_name(msg[1])
+			duel.start(user, "friendly", vk_session, user2)
+
+
+
+
+def roulette(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+
+
 def roulette(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg= msg.split()
