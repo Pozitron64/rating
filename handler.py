@@ -254,6 +254,30 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 			duel.start(user, "friendly", vk_session, user2)
 
 
+def agree_fight(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'согласится':
+		duel = Fight(user)
+		if duel is not None:
+			duel.agree_fight(user, vk_session)
+		else:
+			utils.send_some_msg(vk_session, user.user.vk_id, interface.error_agree_fight(), chat_id)
+
+
+def desagree_fight(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'отказаться':
+		duel = Fight(user)
+		if duel is not None:
+			duel.desagree_fight(user, vk_session)
+		else:
+			utils.send_some_msg(vk_session, user.user.vk_id, interface.error_agree_fight(), chat_id)
+
+
+def kick_fight(vk_session, user, event_message, chat_id=None):
+	if event_message in ('голову','тело','ноги'):
+		duel = Fight(user)
+		if duel is not None:
+			pass
+
 def roulette(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg= msg.split()
