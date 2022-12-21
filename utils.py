@@ -69,3 +69,5 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
 	if ('у крысы недостаточно денег') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
+	if ('у крысы недостаточно энергии') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energy(user,chat_id),chat_id)

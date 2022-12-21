@@ -9,73 +9,207 @@ from objects.Work import Work
 from objects.Casino import Casino
 
 
+def start(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('начать', 'крысабот начать'):
+		try:
+			user.registration()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)	
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
 def my_rat(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() in ('мой крысюк', "моя крыса"):
-			try:
-				user.not_fight_check()
-				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)	
-			except Exception as exception:
-				utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('мой крысюк', "моя крыса"):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)	
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
 
 def my_hole(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() == 'моя нора':
-			try:
-				user.not_fight_check()
-				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
-			except Exception as exception:
-				utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() == 'моя нора':
+		# try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
+		# except Exception as exception:
+		# 	utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def street(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() in ('выйти', 'на улицу'):
-			try:
-				user.not_fight_check()
-				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
-			except Exception as exception:
-				utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('выйти', 'на улицу'):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def food_serch(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() in ('поиск еды'):
-			try:
-				user.not_fight_check()
-				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.food_search(user,chat_id),chat_id)
-			except Exception as exception:
-				utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('поиск еды'):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.food_search(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def casino_menu(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() in ('казино'):
-			try:
-				user.not_fight_check()
-				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.casino_menu(user,chat_id),chat_id)
-			except Exception as exception:
-				utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('казино'):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.casino_menu(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def inventory(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() in ('инвентарь'):
+	if event_message.lower() in ('инвентарь'):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def shop(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('магазин'):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def buy(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	msg =msg.split()
+	if msg[0] in ('купить'):
+		if msg[1] in ('аптечку'):
 			try:
-				user.not_fight_check()
+				cost = 200
 				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+				user.not_fight_check()
+				user.take_money(cost)
+				user.inventory.kit+=1
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
+		elif msg[1] in ('энергетик'):
+			# try:
+				cost = 200
+				user.not_name_change_check()
+				user.not_fight_check()
+				user.take_money(cost)
+				user.inventory.energetics+=1
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
+			# except Exception as exception:
+			# 	utils.exceptions(vk_session,user,chat_id,exception)
+		elif msg[1] in ('пиво'):
+			try:
+				cost = 200
+				user.not_name_change_check()
+				user.not_fight_check()
+				user.take_money(cost)
+				user.inventory.beer+=1
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
+		elif msg[1]+msg[2] in ('каменьэволюции'):
+			try:
+				cost = 3000
+				user.not_name_change_check()
+				user.not_fight_check()
+				user.take_money(cost)
+				user.inventory.evolve_stone+=1
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
 			except Exception as exception:
 				utils.exceptions(vk_session,user,chat_id,exception)
 
 
+def name_change(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('сменить имя','изменить имя','поменять имя','начать'):
+		try:
+			user.not_fight_check()
+			user.not_work_check()
+			user.user.status = 'name_change'
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	
+
+def use_points(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	msg =msg.split()
+	if msg[0] in ('+2 энергии'):
+		try:
+			user.not_name_change_check()
+			user.not_fight_check()
+			user.take_points()
+			user.user.energy_max +=2
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if msg[0] in ('+1 атака'):
+		try:
+			user.not_name_change_check()
+			user.not_fight_check()
+			user.take_points()
+			user.user.damage +=1
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if msg[0] in ('+3 хп'):
+		try:
+			user.not_name_change_check()
+			user.not_fight_check()
+			user.take_points()
+			user.user.health_max +=2
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def use(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	msg =msg.split()
+	if msg[0] in ('использовать'):
+		if len(msg)==2:
+			if msg[1] in ('аптечку'):
+				try:
+					user.take_kit()
+					user.hp_regen()
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.health_restored(user,chat_id),chat_id)
+				except Exception as exception:
+					utils.exceptions(vk_session,user,chat_id,exception)
+			if msg[1] in ('энергетик'):
+				try:
+					user.take_energetics()
+					user.energy_regen()
+					utils.send_some_msg(vk_session,user.user.vk_id,interface. energy_restored(user,chat_id),chat_id)
+				except Exception as exception:
+					utils.exceptions(vk_session,user,chat_id,exception)
+
+
 def evolve_menu(vk_session, user, event_message, chat_id=None):
-		if event_message.lower() in ('пройти эволюцию'):
-			try:
-				user.not_fight_check()
-				user.not_name_change_check()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.evolve_menu(user,chat_id),chat_id)
-			except Exception as exception:
-				utils.exceptions(vk_session,user,chat_id,exception)	
+	if event_message.lower() in ('пройти эволюцию'):
+		try:
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.evolve_menu(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)	
 
 
 def evolve(vk_session, user, event_message, chat_id=None):
@@ -120,27 +254,31 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 			duel.start(user, "friendly", vk_session, user2)
 
 
-
-
-def roulette(vk_session, user, event_message, chat_id=None):
-	msg = event_message.lower()
-
-
 def roulette(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg= msg.split()
-	if len(msg) == 3:
-		if msg[0] in ('рулетка'):
+	if msg[0] in ('рулетка'):
+		if len(msg) == 3:
 			try:
-					casino = Casino(user)
-					casino.status_check(user)
-					win = casino.roullete(int(msg[1]),msg[2])
-					if win[1] > 0:
-						utils.send_some_msg(vk_session,user.user.vk_id,interface.win_roullete(user,chat_id,win),chat_id)
-					else:
-						utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_roullete(user,chat_id,win),chat_id)
+				casino = Casino(user)
+				casino.status_check(user)
+				win = casino.roulette(int(msg[1]),msg[2])
+				if win[1] > 0:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.win_roulette(user,chat_id,win),chat_id)
+				else:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_roulette(user,chat_id,win),chat_id)
 			except Exception as exception:
 				utils.exceptions(vk_session,user,chat_id,exception)
+		elif len(msg) ==1:
+			try:
+				user.not_fight_check()
+				user.not_name_change_check()
+				user.user.From = "roulette"
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.roulette_menu(user,chat_id),chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
+
 		
 
 def bet_change(vk_session, user, event_message, chat_id=None):
@@ -156,8 +294,11 @@ def bet_change(vk_session, user, event_message, chat_id=None):
 					user.bet_change(user.user.bet + 1)
 				elif utils.is_int(msg[1]):
 					user.bet_change(int(msg[1]))
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
-		
+				if user.user.From in('blackjack'):
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
+				elif user.user.From in('roulette'):
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.roulette_menu(user,chat_id,),chat_id)
+
 
 def work(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
@@ -201,12 +342,23 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 				bj= BlackJack(user,msg[2])
 				bj.start()
 				if bj.win_chek() == "BJ":
+					bj.end_game()
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.winbj(user,chat_id,bj),chat_id)
 					bj.delete_model()
 					return
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_show(user,chat_id,bj),chat_id)
 			except Exception as exception:
 				utils.exceptions(vk_session,user,chat_id,exception)
+	elif len(msg)==2:
+		if msg[0]+msg[1] in ('блэкджек','блэкджэк','блекджек','блекджек'):
+			# try:
+				user.not_fight_check()
+				user.not_name_change_check()
+				user.user.From = "blackjack"
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id),chat_id)
+			# except Exception as exception:
+			# 		utils.exceptions(vk_session,user,chat_id,exception)
 
 
 	elif msg[0] in ('еще','ещё','еше'):
@@ -235,6 +387,3 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 			bj.delete_model()
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
-
-				
-

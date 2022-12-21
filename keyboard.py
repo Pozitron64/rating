@@ -143,7 +143,7 @@ def cancel_fight():
 
 def casino():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Рулеточка", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Рулетка", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Блэк джек", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Слоты", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()

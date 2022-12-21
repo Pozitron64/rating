@@ -156,6 +156,7 @@ class BlackJack:
 			raise Exception('крыса дерется')
 		if user.user.status in ('name_setup'):
 			raise Exception('крыса меняет имя')
+			
 
 	def delete_model(self):
 		self.bj.delete_instance()

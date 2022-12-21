@@ -34,6 +34,9 @@ class Work():
 			if 'отправка уже работающей крысы на работу' in exception.args:
 				raise Exception('отправка уже работающей крысы на работу')
 			else:
+				self.user.take_energy(1)
+				self.user.user.status = 'work'
+				self.user.save()
 				Work_model().create(
 						vk_id = self.user.user.vk_id,
 						status_work = type_of_work,
@@ -50,14 +53,17 @@ class Work():
 		self.time_check()
 		if self.work.status_work in ('work1'):
 			self.user.user.money += self.work1_payment
+			self.user.user.status = 'wait'
 			self.user.save()	
 			return self.work1_payment
 		if self.work.status_work in ('work2'):
 			self.user.user.money += self.work2_payment
+			self.user.user.status = 'wait'
 			self.user.save()	
 			return self.work2_payment
 		if self.work.status_work in ('work3'):
 			self.user.user.money += self.work3_payment
+			self.user.user.status = 'wait'
 			self.user.save()	
 			return self.work3_payment		
 

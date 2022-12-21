@@ -26,6 +26,7 @@ class Character(BaseModel):
 	photo_id = IntegerField(column_name='photo_id')
 	number_lose = IntegerField(column_name='number_lose')
 	number_win = IntegerField(column_name='number_win')
+	From = TextField(column_name='from')
 
 
 	class Meta:
