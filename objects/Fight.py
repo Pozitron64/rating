@@ -408,11 +408,11 @@ class Fight():
 
 	def status_check_start(self, user):
 		if user.user.status in ('name_setup'):
-			raise Exception('Крыса меняет имя')
+			raise Exception('крыса меняет имя')
 		if user.user.status in ('work'):
-			raise Exception('Крыса на работе')
+			raise Exception('крыса на работе')
 		if user.user.status in ('fight'):
-			raise Exception('Крыса уже сражается')
+			raise Exception('крыса уже сражается')
 
 	def delete_model(self):
 		self.fight.delete_instance()
