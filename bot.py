@@ -8,6 +8,7 @@ import utils
 import config
 
 from objects.User import User
+import interface
 
 class Vk_bot:
 
@@ -42,10 +43,19 @@ class Vk_bot:
 						handler.inventory(self.vk_session,user,msg,event.chat_id)
 						handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
 						handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
+						handler.roulette(self.vk_session,user,msg,event.chat_id)
+						handler.use(self.vk_session,user,msg,event.chat_id)
+						handler.shop(self.vk_session,user,msg,event.chat_id)
+						handler.use_points(self.vk_session,user,msg,event.chat_id)
+						handler.buy(self.vk_session,user,msg,event.chat_id)
 						handler.desagree_fight(self.vk_session,user,msg,event.chat_id)
+						handler.name_change(self.vk_session,user,msg,event.chat_id)
+						handler.confirm(self.vk_session,user,msg,event.chat_id)
+						handler.post_name(self.vk_session,user,msg,event.chat_id)
 						handler.agree_fight(self.vk_session,user,msg,event.chat_id)
 						handler.kick_fight(self.vk_session,user,msg,event.chat_id)
-						
+
+
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")
 			# 	my_fail.write(f"{datetime.datetime.now()} - {e}\n")

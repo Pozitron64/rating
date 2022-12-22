@@ -143,7 +143,7 @@ def cancel_fight():
 
 def casino():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Рулеточка", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Рулетка", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Блэк джек", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Слоты", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
@@ -307,7 +307,7 @@ def chat_work_menu():
 
 def chat_rat_modify_menu(user):
 	keyboard = VkKeyboard(one_time=False, inline=True)
-	if user.points > 0:
+	if user.user.points > 0:
 		keyboard.add_button(label="+3 хп",
 							color=VkKeyboardColor.POSITIVE)
 		keyboard.add_button(label="+1 атака",

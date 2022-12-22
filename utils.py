@@ -24,20 +24,20 @@ def send_some_msg(vk_session, user_id, inter, chat_id=None):
 
 
 def card_generation() -> list:
-    cards = ["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"]
-    suits = ['&#9824;', '&#9827;', '&#9829;', '&#9830;']
-    card = "["
-    card += choice(cards)
-    if card[1:] in ("2", "3", "4", "5", "6", "7", "8", "9"):
-        value = int(card[1:])
-    elif card[1:] in ("T", "J", "Q", "K"):
-        value = 10
-    elif card[1:] == "A":
-        value = 1
-    card += choice(suits)
-    card += "] "
-    out = [card, int(value)]
-    return out
+	cards = ["2", "3", "4", "5", "6", "7", "8", "9", "T", "J", "Q", "K", "A"]
+	suits = ['&#9824;', '&#9827;', '&#9829;', '&#9830;']
+	card = "["
+	card += choice(cards)
+	if card[1:] in ("2", "3", "4", "5", "6", "7", "8", "9"):
+		value = int(card[1:])
+	elif card[1:] in ("T", "J", "Q", "K"):
+		value = 10
+	elif card[1:] == "A":
+		value = 1
+	card += choice(suits)
+	card += "] "
+	out = [card, int(value)]
+	return out
 
 
 def is_int(s):
@@ -49,23 +49,25 @@ def is_int(s):
 
 
 def exceptions(vk_session,user,chat_id,exception):
-    if ('крыса дерется') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
-    if ('крыса меняет имя') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
-    if ('крыса работает') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_workig_now(user,chat_id),chat_id)
-    if ('игра уже идет') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
-    if ('игра еще не начата') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
-    if ('попытка вернуть крысу с работы, когда она не на работе') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_started(user,chat_id),chat_id)
-    if ('отправка уже работающей крысы на работу') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_already_started(user,chat_id),chat_id)
-    if ('попытка вернуться с работы раньше времнени') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_end(user,chat_id),chat_id)
-    if ('нет камня эволюции') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
-    if ('у крысы недостаточно денег') in exception.args:
-        send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
+	if ('крыса дерется') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+	if ('крыса меняет имя') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+	if ('крыса работает') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_workig_now(user,chat_id),chat_id)
+	if ('игра уже идет') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
+	if ('игра еще не начата') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
+	if ('попытка вернуть крысу с работы, когда она не на работе') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_started(user,chat_id),chat_id)
+	if ('отправка уже работающей крысы на работу') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_already_started(user,chat_id),chat_id)
+	if ('попытка вернуться с работы раньше времнени') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_end(user,chat_id),chat_id)
+	if ('нет камня эволюции') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
+	if ('у крысы недостаточно денег') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
+	if ('у крысы недостаточно энергии') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energy(user,chat_id),chat_id)
