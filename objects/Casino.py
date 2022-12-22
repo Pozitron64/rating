@@ -8,9 +8,9 @@ class Casino():
 		self.user = user
 		# self.user.user.bet =bet
 
-	def roullete(self,bet,ishod):
+	def roulette(self,bet,ishod):
 		self.user.take_money(self.user.user.bet)
-		game = self.roullete_spin()
+		game = self.roulette_spin()
 		if ishod== 'зеленое' and ishod in game[1]:
 			self.user.user.money +=bet*35
 			self.user.save()
@@ -23,7 +23,7 @@ class Casino():
 			return game[0],0
 
 
-	def roullete_spin(self):
+	def roulette_spin(self):
 		roll = randint(0, 36)
 		roullet = [32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9,
 							22, 18, 29, 7, 28, 12, 35, 3, 26]
