@@ -43,6 +43,8 @@ class Vk_bot:
 						handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
 						handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
 						handler.desagree_fight(self.vk_session,user,msg,event.chat_id)
+						handler.agree_fight(self.vk_session,user,msg,event.chat_id)
+						handler.kick_fight(self.vk_session,user,msg,event.chat_id)
 						
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")

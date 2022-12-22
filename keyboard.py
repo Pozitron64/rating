@@ -107,7 +107,7 @@ def user_rat_modify_menu(user):
 
 def user_fight_attack_menu():
 	keyboard = VkKeyboard(one_time=True, inline=False)
-	keyboard.add_button(label="Голова", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Голову", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_button(label="Тело", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_button(label="Ноги", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
@@ -115,7 +115,7 @@ def user_fight_attack_menu():
 
 def user_fight_defend_menu():
 	keyboard = VkKeyboard(one_time=True, inline=False)
-	keyboard.add_button(label="Голова", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Голову", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Тело", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Ноги", color=VkKeyboardColor.PRIMARY)
 	return keyboard
@@ -123,7 +123,7 @@ def user_fight_defend_menu():
 
 def user_check_fight_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Согласен", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Согласится", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Отказаться", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
@@ -325,19 +325,19 @@ def chat_rat_modify_menu(user):
 	return keyboard
 
 
-def chat_fight_menu():
-	keyboard = VkKeyboard(inline=True)
-	keyboard.add_button(label="Голова", color=VkKeyboardColor.NEGATIVE)
-	keyboard.add_button(label="Тело", color=VkKeyboardColor.NEGATIVE)
-	keyboard.add_button(label="Ноги", color=VkKeyboardColor.NEGATIVE)
-	return keyboard
+# def chat_fight_menu():
+# 	keyboard = VkKeyboard(inline=True)
+# 	keyboard.add_button(label="Голова", color=VkKeyboardColor.NEGATIVE)
+# 	keyboard.add_button(label="Тело", color=VkKeyboardColor.NEGATIVE)
+# 	keyboard.add_button(label="Ноги", color=VkKeyboardColor.NEGATIVE)
+# 	return keyboard
 
 
-def chat_check_fight_menu():
-	keyboard = VkKeyboard(inline=True)
-	keyboard.add_button(label="Согласен", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="Отказаться", color=VkKeyboardColor.NEGATIVE)
-	return keyboard
+# def chat_check_fight_menu():
+# 	keyboard = VkKeyboard(inline=True)
+# 	keyboard.add_button(label="Согласен", color=VkKeyboardColor.POSITIVE)
+# 	keyboard.add_button(label="Отказаться", color=VkKeyboardColor.NEGATIVE)
+# 	return keyboard
 
 
 def chat_confirm_meny():

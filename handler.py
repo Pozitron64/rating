@@ -139,10 +139,10 @@ def desagree_fight(vk_session, user, event_message, chat_id=None):
 
 
 def kick_fight(vk_session, user, event_message, chat_id=None):
-	if event_message in ('голову','тело','ноги'):
+	if event_message.lower() in ('голову','тело','ноги'):
 		duel = Fight(user)
 		if duel is not None:
-
+			duel.kick_fight(user, vk_session, event_message.lower())
 
 def roulette(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()

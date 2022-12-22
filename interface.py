@@ -443,14 +443,85 @@ def waiting_fight(user):
 def start_fight(user1, user2):
     msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
           f'Характеристики {user1.user.name}\n' \
-          f'&#128298; Урон: {user1.user.damage} / {user1.user.damage} \n ' \
-          f'&#10084; Здоровье: {user1.user.health_max} / {user1.user.health_max} \n' \
-          f'&#9889; Энергия: {user1.user.energy_max} / {user1.user.energy_max} \n' \
-          f'Характеристики {user2.user.name}\n"' \
-          f'&#128298; Урон: {user2.user.damage} / {user2.user.damage} \n' \
-          f'&#10084; Здоровье: {user2.user.health_max} / {user2.user.health_max} \n' \
-          f'&#9889; Энергия: {user2.user.energy_max} / {user2.user.energy_max} \n'
+          f'&#128298; Урон: {user1.changable_values.damage_now} / {user1.user.damage} \n ' \
+          f'&#10084; Здоровье: {user1.changable_values.health_now} / {user1.user.health_max} \n' \
+          f'&#9889; Энергия: {user1.changable_values.energy_now} / {user1.user.energy_max} \n' \
+          f'Характеристики {user2.user.name}\n' \
+          f'&#128298; Урон: {user2.changable_values.damage_now} / {user2.user.damage} \n' \
+          f'&#10084; Здоровье: {user2.changable_values.health_now} / {user2.user.health_max} \n' \
+          f'&#9889; Энергия: {user2.changable_values.energy_now} / {user2.user.energy_max} \n'
     key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def start_friendly_fight(user1, user2, fight):
+    msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
+          f'Характеристики {user1.user.name}\n' \
+          f'&#128298; Урон: {fight.fight.damage_friendly1} / {user1.user.damage} \n ' \
+          f'&#10084; Здоровье: {fight.fight.health_friendly1} / {user1.user.health_max} \n' \
+          f'&#9889; Энергия: {fight.fight.energy_friendly1} / {user1.user.energy_max} \n' \
+          f'Характеристики {user2.user.name}\n' \
+          f'&#128298; Урон: {fight.fight.damage_friendly2} / {user2.user.damage} \n' \
+          f'&#10084; Здоровье: {fight.fight.health_friendly2} / {user2.user.health_max} \n' \
+          f'&#9889; Энергия: {fight.fight.energy_friendly2} / {user2.user.energy_max} \n'
+    key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def defend_fight():
+    msg = "Что защищаете"
+    key = keyboard.user_fight_defend_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def round_fight(msg):
+    key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def end_fight(msg):
+    key = keyboard.user_my_rat_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def none_defend_fight():
+    msg = "Тебе не хватило сил поднять щит"
+    key = None
     photo = None
 
     out = {
@@ -463,7 +534,7 @@ def start_fight(user1, user2):
 
 def check_fight(user):
     msg = f'{user.user.name} вызвал вас на дружеский поединок'
-    key = keyboard.chat_check_fight_menu()
+    key = keyboard.user_check_fight_menu()
     photo = None
 
     out = {

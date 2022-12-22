@@ -60,7 +60,8 @@ class User():
 
 	def get_character_by_name(self, name):
 		try:
-			return Character().get(name=name)
+			user = Character().get(name=name)
+			return User(user.vk_id)
 		except:
 			raise Exception('крысы с таким именем нет')
 
