@@ -100,6 +100,32 @@ def casino_menu(user, chat_id):
 	return out
 
 
+def name_change(user, chat_id):
+	msg = f'Введите имя персонажа'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def name_confirm(user, chat_id):
+	msg = f'Изменить имя на: {user.user.required}. Все верно?\n'
+	key = keyboard.user_confirm_meny() if not chat_id else keyboard.chat_confirm_meny()
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
 def work1_start(user, work, chat_id):
 	msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 15 минут\n'
 	key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
@@ -198,7 +224,7 @@ def blackjack_show(user, chat_id, bj):
 
 def winbj(user, chat_id, bj):
 	msg = blackjack(
-					bj) + f'Блэк Джек &#128526;\n' + win(user,math.ceil(user.user.bet*2.5)) + balnce(user)
+					bj) + f'Блэк Джек &#128526;\n' + win(user,math.ceil(user.user.bet*2.5))
 	key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
 	photo = None
 
@@ -263,7 +289,7 @@ def win_roulette(user, chat_id, prize):
 
 
 def loss_roulette(user, chat_id, win):
-	msg = 'Выпало' + win[0] + loss(user)
+	msg = 'Выпало ' + win[0] + loss(user)
 	key = keyboard.roulette(user.user.bet) if not chat_id else None
 	photo = None
 
@@ -329,7 +355,20 @@ def buy(user, chat_id):
 
 def increace_complite(user, chat_id):
 	msg = f'Характеристики повышены'
-	key = keyboard.user_rat_modify_menu() if not chat_id else keyboard.chat_rat_modify_menu()
+	key = keyboard.user_rat_modify_menu(user) if not chat_id else keyboard.chat_rat_modify_menu(user)
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def lvl_up(user, chat_id):
+	msg = f'Поздравляю, вы получили уровень!!!'
+	key = None
 	photo = None
 
 	out = {
@@ -677,7 +716,7 @@ def interface_name(user):
 
 
 def interface_lvl(user):
-    return f"⭐ Уровень: {user.user.lvl} ({user.user.xp}/120) \n"  # !!!!!!!
+    return f"⭐ Уровень: {user.user.lvl} ({user.user.xp}/{user.lvl_check()[1]}) \n"  # !!!!!!!
 
 
 def interface_points(user):
@@ -689,7 +728,7 @@ def interface_clan_user(user):
 
 
 def interface_premium(user):
-    return f"{'&#9989; Премиум аккаунт ' if user.user.premium == 'admin' else '&#10060; Обычный работяга'}\n"
+    return f"{'&#9989; Премиум аккаунт ' if user.user.premium in( 'admin','premium') else '&#10060; Обычный работяга'}\n"
 
 
 def interface_money(user):
@@ -697,15 +736,15 @@ def interface_money(user):
 
 
 def interface_damage(user):
-    return f"🔪 Урон: {math.ceil(user.user.damage * (user.user.evolve_damage * 0.1 + 1))}\n"
+    return f"🔪 Урон: {math.ceil(user.user.damage * user.changable_values.damage_multiplier)}\n"
 
 
 def interface_health(user):
-    return f"❤ Здоровье: {user.user.health_max}\n"
+    return f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max*user.changable_values.hp_multiplier)}\n"
 
 
 def interface_energy(user):
-    return f"⚡ Энергия: {user.user.energy_max}\n"
+    return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max*user.changable_values.energy_multiplier)}\n"
 
 
 def balnce(user):

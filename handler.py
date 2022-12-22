@@ -30,12 +30,12 @@ def my_rat(vk_session, user, event_message, chat_id=None):
 
 def my_hole(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'моя нора':
-		# try:
+		try:
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
-		# except Exception as exception:
-		# 	utils.exceptions(vk_session,user,chat_id,exception)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def street(vk_session, user, event_message, chat_id=None):
@@ -104,7 +104,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 			except Exception as exception:
 				utils.exceptions(vk_session,user,chat_id,exception)
 		elif msg[1] in ('энергетик'):
-			# try:
+			try:
 				cost = 200
 				user.not_name_change_check()
 				user.not_fight_check()
@@ -112,8 +112,8 @@ def buy(vk_session, user, event_message, chat_id=None):
 				user.inventory.energetics+=1
 				user.save()
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
-			# except Exception as exception:
-			# 	utils.exceptions(vk_session,user,chat_id,exception)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
 		elif msg[1] in ('пиво'):
 			try:
 				cost = 200
@@ -143,8 +143,42 @@ def name_change(vk_session, user, event_message, chat_id=None):
 		try:
 			user.not_fight_check()
 			user.not_work_check()
-			user.user.status = 'name_change'
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+			user.user.status = 'name_setup'
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def post_name(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() not in ('начать','принять','отменить','сменить имя','изменить имя','поменять имя'):
+		try:
+			if user.user.status == 'name_setup':
+				user.user.required = event_message
+				user.user.status = 'name_confirm'
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def confirm(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('принять'):
+		try:
+			if user.user.status == 'name_confirm':
+				user.user.name=user.user.required
+				user.user.status = 'wait'
+				user.save()
+			# utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('отменить'):
+		try:
+			if user.user.status == 'name_confirm':
+				user.user.name=user.user.required
+				user.user.status = 'name_setup'
+				user.save()
+			# utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 	
@@ -158,6 +192,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.take_points()
 			user.user.energy_max +=2
+			user.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
@@ -167,6 +202,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.take_points()
 			user.user.damage +=1
+			user.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
@@ -176,6 +212,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.take_points()
 			user.user.health_max +=2
+			user.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
@@ -352,6 +389,8 @@ def work(vk_session, user, event_message, chat_id=None):
 			work = Work(user)
 			payment = work.end()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.work_end(user,work,payment,chat_id,),chat_id)
+			if user.lvl_check()[0] == True:
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.lvl_up(user,chat_id,),chat_id)
 			work.delete_model()
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
@@ -375,14 +414,14 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 	elif len(msg)==2:
 		if msg[0]+msg[1] in ('блэкджек','блэкджэк','блекджек','блекджек'):
-			# try:
+			try:
 				user.not_fight_check()
 				user.not_name_change_check()
 				user.user.From = "blackjack"
 				user.save()
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id),chat_id)
-			# except Exception as exception:
-			# 		utils.exceptions(vk_session,user,chat_id,exception)
+			except Exception as exception:
+					utils.exceptions(vk_session,user,chat_id,exception)
 
 
 	elif msg[0] in ('еще','ещё','еше'):

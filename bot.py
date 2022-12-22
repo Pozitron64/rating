@@ -49,6 +49,9 @@ class Vk_bot:
 						handler.use_points(self.vk_session,user,msg,event.chat_id)
 						handler.buy(self.vk_session,user,msg,event.chat_id)
 						handler.desagree_fight(self.vk_session,user,msg,event.chat_id)
+						handler.name_change(self.vk_session,user,msg,event.chat_id)
+						handler.confirm(self.vk_session,user,msg,event.chat_id)
+						handler.post_name(self.vk_session,user,msg,event.chat_id)
 						
 					
 			# except Exception as e:
