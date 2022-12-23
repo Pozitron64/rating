@@ -112,7 +112,7 @@ class Fight():
 					utils.send_some_msg(vk_session, user2.user.vk_id,
 										interface.defoult_interface_with_key(f"{user1.user.name} просрочил время, ты выиграл бой"))
 					utils.send_some_msg(vk_session, user1.user.vk_id, interface.defoult_interface_with_key(
-						f"{user1.user.name} выиграл {config.price_fight * 1.7} 🧀 хавчика"))
+						f"{user1.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 				elif who2:
 					user1 = User(self.fight.vk_id1)
 					user2 = User(self.fight.vk_id2)
@@ -127,7 +127,7 @@ class Fight():
 					utils.send_some_msg(vk_session, user1.user.vk_id,
 										interface.defoult_interface_with_key(f"{user2.user.name} просрочил время, ты выиграл бой"))
 					utils.send_some_msg(vk_session, user2.user.vk_id, interface.defoult_interface_with_key(
-						f"{user2.user.name} выиграл {config.price_fight * 1.7} 🧀 хавчика"))
+						f"{user2.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 				else:
 					utils.send_some_msg(vk_session, user.user.vk_id,
 										interface.defoult_interface("Не бугурти, у соперника ещё есть время"))
@@ -135,7 +135,7 @@ class Fight():
 	def agree_fight(self, user, vk_session):
 		self.status_check_friendly_start(user)
 		self.fight.agree2 = False
-		self.fight.health_friendly2 = math.ceil(user.user.health_max * user.changable_values.health_multiplier)
+		self.fight.health_friendly2 = math.ceil(user.user.health_max * user.changable_values.hp_multiplier)
 		self.fight.energy_friendly2 = math.ceil(user.user.energy_max * user.changable_values.energy_multiplier)
 		self.fight.damage_friendly2 = math.ceil(user.user.damage * user.changable_values.damage_multiplier)
 		self.fight.save()
@@ -283,7 +283,7 @@ class Fight():
 				if self.fight.attack1 == "тело":
 					smile1 = "&#128085;"
 					if damage2 > 1:
-						damage2 = math.ceil(damage2 * config.coef_low_attack)
+						damage2 -= math.ceil(damage2 * config.coef_low_attack)
 				message += f"{user1.user.name} ударил в {self.fight.attack1}{smile1} и попал, {user2.user.name} защищал {self.fight.defend2}{smile2}\n"
 			else:
 				message += f"{user2.user.name} защитил {self.fight.defend2}{smile2} от удара {user1.user.name}\n"
@@ -305,7 +305,7 @@ class Fight():
 				if self.fight.attack2 == "тело":
 					smile2 = "&#128085;"
 					if damage1 > 1:
-						damage1 = math.ceil(damage1 * config.coef_low_attack)
+						damage1 -= math.ceil(damage1 * config.coef_low_attack)
 				message += f"{user2.user.name} ударил в {self.fight.attack2}{smile2} и попал, {user1.user.name} защищал {self.fight.defend1}{smile1}\n"
 			else:
 				message += f"{user1.user.name} защитил {self.fight.defend1}{smile1} от удара {user2.user.name}\n"
@@ -318,13 +318,13 @@ class Fight():
 			user1.save()
 			user2.save()
 			message += f'Характеристики {user1.user.name}\n' \
-					   f'&#128298; Урон: {user1.changable_values.damage_now} / {user1.user.damage * user1.changable_values.damage_multiplier} \n ' \
-					   f'&#10084; Здоровье: {user1.changable_values.health_now} / {user1.user.health_max * user1.changable_values.health_multiplier} \n' \
-					   f'&#9889; Энергия: {user1.changable_values.energy_now} / {user1.user.energy_max * user1.changable_values.energy_multiplier} \n' \
+					   f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+					   f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+					   f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
 					   f'Характеристики {user2.user.name}\n' \
-					   f'&#128298; Урон: {user2.changable_values.damage_now} / {user2.user.damage * user2.changable_values.damage_multiplier} \n' \
-					   f'&#10084; Здоровье: {user2.changable_values.health_now} / {user2.user.health_max * user2.changable_values.health_multiplier} \n' \
-					   f'&#9889; Энергия: {user2.changable_values.energy_now} / {user2.user.energy_max * user2.changable_values.energy_multiplier} \n'
+					   f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
+					   f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
+					   f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
 
 			if user1.changable_values.health_now > 0 and user2.changable_values.health_now > 0:
 				self.fight.attack1 = None
@@ -368,7 +368,7 @@ class Fight():
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.defoult_interface_with_key(
-					f"{user1.user.name} выиграл {config.price_fight * 1.7} 🧀 хавчика"))
+					f"{user1.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 
 			if user1.changable_values.health_now <= 0 and user2.changable_values.health_now > 0:
 				user1.changable_values.health_now = 0
@@ -384,7 +384,7 @@ class Fight():
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.defoult_interface_with_key(
-					f"{user1.user.name} выиграл {config.price_fight * 1.7} 🧀 хавчика"))
+					f"{user2.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 
 		if self.fight.status_fight == "friendly":
 			damage1 = self.fight.damage_friendly1
@@ -408,7 +408,7 @@ class Fight():
 				if self.fight.attack1 == "тело":
 					smile1 = "&#128085;"
 					if damage2 > 1:
-						damage2 = math.ceil(damage2 * config.coef_low_attack)
+						damage2 -= math.ceil(damage2 * config.coef_low_attack)
 				message += f"{user1.user.name} ударил в {self.fight.attack1}{smile1} и попал, {user2.user.name} защищал {self.fight.defend2}{smile2}\n"
 			else:
 				message += f"{user2.user.name} защитил {self.fight.defend2}{smile2} от удара {user1.user.name}\n"
@@ -430,7 +430,7 @@ class Fight():
 				if self.fight.attack2 == "тело":
 					smile2 = "&#128085;"
 					if damage1 > 1:
-						damage1 = math.ceil(damage1 * config.coef_low_attack)
+						damage1 -= math.ceil(damage1 * config.coef_low_attack)
 				message += f"{user2.user.name} ударил в {self.fight.attack2}{smile2} и попал, {user1.user.name} защищал {self.fight.defend1}{smile1}\n"
 			else:
 				message += f"{user1.user.name} защитил {self.fight.defend1}{smile1} от удара {user2.user.name}\n"
@@ -442,13 +442,13 @@ class Fight():
 				self.fight.energy_friendly2 = 0
 			message += f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
 					   f'Характеристики {user1.user.name}\n' \
-					   f'&#128298; Урон: {self.fight.damage_friendly1} / {user1.user.damage} \n ' \
-					   f'&#10084; Здоровье: {self.fight.health_friendly1} / {user1.user.health_max} \n' \
-					   f'&#9889; Энергия: {self.fight.energy_friendly1} / {user1.user.energy_max} \n' \
+					   f'&#128298; Урон: {self.fight.damage_friendly1} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+					   f'&#10084; Здоровье: {self.fight.health_friendly1} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+					   f'&#9889; Энергия: {self.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
 					   f'Характеристики {user2.user.name}\n' \
-					   f'&#128298; Урон: {self.fight.damage_friendly2} / {user2.user.damage} \n' \
-					   f'&#10084; Здоровье: {self.fight.health_friendly2} / {user2.user.health_max} \n' \
-					   f'&#9889; Энергия: {self.fight.energy_friendly2} / {user2.user.energy_max} \n'
+					   f'&#128298; Урон: {self.fight.damage_friendly2} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
+					   f'&#10084; Здоровье: {self.fight.health_friendly2} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
+					   f'&#9889; Энергия: {self.fight.energy_friendly2} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
 
 			if self.fight.health_friendly1 > 0 and self.fight.health_friendly2 > 0:
 				self.fight.attack1 = None

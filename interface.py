@@ -808,7 +808,7 @@ def check_fight(user):
 
 
 def arena():
-    msg = f'С кем в этот раз сразимся?'
+    msg = f'Стоймость боя со слуйчайным противником 50 хавчика🧀,\n при победе ты получишь 85 хавчика🧀.\nПравила боя - https://vk.com/@theratbot-gaid'
     key = keyboard.arena()
     photo = None
 

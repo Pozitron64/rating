@@ -306,9 +306,12 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 
 def check_time(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'соперник вышел':
-		duel = Fight(user)
-		if duel is not None:
-			duel.check_time(user, vk_session)
+		try:
+			duel = Fight(user)
+			if duel is not None:
+				duel.check_time(user, vk_session)
+		except Exception as exception:
+			utils.exceptions(vk_session, user, chat_id, exception)
 
 
 def agree_fight(vk_session, user, event_message, chat_id=None):
