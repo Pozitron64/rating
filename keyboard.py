@@ -10,6 +10,8 @@ def user_main_menu():
 	keyboard.add_line()
 	keyboard.add_button(label="Казино", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Арена", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Магазин", color=VkKeyboardColor.PRIMARY)
 	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
@@ -22,11 +24,11 @@ def user_start():
 
 def user_shop_menu():
 	keyboard = VkKeyboard(inline=False)
-	keyboard.add_button(label="Купить аптечку 200 хавчика", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Купить аптечку", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_line()
-	keyboard.add_button(label="Купить энергетик 250 хавчика", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Купить энергетик", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Купить камень эволюции\n3000 хавчика", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Купить камень эволюции", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
 	keyboard.add_button(label="Инвентарь", color=VkKeyboardColor.SECONDARY)
 	return keyboard
@@ -37,8 +39,6 @@ def user_inventory_menu():
 	keyboard.add_button(label="Использовать аптечку", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
 	keyboard.add_button(label="Использовать энергетик", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_line()
-	keyboard.add_button(label="В магазин", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
 	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.SECONDARY)
 	return keyboard
@@ -95,9 +95,6 @@ def user_rat_modify_menu(user):
 		keyboard.add_button(label="+2 энергии",
 							color=VkKeyboardColor.POSITIVE)
 		keyboard.add_line()
-	# keyboard.add_button(label="Получить уровень",
-	# 										color=VkKeyboardColor.POSITIVE)
-	# keyboard.add_line()
 	keyboard.add_button(label="Пройти эволюцию",
 						color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
@@ -234,6 +231,8 @@ def chat_main_menu():
 	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.PRIMARY)
 	# keyboard.add_line()
 	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Магазин", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
 	return keyboard
 
 
@@ -249,19 +248,17 @@ def chat_inventory_menu():
 	keyboard.add_line()
 	keyboard.add_button(label="Использовать энергетик", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
-	keyboard.add_button(label="В магазин", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_line()
 	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.SECONDARY)
 	return keyboard
 
 
 def chat_shop_menu():
 	keyboard = VkKeyboard(inline=True)
-	keyboard.add_button(label="Купить аптечку 200 хавчика", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Купить аптечку", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_line()
-	keyboard.add_button(label="Купить энергетик 250 хавчика", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Купить энергетик", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Купить камень эволюции\n3000 хавчика", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Купить камень эволюции", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
 	keyboard.add_button(label="Инвентарь", color=VkKeyboardColor.SECONDARY)
 	return keyboard

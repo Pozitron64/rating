@@ -75,6 +75,21 @@ class User():
 		self.changable_values.save()
 
 
+	def name_setup(self,name):
+		if self.user.status == 'name_setup':
+			if len(name)<20:
+				if ' ' not in name:
+					self.user.required = name
+					self.user.status = 'name_confirm'
+					self.save()
+				else:
+					raise Exception('имя с пробелами')
+			else:
+				raise Exception('слишком длиное имя')
+		else:
+			pass
+
+
 	def lvl_check(self):
 		if self.user.lvl == 1:
 			if self.user.xp >= 10:
@@ -174,10 +189,12 @@ class User():
 
 	def hp_regen(self):
 		self.changable_values.health_now =ceil(self.user.health_max * self.changable_values.hp_multiplier)
+		self.save()
 
 
 	def energy_regen(self):
 		self.changable_values.energy_now =ceil(self.user.energy_max * self.changable_values.energy_multiplier)
+		self.save()
 
 
 	# def hp_regen(self):

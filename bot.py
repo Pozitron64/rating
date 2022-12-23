@@ -44,6 +44,7 @@ class Vk_bot:
 						handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
 						handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
 						handler.roulette(self.vk_session,user,msg,event.chat_id)
+						handler.onehand(self.vk_session,user,msg,event.chat_id)
 						handler.use(self.vk_session,user,msg,event.chat_id)
 						handler.shop(self.vk_session,user,msg,event.chat_id)
 						handler.use_points(self.vk_session,user,msg,event.chat_id)
