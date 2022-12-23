@@ -174,11 +174,13 @@ class User():
 
 	def hp_regen(self):
 		self.changable_values.health_now =ceil(self.user.health_max * self.changable_values.hp_multiplier)
+		self.save()
 
 
 	def energy_regen(self):
 		self.changable_values.energy_now =ceil(self.user.energy_max * self.changable_values.energy_multiplier)
-
+		self.save()
+		
 
 	# def hp_regen(self):
 	# 	self.changable_values.damage_now =ceil(self.user.damage * self.changable_values.hp_multiplier)

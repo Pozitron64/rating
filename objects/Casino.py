@@ -1,6 +1,7 @@
 
-
-from random import randint
+from peewee import *
+from random import randint,choice
+from model.Const_model import Const
 
 
 class Casino():
@@ -48,6 +49,49 @@ class Casino():
 			res.append("нечетное")
 
 		return s,res
+
+
+	def slot(self, bet):
+		symbol = ['&#127823;', '&#127826;', '&#127819;', '&#128142;', '&#128176;', '&#128001;']
+		res = ""
+		res += choice(symbol)
+		res += choice(symbol)
+		res += choice(symbol)
+		res+='\n'
+		self.user.take_money(bet)
+		if res == "&#127823;&#127823;&#127823;\n":
+			self.user.user.money+=bet*3
+			self.user.save()
+			return [res, bet*3]
+		if res == "&#127826;&#127826;&#127826;\n":
+			self.user.user.money+=bet*3
+			self.user.save()
+			return [res, bet]
+		if res == "&#127819;&#127819;&#127819;\n":
+			self.user.user.money+=bet
+			self.user.save()
+			return [res, bet*5]
+		if res == "&#128142;&#128142;&#128142;\n":
+			self.user.user.money+=bet*5
+			self.user.save()
+			return [res, "бриллианты"]
+		if res == "&#128176;&#128176;&#128176;\n":
+			self.user.user.money+=bet*10
+			self.user.save()
+			return [res, bet*10]
+		if res == "&#128001;&#128001;&#128001;\n":
+			win =  Const().get(name='jackpot')
+			self.user.user.money+= win.values
+			self.user.save()
+			win.values = 500
+			win.save()
+			return [res, win.values]
+		else:
+			win =  Const().get(name='jackpot')
+			win.values += bet//5
+			win.save()
+			return [res, 0]
+
 
 	def status_check(self,user):
 		if user.user.status in ('fight'):

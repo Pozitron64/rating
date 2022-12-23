@@ -2,7 +2,9 @@ import math
 import keyboard
 import config
 from datetime import datetime
+from model.Const_model import Const
 from objects.Work import Work
+import utils
 
 def rat(user, chat_id):
 	msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
@@ -314,6 +316,44 @@ def roulette_menu(user, chat_id):
 	return out
 
 
+def win_onehand(user, chat_id, prize):
+	msg = jackpot(user) + 'Выпало \n' + prize[0] + win(user,prize[1])
+	key = keyboard.onehand(user.user.bet) if not chat_id else None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def loss_onehand(user, chat_id, win):
+	msg = jackpot(user) +  'Выпало \n' + win[0] + 'Ничего не сыграло \n' + balnce(user)
+	key = keyboard.onehand(user.user.bet) if not chat_id else None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def onehand_menu(user, chat_id):
+	msg = 'Сыграем?\n' + jackpot(user)
+	key = keyboard.onehand(user.user.bet) if not chat_id else None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
 def blackjeck_menu(user, chat_id):
 	msg = 'Сыграем?\n'
 	key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
@@ -342,6 +382,19 @@ def inventory(user, chat_id):
 
 def buy(user, chat_id):
 	msg = f'Товар добавлен в ваш инвентарь\n'
+	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def shop(user, chat_id):
+	msg = f'А я всё думал, когда же ты появишься!\n'
 	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
 	photo = None
 
@@ -486,6 +539,32 @@ def wrong_no_energy(user, chat_id):
 
 def wrong_no_evolve_stone(user, chat_id):
 	msg = 'У вас нет камня эволюции, вы можете приобрести его в магзине за 3000🧀\n'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def wrong_no_kit(user, chat_id):
+	msg = 'У вас нет аптечки, вы можете приобрести ее в магзине за 200🧀\n'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def wrong_no_energetics(ser, chat_id):
+	msg = 'У вас нет энергетика, вы можете приобрести его в магзине за 250🧀\n'
 	key = None
 	photo = None
 
@@ -782,6 +861,12 @@ def loss(user, chat_id=None):
     return msg
 
 
+def jackpot(user):
+	jackpott = Const().get(name='jackpot')
+	msg = f"Джекпот: {jackpott.values}🧀\n\n"
+	return msg
+
+
 def interface_name(user):
     return f"🐀 Имя крысы: {user.user.name}\n"
 
@@ -811,11 +896,12 @@ def interface_damage(user):
 
 
 def interface_health(user):
-    return f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max*user.changable_values.hp_multiplier)}\n"
+	msg =f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max*user.changable_values.hp_multiplier)}\n" + utils.indecators_view(user.changable_values.health_now, math.ceil(user.user.health_max*user.changable_values.hp_multiplier))
+	return msg
 
 
 def interface_energy(user):
-    return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max*user.changable_values.energy_multiplier)}\n"
+    return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max*user.changable_values.energy_multiplier)}\n" + utils.indecators_view(user.changable_values.energy_now, math.ceil(user.user.energy_max*user.changable_values.energy_multiplier))
 
 
 def balnce(user):

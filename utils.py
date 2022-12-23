@@ -4,23 +4,23 @@ import interface
 
 def send_some_msg(vk_session, user_id, inter, chat_id=None):
 
-    if (chat_id == None):
-        post = {"user_id": user_id, "random_id": 0}
-    else:
-        post = {"chat_id": chat_id, "random_id": 0}
+	if (chat_id == None):
+		post = {"user_id": user_id, "random_id": 0}
+	else:
+		post = {"chat_id": chat_id, "random_id": 0}
 
-    post["message"] = inter.get('msg')
+	post["message"] = inter.get('msg')
 
-    if inter.get('key') == "cls_keyboard":
-        post["keyboard"] = VkKeyboard.get_empty_keyboard()
-    elif inter.get('key'):
-        post["keyboard"] = inter.get('key').get_keyboard()
+	if inter.get('key') == "cls_keyboard":
+		post["keyboard"] = VkKeyboard.get_empty_keyboard()
+	elif inter.get('key'):
+		post["keyboard"] = inter.get('key').get_keyboard()
 
-    if (inter.get('photo') is not None):
-        post["attachment"] = inter.get('photo')
-    post["disable_mentions"] = 1
+	if (inter.get('photo') is not None):
+		post["attachment"] = inter.get('photo')
+	post["disable_mentions"] = 1
 
-    return vk_session.method("messages.send", post)
+	return vk_session.method("messages.send", post)
 
 
 def card_generation() -> list:
@@ -41,11 +41,30 @@ def card_generation() -> list:
 
 
 def is_int(s):
-    try:
-        int(s)
-        return True
-    except ValueError:
-        return False
+	try:
+		int(s)
+		return True
+	except ValueError:
+		return False
+
+
+def indecators_view(first_get, second_get):
+	first = first_get
+	second = second_get
+	if first_get < 0:
+			first = 0
+	if second_get < 0:
+			second = 0
+	n = (first * 100 // second) // 10
+	s = ""
+	if first != 0 and n == 0:
+			n += 1
+	for i in range(n):
+			s += f"■"
+	for i in range(10 - n):
+			s += f"□"
+	s+='\n'
+	return s
 
 
 def exceptions(vk_session,user,chat_id,exception):
@@ -67,6 +86,10 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_end(user,chat_id),chat_id)
 	if ('нет камня эволюции') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
+	if ('нет аптечки') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_kit(user,chat_id),chat_id)
+	if ('нет энергеика') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energetics(user,chat_id),chat_id)
 	if ('у крысы недостаточно денег') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
 	if ('у крысы недостаточно энергии') in exception.args:

@@ -20,12 +20,12 @@ def start(vk_session, user, event_message, chat_id=None):
 
 def my_rat(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('мой крысюк', "моя крыса"):
-		try:
+		# try:
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
+		# except Exception as exception:
+		# 	utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def my_hole(vk_session, user, event_message, chat_id=None):
@@ -83,7 +83,7 @@ def shop(vk_session, user, event_message, chat_id=None):
 		try:
 			user.not_fight_check()
 			user.not_name_change_check()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.shop(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -357,6 +357,31 @@ def roulette(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 
 
+def onehand(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower()
+	msg= msg.split()
+	if msg[0] in ('однорукий'):
+		if len(msg) == 2:
+			try:
+				casino = Casino(user)
+				casino.status_check(user)
+				win = casino.slot(int(msg[1]))
+				if win[1] > 0:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.win_onehand(user,chat_id,win),chat_id)
+				else:
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_onehand(user,chat_id,win),chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
+		elif len(msg) ==1:
+			try:
+				user.not_fight_check()
+				user.not_name_change_check()
+				user.user.From = "onehand"
+				user.save()
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.onehand_menu(user,chat_id),chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session,user,chat_id,exception)
+
 
 def bet_change(vk_session, user, event_message, chat_id=None):
 		msg = event_message.lower()
@@ -375,6 +400,8 @@ def bet_change(vk_session, user, event_message, chat_id=None):
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.blackjack_menu(user,chat_id,),chat_id)
 				elif user.user.From in('roulette'):
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.roulette_menu(user,chat_id,),chat_id)
+				elif user.user.From in('onehand'):
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.onehand_menu(user,chat_id,),chat_id)
 
 
 def work(vk_session, user, event_message, chat_id=None):
@@ -459,9 +486,9 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 			result= bj.end_game()
 			if result == "win":
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.win_blackjack(user,chat_id,bj),chat_id)
-			if result == "draw":
+			elif result == "draw":
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.draw_blackjack(user,chat_id,bj),chat_id)
-			if result == "loss":
+			elif result == "loss":
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.loss_blackjeck(user,chat_id,bj),chat_id)
 			bj.delete_model()
 		except Exception as exception:

@@ -133,7 +133,7 @@ class BlackJack:
 				elif self.bj.player_sum  == self.bj.dealer_sum + self.bj.dealer_check_A:
 					return 'draw'
 				elif self.bj.player_sum  < self.bj.dealer_sum + self.bj.dealer_check_A:
-					return 'draw'
+					return 'loss'
 			elif self.bj.player_check_A +self.bj.player_sum<=21:
 				if self.bj.player_check_A +self.bj.player_sum > self.bj.dealer_sum:
 						return 'win'
