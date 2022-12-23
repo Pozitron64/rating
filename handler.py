@@ -20,12 +20,12 @@ def start(vk_session, user, event_message, chat_id=None):
 
 def my_rat(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('мой крысюк', "моя крыса"):
-		# try:
+		try:
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
-		# except Exception as exception:
-		# 	utils.exceptions(vk_session,user,chat_id,exception)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def my_hole(vk_session, user, event_message, chat_id=None):
@@ -140,26 +140,24 @@ def buy(vk_session, user, event_message, chat_id=None):
 
 def name_change(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('сменить имя','изменить имя','поменять имя','начать'):
-		try:
+		# try:
 			user.not_fight_check()
 			user.not_work_check()
+			user.not_name_change_check()
 			user.user.status = 'name_setup'
 			user.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
+		# except Exception as exception:
+		# 	utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def post_name(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() not in ('начать','принять','отменить','сменить имя','изменить имя','поменять имя'):
-		try:
-			if user.user.status == 'name_setup':
-				user.user.required = event_message
-				user.user.status = 'name_confirm'
-				user.save()
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
+		# try:
+			user.name_setup(event_message)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
+		# except Exception as exception:
+		# 	utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def confirm(vk_session, user, event_message, chat_id=None):

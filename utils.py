@@ -94,3 +94,7 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
 	if ('у крысы недостаточно энергии') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energy(user,chat_id),chat_id)
+	if ('имя с пробелами') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_name_with_spase(user,chat_id),chat_id)
+	if ('слишком длиное имя') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_long_name(user,chat_id),chat_id)
