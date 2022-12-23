@@ -407,7 +407,7 @@ def buy(user, chat_id):
 
 
 def shop(user, chat_id):
-	msg = f'А я всё думал, когда же ты появишься!\n'
+	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n 🗿Камни эволюции -3000 \n'
 	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
 	photo = None
 
@@ -474,6 +474,19 @@ def energy_restored(user, chat_id):
 
 def name_setup_wrong(user, chat_id):
 	msg = 'Для начала заверши смену имени 😕\n'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def wrong_bet(user, chat_id):
+	msg = 'Ставка должна быть от 10 до 1000 хавчика\n'
 	key = None
 	photo = None
 

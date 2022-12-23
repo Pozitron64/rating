@@ -101,7 +101,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 	if msg[0] in ('купить'):
 		if msg[1] in ('аптечку'):
 			try:
-				cost = 200
+				cost = 100
 				user.not_registration_check()
 				user.not_name_change_check()
 				user.not_fight_check()
@@ -113,7 +113,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 		elif msg[1] in ('энергетик'):
 			try:
-				cost = 200
+				cost = 150
 				user.not_registration_check()
 				user.not_name_change_check()
 				user.not_fight_check()

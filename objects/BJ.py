@@ -6,6 +6,8 @@ from math import ceil
 class BlackJack:
 	def __init__(self, user:User ,bet=0) -> None:
 		self.status_check(user)
+		if bet <10 or bet> 1000:
+			raise Exception('неверная ставка')
 		user_id = user.user.vk_id
 		self.user = user
 		try:

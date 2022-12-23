@@ -10,6 +10,8 @@ class Casino():
 		# self.user.user.bet =bet
 
 	def roulette(self,bet,ishod):
+		if bet <10 or bet> 1000:
+			raise Exception('неверная ставка')
 		self.user.take_money(self.user.user.bet)
 		game = self.roulette_spin()
 		if ishod== 'зеленое' and ishod in game[1]:
@@ -52,6 +54,8 @@ class Casino():
 
 
 	def slot(self, bet):
+		if bet <10 or bet> 1000:
+			raise Exception('неверная ставка')
 		symbol = ['&#127823;', '&#127826;', '&#127819;', '&#128142;', '&#128176;', '&#128001;']
 		res = ""
 		res += choice(symbol)
