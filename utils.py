@@ -102,3 +102,5 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_not_register(user,chat_id),chat_id)
 	if ('такая крыса уже есть') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_name_already_exists(user,chat_id),chat_id)
+	if ('неверная ставка') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_bet(user,chat_id),chat_id)
