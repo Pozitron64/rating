@@ -4,7 +4,7 @@ from vk_api.keyboard import VkKeyboard, VkKeyboardColor
 
 def user_main_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	# keyboard.add_button(label="Кланы", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
