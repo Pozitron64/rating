@@ -4,14 +4,14 @@ from vk_api.keyboard import VkKeyboard, VkKeyboardColor
 
 def user_main_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.SECONDARY)
 	# keyboard.add_button(label="Кланы", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
-	keyboard.add_button(label="Казино", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="Арена", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Казино", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Арена", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Магазин", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Магазин", color=VkKeyboardColor.POSITIVE)
 	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 

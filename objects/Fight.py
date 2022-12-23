@@ -494,6 +494,8 @@ class Fight():
 			raise Exception('крыса на работе')
 		if user.user.status in ('fight'):
 			raise Exception('крыса уже сражается')
+		if user.user.status in ('registration'):
+			raise Exception('крыса еще не зарегистрирована')
 
 
 	def status_check_friendly_start(self, user):
@@ -501,6 +503,8 @@ class Fight():
 			raise Exception('крыса меняет имя')
 		if user.user.status in ('fight'):
 			raise Exception('крыса уже сражается')
+		if user.user.status in ('registration'):
+			raise Exception('крыса еще не зарегистрирована')
 
 	def delete_model(self):
 		self.fight.delete_instance()
