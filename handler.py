@@ -28,6 +28,15 @@ def my_rat(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
+def arena(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'арена':
+		try:
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.arena(),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
 def my_hole(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'моя нора':
 		try:
@@ -277,7 +286,7 @@ def evolve(vk_session, user, event_message, chat_id=None):
 
 
 def go_fight_with_random(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() == 'бой с рандомным крысюком':
+	if event_message.lower() == 'бой со случайным противником':
 		try:
 			duel = Fight(user)
 			duel.start(user, "real", vk_session)
@@ -297,6 +306,13 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
+def check_time(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'соперник вышел':
+		duel = Fight(user)
+		if duel is not None:
+			duel.check_time(user, vk_session)
+
+
 def agree_fight(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'согласится':
 		try:
@@ -309,12 +325,26 @@ def agree_fight(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
+
+
 def desagree_fight(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'отказаться':
 		try:
 			duel = Fight(user)
 			if duel is not None:
 				duel.desagree_fight(user, vk_session)
+			else:
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.error_agree_fight(), chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session, user, chat_id, exception)
+
+
+def cancel_fight(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'отменить бой':
+		try:
+			duel = Fight(user)
+			if duel is not None:
+				duel.cancel_fight(user, vk_session)
 			else:
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.error_agree_fight(), chat_id)
 		except Exception as exception:

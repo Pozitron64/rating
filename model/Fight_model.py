@@ -24,6 +24,7 @@ class Fight_model(BaseModel):
 	damage_friendly2 = IntegerField(column_name='damage_friendly2')
 	energy_friendly1 = IntegerField(column_name='energy_friendly1')
 	energy_friendly2 = IntegerField(column_name='energy_friendly2')
+
 	
 	
 	class Meta:

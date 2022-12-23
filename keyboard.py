@@ -141,6 +141,12 @@ def cancel_fight():
 	return keyboard
 
 
+def arena():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="бой со случайным противником", color=VkKeyboardColor.POSITIVE)
+	return keyboard
+
+
 def casino():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Рулетка", color=VkKeyboardColor.POSITIVE)

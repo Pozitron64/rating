@@ -54,6 +54,9 @@ class Vk_bot:
 						handler.post_name(self.vk_session,user,msg,event.chat_id)
 						handler.agree_fight(self.vk_session,user,msg,event.chat_id)
 						handler.kick_fight(self.vk_session,user,msg,event.chat_id)
+						handler.cancel_fight(self.vk_session,user,msg,event.chat_id)
+						handler.arena(self.vk_session,user,msg,event.chat_id)
+						handler.check_time(self.vk_session,user,msg,event.chat_id)
 
 
 			# except Exception as e:
