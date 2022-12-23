@@ -30,6 +30,7 @@ class Vk_bot:
 						if "[club217584897|@public217584897] " in msg:
 							msg = msg[33:]
 						user = User(event.message.get("from_id"))
+						handler.registration(self.vk_session,user,msg,event.chat_id)
 						handler.my_rat(self.vk_session,user,msg,event.chat_id)
 						handler.my_hole(self.vk_session,user,msg,event.chat_id)
 						handler.street(self.vk_session,user,msg,event.chat_id)

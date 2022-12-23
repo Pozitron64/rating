@@ -9,18 +9,10 @@ from objects.Work import Work
 from objects.Casino import Casino
 
 
-def start(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('начать', 'крысабот начать'):
-		try:
-			user.registration()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
-
-
 def my_rat(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('мой крысюк', "моя крыса"):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
@@ -40,6 +32,7 @@ def arena(vk_session, user, event_message, chat_id=None):
 def my_hole(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'моя нора':
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
@@ -50,6 +43,7 @@ def my_hole(vk_session, user, event_message, chat_id=None):
 def street(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('выйти', 'на улицу'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
@@ -60,6 +54,7 @@ def street(vk_session, user, event_message, chat_id=None):
 def food_serch(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('поиск еды'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.food_search(user,chat_id),chat_id)
@@ -70,6 +65,7 @@ def food_serch(vk_session, user, event_message, chat_id=None):
 def casino_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('казино'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.casino_menu(user,chat_id),chat_id)
@@ -80,6 +76,7 @@ def casino_menu(vk_session, user, event_message, chat_id=None):
 def inventory(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('инвентарь'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.inventory(user,chat_id),chat_id)
@@ -90,6 +87,7 @@ def inventory(vk_session, user, event_message, chat_id=None):
 def shop(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('магазин'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.shop(user,chat_id),chat_id)
@@ -104,6 +102,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 		if msg[1] in ('аптечку'):
 			try:
 				cost = 200
+				user.not_registration_check()
 				user.not_name_change_check()
 				user.not_fight_check()
 				user.take_money(cost)
@@ -115,6 +114,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 		elif msg[1] in ('энергетик'):
 			try:
 				cost = 200
+				user.not_registration_check()
 				user.not_name_change_check()
 				user.not_fight_check()
 				user.take_money(cost)
@@ -126,6 +126,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 		elif msg[1] in ('пиво'):
 			try:
 				cost = 200
+				user.not_registration_check()
 				user.not_name_change_check()
 				user.not_fight_check()
 				user.take_money(cost)
@@ -137,6 +138,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 		elif msg[1]+msg[2] in ('каменьэволюции'):
 			try:
 				cost = 3000
+				user.not_registration_check()
 				user.not_name_change_check()
 				user.not_fight_check()
 				user.take_money(cost)
@@ -147,26 +149,36 @@ def buy(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 
 
+def registration(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('начать'):
+		try:
+			user.registration()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
 def name_change(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('сменить имя','изменить имя','поменять имя','начать'):
-		# try:
+	if event_message.lower() in ('сменить имя','изменить имя','поменять имя'):
+		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_work_check()
 			user.not_name_change_check()
 			user.user.status = 'name_setup'
 			user.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,chat_id),chat_id)
-		# except Exception as exception:
-		# 	utils.exceptions(vk_session,user,chat_id,exception)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def post_name(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() not in ('начать','принять','отменить','сменить имя','изменить имя','поменять имя'):
-		# try:
+		try:
 			user.name_setup(event_message)
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
-		# except Exception as exception:
-		# 	utils.exceptions(vk_session,user,chat_id,exception)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 
 def confirm(vk_session, user, event_message, chat_id=None):
@@ -176,7 +188,7 @@ def confirm(vk_session, user, event_message, chat_id=None):
 				user.user.name=user.user.required
 				user.user.status = 'wait'
 				user.save()
-			# utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_accept(user,user.user.required,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('отменить'):
@@ -185,7 +197,7 @@ def confirm(vk_session, user, event_message, chat_id=None):
 				user.user.name=user.user.required
 				user.user.status = 'name_setup'
 				user.save()
-			# utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -195,6 +207,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 	msg =msg.split()
 	if msg[0] in ('+2 энергии'):
 		try:
+			user.not_registration_check()
 			user.not_name_change_check()
 			user.not_fight_check()
 			user.take_points()
@@ -205,6 +218,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if msg[0] in ('+1 атака'):
 		try:
+			user.not_registration_check()
 			user.not_name_change_check()
 			user.not_fight_check()
 			user.take_points()
@@ -215,6 +229,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if msg[0] in ('+3 хп'):
 		try:
+			user.not_registration_check()
 			user.not_name_change_check()
 			user.not_fight_check()
 			user.take_points()
@@ -232,6 +247,9 @@ def use(vk_session, user, event_message, chat_id=None):
 		if len(msg)==2:
 			if msg[1] in ('аптечку'):
 				try:
+					user.not_registration_check()
+					user.not_fight_check()
+					user.not_name_change_check()
 					user.take_kit()
 					user.hp_regen()
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.health_restored(user,chat_id),chat_id)
@@ -239,6 +257,9 @@ def use(vk_session, user, event_message, chat_id=None):
 					utils.exceptions(vk_session,user,chat_id,exception)
 			if msg[1] in ('энергетик'):
 				try:
+					user.not_registration_check()
+					user.not_fight_check()
+					user.not_name_change_check()
 					user.take_energetics()
 					user.energy_regen()
 					utils.send_some_msg(vk_session,user.user.vk_id,interface. energy_restored(user,chat_id),chat_id)
@@ -249,6 +270,7 @@ def use(vk_session, user, event_message, chat_id=None):
 def evolve_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('пройти эволюцию'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.evolve_menu(user,chat_id),chat_id)
@@ -259,6 +281,7 @@ def evolve_menu(vk_session, user, event_message, chat_id=None):
 def evolve(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('урон'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.damage_evolve()
@@ -267,6 +290,7 @@ def evolve(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('здоровье'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.health_evolve()
@@ -275,6 +299,7 @@ def evolve(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('энергия'):
 		try:
+			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.energy_evolve()
@@ -379,6 +404,7 @@ def roulette(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 		elif len(msg) ==1:
 			try:
+				user.not_registration_check()
 				user.not_fight_check()
 				user.not_name_change_check()
 				user.user.From = "roulette"
@@ -405,6 +431,7 @@ def onehand(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 		elif len(msg) ==1:
 			try:
+				user.not_registration_check()
 				user.not_fight_check()
 				user.not_name_change_check()
 				user.user.From = "onehand"
@@ -419,6 +446,9 @@ def bet_change(vk_session, user, event_message, chat_id=None):
 		msg = msg.split()
 		if len(msg)==2:
 			if msg[0] == 'ставка':
+				user.not_registration_check()
+				user.not_fight_check()
+				user.not_name_change_check()
 				if msg[1] == 'x2':
 					user.bet_change(user.user.bet*2)
 				elif msg[1] == 'x0.5':
