@@ -3,7 +3,7 @@ from model.ChangableValues_model import ChangableValues_model
 from model.Inventory_model import Inventory_model
 from datetime import datetime
 from math import ceil
-
+from random import randint
 class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
@@ -27,7 +27,7 @@ class User():
 				health_max = 5,
 				damage = 2,
 				energy_max = 5,
-				status = "name_setup",
+				status = "registration",
 				points = 5,
 				evolve_damage = 0,
 				evolve_health = 0,
@@ -35,7 +35,7 @@ class User():
 				required = "",
 				xp = 0,
 				bet = 1,
-				photo_id = 0,
+				photo_id = randint(457239030,457239033),
 				number_lose = 0,
 				number_win = 0,
 				From = '',
@@ -74,20 +74,30 @@ class User():
 		self.inventory.save()
 		self.changable_values.save()
 
+	def registration(self):
+		if self.user.status == 'registration':
+			self.user.status = 'name_setup'
+			self.save()
+		else: 
+			raise Exception('крыса уже заригестрирована')
 
 	def name_setup(self,name):
 		if self.user.status == 'name_setup':
 			if len(name)<20:
 				if ' ' not in name:
+					names =Character().select(Character.vk_id,Character.name)
+					for i in names:
+						if i.name == name and i.vk_id != self.user.vk_id:
+							raise Exception('такая крыса уже есть')
 					self.user.required = name
 					self.user.status = 'name_confirm'
-					self.save()
+					self.save()	
 				else:
 					raise Exception('имя с пробелами')
 			else:
 				raise Exception('слишком длиное имя')
 		else:
-			pass
+			raise Exception('крыса не меняет имя')
 
 
 	def lvl_check(self):
@@ -270,3 +280,8 @@ class User():
 	def not_work_check(self):
 		if self.user.status in 'work':
 			raise Exception('крыса работает')
+
+
+	def not_registration_check(self):
+		if self.user.status in 'registration':
+			raise Exception('крыса еще не зарегистрирована')

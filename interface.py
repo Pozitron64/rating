@@ -128,6 +128,19 @@ def name_confirm(user, chat_id):
 	return out
 
 
+def name_accept(user,name, chat_id):
+	msg = f'теперь ваше имя: {name}\n'
+	key = keyboard.user_main_menu() if not chat_id else keyboard.chat_main_menu()
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
 def work1_start(user, work, chat_id):
 	msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 15 минут\n'
 	key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
@@ -485,8 +498,47 @@ def fight_wrong(user, chat_id):
 	return out
 
 
-def wrong_not_register():
-	msg = 'Ты еще не зарегестрирована, чтобы получить своего пресонажа напиши "начать"\n'
+def wrong_not_register(user,chat_id):
+	msg = 'Ты еще не зарегестрирован, чтобы получить крысюка напиши "начать"\n'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def wrong_name_with_spase(user,chat_id):
+	msg = 'Имя не должно содержать пробелов.\n Введите имя:\n'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def wrong_long_name(user,chat_id):
+	msg = 'Размер имени не должен превышать 19 символов.\n Введите имя:\n'
+	key = None
+	photo = None
+
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
+
+
+def wrong_name_already_exists(user,chat_id):
+	msg = 'Крыса с таким именем уже существует, выбери другое имя.\n Введите имя:\n'
 	key = None
 	photo = None
 
