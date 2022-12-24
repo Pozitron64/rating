@@ -62,7 +62,6 @@ class Vk_bot:
 						handler.top(self.vk_session,user,msg,event.chat_id)
 						handler.help(self.vk_session,user,msg,event.chat_id)
 
-
 			# except Exception as e:
 			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")
 			# 	my_fail.write(f"{datetime.datetime.now()} - {e}\n")
