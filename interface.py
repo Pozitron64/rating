@@ -796,6 +796,19 @@ def start_friendly_fight(user1, user2, fight):
     return out
 
 
+def arena():
+    msg = f'Стоймость боя со слуйчайным противником 50 хавчика🧀,\n при победе ты получишь 85 хавчика🧀.\nПравила боя - https://vk.com/@theratbot-gaid'
+    key = keyboard.arena()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
 def defend_fight():
     msg = "Что защищаете"
     key = keyboard.user_fight_defend_menu()
@@ -811,6 +824,19 @@ def defend_fight():
 
 def round_fight(msg):
     key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def cancel_fight():
+    msg = "Вы отменили поединок"
+    key = keyboard.user_my_rat_menu()
     photo = None
 
     out = {
@@ -901,6 +927,69 @@ def error_agree_fight(user):
 def desagree_fight(user):
     msg = f'{user.user.name} отказался от дружеского поединка'
     key = keyboard.user_main_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def error_agree_fight():
+    msg = f'Тебе не предлагали сражаться'
+    key = keyboard.user_main_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def error_cancel_fight():
+    msg = f'Нельзя отменить бой, он уже начался'
+    key = None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def enemy_not_fight():
+    msg = f'Твой противник меняет имя или уже сражается'
+    key = None
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def defoult_interface_with_key(msg):
+    key = keyboard.user_main_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def defoult_interface(msg):
+    key = None
     photo = None
 
     out = {

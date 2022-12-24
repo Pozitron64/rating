@@ -10,7 +10,7 @@ def main():
 	for i in user:
 		print(i.vk_id , i.premium , i.health_max)
 		now = ChangableValues_model().select(ChangableValues_model.vk_id,ChangableValues_model.energy_now,ChangableValues_model.health_now,ChangableValues_model.hp_multiplier,ChangableValues_model.energy_multiplier).where(ChangableValues_model.vk_id == i.vk_id)
-		now =now[0]
+		now = now[0]
 		print(now.health_now)
 
 		# проверка на премиум
