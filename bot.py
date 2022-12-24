@@ -60,6 +60,7 @@ class Vk_bot:
 						handler.arena(self.vk_session,user,msg,event.chat_id)
 						handler.check_time(self.vk_session,user,msg,event.chat_id)
 						handler.top(self.vk_session,user,msg,event.chat_id)
+						handler.help(self.vk_session,user,msg,event.chat_id)
 
 
 			# except Exception as e:

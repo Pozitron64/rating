@@ -52,6 +52,14 @@ def street(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
+def help(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('помощь', 'крысабот помощь'):
+		try:
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.help(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
 def food_serch(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('поиск еды',):
 		try:

@@ -62,6 +62,18 @@ def food_search(user, chat_id):
 	}
 	return out
 
+def help(user, chat_id):
+	msg = 'Гайд - https://vk.com/@theratbot-gaid\n'
+	key = None
+	photo = None
+
+	out = {
+			'msg': msg,
+			'key': key,
+			'photo': photo,
+	}
+	return out
+
 
 def evolve_menu(user, chat_id):
 	msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе."'
