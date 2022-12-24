@@ -73,7 +73,7 @@ def exceptions(vk_session,user,chat_id,exception):
 	if ('крыса меняет имя') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
 	if ('крыса работает') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_workig_now(user,chat_id),chat_id)
+		send_some_msg(vk_session,user.user.vk_id,interface.wrong_working_now(user,chat_id),chat_id)
 	if ('игра уже идет') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
 	if ('игра еще не начата') in exception.args:

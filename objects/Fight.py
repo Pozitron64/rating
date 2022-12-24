@@ -491,7 +491,7 @@ class Fight():
 		if user.user.status in ('name_setup'):
 			raise Exception('крыса меняет имя')
 		if user.user.status in ('work'):
-			raise Exception('крыса на работе')
+			raise Exception('крыса работает')
 		if user.user.status in ('fight'):
 			raise Exception('крыса уже сражается')
 		if user.user.status in ('registration'):

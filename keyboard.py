@@ -140,7 +140,9 @@ def cancel_fight():
 
 def arena():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="бой со случайным противником", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Бой со случайным противником", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
 
