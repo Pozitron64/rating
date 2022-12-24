@@ -6,7 +6,7 @@ from math import ceil
 class BlackJack:
 	def __init__(self, user:User ,bet=0) -> None:
 		self.status_check(user)
-		if bet <10 or bet> 1000:
+		if (bet <= 10 or bet >= 1000) and bet !=0:
 			raise Exception('неверная ставка')
 		user_id = user.user.vk_id
 		self.user = user
@@ -37,14 +37,14 @@ class BlackJack:
 			raise Exception('игра уже идет')
 
 		self.user.user.bet = self.bj.bet
-
+		self.user.save()
 		try:
 			self.user.take_money(self.bj.bet)
 			self.player_take_card()
 			self.player_take_card()
 			self.dealer_take_card()
 		except Exception as exception:
-			if exception.args[0] == 'деняг нет':
+			if exception.args[0] == 'у крысы недостаточно денег':
 				raise Exception('у крысы недостаточно денег')
 
 
@@ -82,12 +82,13 @@ class BlackJack:
 			if self.bj.dealer_sum + self.bj.dealer_check_A < 21:
 				if self.bj.dealer_sum + self.bj.dealer_check_A < 17:
 					self.dealer_take_card()
-				elif self.bj.dealer_sum + self.bj.dealer_check_A >21 and self.bj.dealer_sum<17:
-					self.dealer_take_card()
 				else:
 					break
+			elif self.bj.dealer_sum + self.bj.dealer_check_A >21 and self.bj.dealer_sum<17:
+				self.dealer_take_card()
 			else:
 				break
+
 
 		if self.win_chek() == "win":
 			self.user.user.money = self.user.user.money + self.bj.bet*2

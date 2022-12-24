@@ -547,7 +547,7 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 	if len(msg)==3:
 		if msg[0]+msg[1] in ('блэкджек','блэкджэк','блекджек','блекджек'):
 			try:	
-				bj= BlackJack(user,msg[2])
+				bj= BlackJack(user,int(msg[2]))
 				bj.start()
 				if bj.win_chek() == "BJ":
 					bj.end_game()
