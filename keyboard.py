@@ -120,7 +120,7 @@ def user_fight_defend_menu():
 
 def user_check_fight_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Согласится", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Согласиться", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Отказаться", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
@@ -224,17 +224,17 @@ def user_evolve_menu():
 
 def chat_main_menu():
 	keyboard = VkKeyboard(inline=True)
-	keyboard.add_button(label="Мой крысюк", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.POSITIVE)
 	# keyboard.add_button(label="Казиноэж.юэ
 	# color=VkKeyboardColor.PRIMARY)
-	# keyboard.add_line()
+	keyboard.add_line()
 	# keyboard.add_button(label="Кланы", color=VkKeyboardColor.PRIMARY)
 	# keyboard.add_line()
 	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.PRIMARY)
-	# keyboard.add_line()
-	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_button(label="Магазин", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
+	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Магазин", color=VkKeyboardColor.NEGATIVE)
+# 	keyboard.add_line()
 	return keyboard
 
 

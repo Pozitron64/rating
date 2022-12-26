@@ -226,7 +226,7 @@ def blackjack_menu(user, chat_id):
     msg = 'Сыграем?'
     key = keyboard.black_jack_start(
             user.user.bet) if (chat_id == None) else None
-    photo = f'photo-{config.group_id}_{45723904}_eea58abbd82cc85434'
+    photo = None
 
     out = {
                     'msg': msg,
@@ -769,13 +769,13 @@ def waiting_fight(user):
 def start_fight(user1, user2):
     msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
           f'Характеристики {user1.user.name}\n' \
-          f'&#128298; Урон: {user1.changable_values.damage_now} / {user1.user.damage_max * user1.changable_values.damage_multiplier} \n ' \
-          f'&#10084; Здоровье: {user1.changable_values.health_now} / {user1.user.health_max * user1.changable_values.hp_multiplier} \n' \
-          f'&#9889; Энергия: {user1.changable_values.energy_now} / {user1.user.energy_max * user1.changable_values.energy_multiplier} \n' \
+          f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+          f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+          f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
           f'Характеристики {user2.user.name}\n' \
-          f'&#128298; Урон: {user2.changable_values.damage_now} / {user2.user.damage_max * user2.changable_values.damage_multiplier} \n' \
-          f'&#10084; Здоровье: {user2.changable_values.health_now} / {user2.user.health_max * user2.changable_values.hp_multiplier} \n' \
-          f'&#9889; Энергия: {user2.changable_values.energy_now} / {user2.user.energy_max * user2.changable_values.energy_multiplier} \n'
+          f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
+          f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
+          f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
     key = keyboard.user_fight_attack_menu()
     photo = None
 
@@ -790,13 +790,13 @@ def start_fight(user1, user2):
 def start_friendly_fight(user1, user2, fight):
     msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
           f'Характеристики {user1.user.name}\n' \
-          f'&#128298; Урон: {fight.fight.damage_friendly1} / {user1.user.damage_max * user1.changable_values.damage_multiplier} \n ' \
-          f'&#10084; Здоровье: {fight.fight.health_friendly1} / {user1.user.health_max * user1.changable_values.hp_multiplier} \n' \
-          f'&#9889; Энергия: {fight.fight.energy_friendly1} / {user1.user.energy_max * user1.changable_values.energy_multiplier} \n' \
+          f'&#128298; Урон: {fight.fight.damage_friendly1} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+          f'&#10084; Здоровье: {fight.fight.health_friendly1} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+          f'&#9889; Энергия: {fight.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
           f'Характеристики {user2.user.name}\n' \
-          f'&#128298; Урон: {fight.fight.damage_friendly2} / {user2.user.damage_max * user2.changable_values.damage_multiplier} \n' \
-          f'&#10084; Здоровье: {fight.fight.health_friendly2} / {user2.user.health_max * user2.changable_values.hp_multiplier} \n' \
-          f'&#9889; Энергия: {fight.fight.energy_friendly2} / {user2.user.energy_max * user2.changable_values.energy_multiplier} \n'
+          f'&#128298; Урон: {fight.fight.damage_friendly2} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
+          f'&#10084; Здоровье: {fight.fight.health_friendly2} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
+          f'&#9889; Энергия: {fight.fight.energy_friendly2} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
     key = keyboard.user_fight_attack_menu()
     photo = None
 

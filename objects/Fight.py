@@ -134,7 +134,7 @@ class Fight():
 
 	def agree_fight(self, user, vk_session):
 		self.status_check_friendly_start(user)
-		self.fight.agree2 = False
+		self.fight.agree2 = True
 		self.fight.health_friendly2 = math.ceil(user.user.health_max * user.changable_values.hp_multiplier)
 		self.fight.energy_friendly2 = math.ceil(user.user.energy_max * user.changable_values.energy_multiplier)
 		self.fight.damage_friendly2 = math.ceil(user.user.damage * user.changable_values.damage_multiplier)

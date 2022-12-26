@@ -104,48 +104,56 @@ class User():
 		if self.user.lvl == 1:
 			if self.user.xp >= 10:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,10]
 			return [False,10]
 		elif self.user.lvl == 2:
 			if self.user.xp >= 50:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,50]
 			return [False,50]
 		elif self.user.lvl == 3:
 			if self.user.xp >= 120:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,120]
 			return [False,120]
 		elif self.user.lvl == 4:
 			if self.user.xp >= 300:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,300]
 			return [False,300]
 		elif self.user.lvl == 5:
 			if self.user.xp >= 700:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,700]
 			return [False,700]
 		elif self.user.lvl == 6:
 			if self.user.xp >= 1500:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,1500]
 			return [False,1500]
 		elif self.user.lvl == 7:
 			if self.user.xp >= 4000:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,4000]
 			return [False,4000]
 		elif self.user.lvl == 8:
 			if self.user.xp >= 10000:
 				self.user.lvl+=1
+				self.user.points+=2
 				self.save()
 				return [True,10000]
 			return [False,10000]

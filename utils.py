@@ -66,6 +66,10 @@ def indecators_view(first_get, second_get):
 	s+='\n'
 	return s
 
+def msg_len_check(msg,len):
+	if msg !=len:
+		raise Exception('неверная длина сообщения')
+
 
 def exceptions(vk_session,user,chat_id,exception):
 	if ('крыса дерется') in exception.args:

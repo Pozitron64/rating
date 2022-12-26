@@ -27,8 +27,10 @@ class Vk_bot:
 				for event in self.longpoll.listen():
 					if event.type == VkBotEventType.MESSAGE_NEW:
 						msg = event.message.get("text")
-						if "[club217584897|@public217584897] " in msg:
-							msg = msg[33:]
+						# if "[club217584897|@public217584897] " in msg:
+						# 	msg = msg[33:]
+						if "[club216937413|@theratbot] " in msg:
+							msg = msg[27:]
 						user = User(event.message.get("from_id"))
 						handler.registration(self.vk_session,user,msg,event.chat_id)
 						handler.my_rat(self.vk_session,user,msg,event.chat_id)
@@ -61,13 +63,12 @@ class Vk_bot:
 						handler.check_time(self.vk_session,user,msg,event.chat_id)
 						handler.top(self.vk_session,user,msg,event.chat_id)
 						handler.help(self.vk_session,user,msg,event.chat_id)
-
 			# except Exception as e:
-			# 	my_fail = open(f"log/{datetime.datetime.now().date()}.txt", "a")
+			# 	my_fail = open(f"Log/{datetime.datetime.now().date()}.txt", "a")
 			# 	my_fail.write(f"{datetime.datetime.now()} - {e}\n")
 			# 	my_fail.close()
-			# 	# send_some_msg(self.vk_session, 222429122,
-			# 	# 				  f"Чел там пизда - {e}", None, 4)
+			# 	utils.send_some_msg(self.vk_session, 222429122,
+			# 					  interface.defoult_interface(f"Чел там пизда - {e}"), 4)
 
 	
 	
