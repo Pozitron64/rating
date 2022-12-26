@@ -62,6 +62,20 @@ def food_search(user, chat_id):
     }
     return out
 
+
+def dungeon_menu(user, dungeon, chat_id):
+    msg = 'Вход\n'
+    key = keyboard.user_dungeon_menu() if (
+            chat_id == None) else keyboard.chat_dungeon_menu()
+    photo = None
+
+    out = {
+            'msg': msg,
+            'key': key,
+            'photo': photo,
+    }
+    return out
+
 def help(user, chat_id):
     msg = 'Гайд - https://vk.com/@theratbot-gaid\n'
     key = None

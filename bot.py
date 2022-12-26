@@ -63,6 +63,7 @@ class Vk_bot:
 						handler.check_time(self.vk_session,user,msg,event.chat_id)
 						handler.top(self.vk_session,user,msg,event.chat_id)
 						handler.help(self.vk_session,user,msg,event.chat_id)
+						handler.dangeon_menu(self.vk_session,user,msg,event.chat_id)
 			# except Exception as e:
 			# 	my_fail = open(f"Log/{datetime.datetime.now().date()}.txt", "a")
 			# 	my_fail.write(f"{datetime.datetime.now()} - {e}\n")

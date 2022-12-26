@@ -2,6 +2,7 @@ from vk_api.keyboard import VkKeyboard, VkKeyboardColor
 
 # USER BLYAT]
 
+
 def user_main_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
@@ -12,7 +13,19 @@ def user_main_menu():
 	keyboard.add_button(label="Арена", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
 	keyboard.add_button(label="Магазин", color=VkKeyboardColor.POSITIVE)
-	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+	return keyboard
+
+
+
+def user_dungeon_menu():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="<", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="^", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="&#10148;", color=VkKeyboardColor.POSITIVE)
+	# keyboard.add_line()
+
 	return keyboard
 
 

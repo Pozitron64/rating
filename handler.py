@@ -7,6 +7,7 @@ from objects.BJ import BlackJack
 from objects.Fight import Fight
 from objects.Work import Work
 from objects.Casino import Casino
+from objects.Dungeon import Dungeon
 from model.Character import Character
 
 
@@ -597,5 +598,27 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
-				
+	
+def dangeon_menu(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('в канализацию',):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
 
+	
+def dangeon(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('<','>','^'):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
