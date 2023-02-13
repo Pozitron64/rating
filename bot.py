@@ -27,10 +27,10 @@ class Vk_bot:
 				for event in self.longpoll.listen():
 					if event.type == VkBotEventType.MESSAGE_NEW:
 						msg = event.message.get("text")
-						# if "[club217584897|@public217584897] " in msg:
-						# 	msg = msg[33:]
-						if "[club216937413|@theratbot] " in msg:
-							msg = msg[27:]
+						if "[club217584897|@public217584897] " in msg:
+							msg = msg[33:]
+						# if "[club216937413|@theratbot] " in msg:
+						# 	msg = msg[27:]
 						user = User(event.message.get("from_id"))
 						handler.registration(self.vk_session,user,msg,event.chat_id)
 						handler.my_rat(self.vk_session,user,msg,event.chat_id)
