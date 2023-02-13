@@ -21,6 +21,7 @@ def rat(user, chat_id):
     return out
 
 
+
 def hole(user, chat_id):
     msg = 'Вы у себя дома, чем займетесь?\n'
     key = keyboard.user_my_rat_menu() if (
