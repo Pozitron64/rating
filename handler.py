@@ -7,7 +7,7 @@ from objects.BJ import BlackJack
 from objects.Fight import Fight
 from objects.Work import Work
 from objects.Casino import Casino
-from objects.Dungeon import Dungeon
+# from objects.Dungeon import Dungeon
 from model.Character import Character
 
 

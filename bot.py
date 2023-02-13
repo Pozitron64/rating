@@ -1,4 +1,6 @@
 import datetime
+import sys
+import traceback
 
 from vk_api import VkApi
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
@@ -23,7 +25,7 @@ class Vk_bot:
 
 	def run(self):
 		while (True):
-			# try:
+			try:
 				for event in self.longpoll.listen():
 					if event.type == VkBotEventType.MESSAGE_NEW:
 						msg = event.message.get("text")
@@ -64,12 +66,13 @@ class Vk_bot:
 						handler.top(self.vk_session,user,msg,event.chat_id)
 						handler.help(self.vk_session,user,msg,event.chat_id)
 						handler.dangeon_menu(self.vk_session,user,msg,event.chat_id)
-			# except Exception as e:
-			# 	my_fail = open(f"Log/{datetime.datetime.now().date()}.txt", "a")
-			# 	my_fail.write(f"{datetime.datetime.now()} - {e}\n")
-			# 	my_fail.close()
-			# 	utils.send_some_msg(self.vk_session, 222429122,
-			# 					  interface.defoult_interface(f"Чел там пизда - {e}"), 4)
+			except Exception as e:
+				my_fail = open(f"Log/{datetime.datetime.now().date()}.txt", "a")
+				print(traceback.format_exc())
+				my_fail.write(f"{datetime.datetime.now()} - {e}\n")
+				my_fail.close()
+				# utils.send_some_msg(self.vk_session, 222429122,
+				# 				  interface.defoult_interface(f"Чел там пизда - {e}"), 4)
 
 	
 	
