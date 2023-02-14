@@ -40,3 +40,7 @@
 2022-12-26 01:59:09.650543 - HTTPSConnectionPool(host='lp.vk.com', port=443): Read timed out. (read timeout=35)
 2022-12-26 10:47:55.769789 - list index out of range
 2022-12-26 10:50:19.293940 - list index out of range
+2022-12-26 23:53:35.669835 - module 'handler' has no attribute 'reg2istration'
+2022-12-26 23:53:52.766819 - module 'handler' has no attribute 'reg2istration'
+2022-12-26 23:56:14.069874 - module 'handler' has no attribute 'reg2istration'
+2022-12-26 23:56:26.654069 - module 'handler' has no attribute 'reg2istration'
