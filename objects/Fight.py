@@ -36,14 +36,14 @@ class Fight():
 						vk_id1=user.user.vk_id,
 						number_round=1,
 						status_fight=status_fight,
-						agree1=True,
-						agree2=False
+						agree1=1,
+						agree2=0
 					)
 					utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_fight(user))
 				else:
 					user.take_money(config.price_fight)
 					self.fight.vk_id2 = user.user.vk_id
-					self.fight.agree2 = True
+					self.fight.agree2 = 1
 					self.fight.last_ection_time1 = datetime.now()
 					self.fight.last_ection_time2 = datetime.now()
 					self.save()
@@ -62,8 +62,8 @@ class Fight():
 						vk_id2=user2.user.vk_id,
 						number_round=1,
 						status_fight=status_fight,
-						agree1=True,
-						agree2=False,
+						agree1=1,
+						agree2=0,
 						health_friendly1=math.ceil(user.user.health_max * user.changable_values.hp_multiplier),
 						energy_friendly1=math.ceil(user.user.energy_max * user.changable_values.energy_multiplier),
 						damage_friendly1=math.ceil(user.user.damage * user.changable_values.damage_multiplier)
@@ -134,7 +134,7 @@ class Fight():
 
 	def agree_fight(self, user, vk_session):
 		self.status_check_friendly_start(user)
-		self.fight.agree2 = True
+		self.fight.agree2 = 1
 		self.fight.health_friendly2 = math.ceil(user.user.health_max * user.changable_values.hp_multiplier)
 		self.fight.energy_friendly2 = math.ceil(user.user.energy_max * user.changable_values.energy_multiplier)
 		self.fight.damage_friendly2 = math.ceil(user.user.damage * user.changable_values.damage_multiplier)
@@ -157,7 +157,7 @@ class Fight():
 
 	def cancel_fight(self, user, vk_session):
 		if self.fight.status_fight == "real":
-			if self.fight.agree2 == "False":
+			if self.fight.agree2 == "0":
 				user1 = User(self.fight.vk_id1)
 				user1.user.status = "wait"
 				user1.save()
