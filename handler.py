@@ -1,6 +1,7 @@
 import config
 import interface
-
+from random import choice
+from foto import config_foto
 import utils
 from model.Fight_model import Fight_model
 from objects.BJ import BlackJack
@@ -17,7 +18,7 @@ def my_rat(vk_session, user, event_message, chat_id=None):
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id,vk_session),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -40,6 +41,51 @@ def my_hole(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def barber(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('цирюльник',):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.barber(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session, user, chat_id, exception)
+
+
+def hair_cut(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ("подстричь усы","отрастить усы","завязать усы","подвязать усы бородой","накрасить ногти","татуировать пальцы","оттереть все изменения","изменить внешность полностью"):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			if (event_message.lower() == "подстричь усы"):
+				user.appearance.musket = "обычные усы"
+			if (event_message.lower() == "отрастить усы"):
+				user.appearance.musket = "длинные усы"
+			if (event_message.lower() == "завязать усы"):
+				user.appearance.musket = "усы узлом"
+			if (event_message.lower() == "подвязать усы бородой"):
+				user.appearance.musket = "усы бородой"
+			if (event_message.lower() == "накрасить ногти"):
+				user.appearance.legs = "накрашенные ногти"
+			if (event_message.lower() == "татуировать пальцы"):
+				user.appearance.legs = "татуировки"
+			if (event_message.lower() == "оттереть все изменения"):
+				user.appearance.legs = "обычные ноги"
+			if (event_message.lower() == "изменить внешность полностью"):
+				user.appearance.ears = f"{choice(config_foto.list_ears)}"
+				user.appearance.mouth = f"{choice(config_foto.list_mouth)}"
+				user.appearance.legs = f"{choice(config_foto.list_legs)}"
+				user.appearance.weapons = f"{choice(config_foto.list_weapons)}"
+				user.appearance.musket = f"{choice(config_foto.list_musket)}"
+				user.appearance.tale = f"{choice(config_foto.list_tale)}"
+				user.appearance.eyes = f"{choice(config_foto.list_eyes)}"
+			user.appearance.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.res_after_barber(user,chat_id,vk_session),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session, user, chat_id, exception)
 
 
 def street(vk_session, user, event_message, chat_id=None):
@@ -340,6 +386,19 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
+def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
+	msg = event_message.split(" ")
+	if len(msg) >= 3:
+		if msg[0].lower() == 'сразится' and msg[1].lower() == 'с':
+			try:
+				if event_message.lower() in ('сразится c тараканом',"сразится c дикой крысой"):
+					if event_message.lower() == 'сразится c тараканом':
+						fight = Fight
+
+			except Exception as exception:
+				utils.exceptions(vk_session, user, chat_id, exception)
+
+
 def top(vk_session, char, event_message, chat_id=None):
 	msg = event_message.split(" ")
 	if len(msg) == 2:
@@ -393,6 +452,8 @@ def agree_fight(vk_session, user, event_message, chat_id=None):
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 
+
+# def start_fight_with_mob(vk_session, user, event_message, chat_id=None):
 
 
 
@@ -618,7 +679,7 @@ def dangeon(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon()
+			# dungeon =Dungeon()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)

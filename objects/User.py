@@ -1,15 +1,19 @@
 from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
 from model.Inventory_model import Inventory_model
+from model.Appearance_model import Appearance_model
 from datetime import datetime
 from math import ceil
 from random import randint
+from random import choice
+from foto import config_foto
 class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
 		self.user = self.get_character_by_id(user_id)
 		self.changable_values = ChangableValues_model().get(vk_id=user_id)
-		self.inventory =Inventory_model().get(vk_id=user_id)
+		self.inventory = Inventory_model().get(vk_id=user_id)
+		self.appearance = Appearance_model().get(vk_id=user_id)
 
 
 	def get_character_by_id(self,user_id):
@@ -39,25 +43,39 @@ class User():
 				number_lose = 0,
 				number_win = 0,
 				From = '',
-				)
+			)
 
 			ChangableValues_model().create(
-					vk_id = user_id,
-					health_now = 5,
-					energy_now = 5,
-					damage_now = 2,
-					damage_multiplier = 1,
-					hp_multiplier = 1,
-					energy_multiplier = 1,
-				)
+				vk_id = user_id,
+				health_now = 5,
+				energy_now = 5,
+				damage_now = 2,
+				damage_multiplier = 1,
+				hp_multiplier = 1,
+				energy_multiplier = 1,
+			)
 
 			Inventory_model().create(
-					vk_id = user_id,
-					kit = 1,
-					energetics = 1,
-					evolve_stone = 0,
-					beer = 1,
-				)
+				vk_id = user_id,
+				kit = 1,
+				energetics = 1,
+				evolve_stone = 0,
+				beer = 1,
+			)
+
+			Appearance_model().create(
+				vk_id=user_id,
+				fone=f"1",
+				body=f"{choice(config_foto.list_body)}",
+				ears=f"{choice(config_foto.list_ears)}",
+				mouth=f"{choice(config_foto.list_mouth)}",
+				legs=f"{choice(config_foto.list_legs)}",
+				weapons=f"{choice(config_foto.list_weapons)}",
+				musket=f"{choice(config_foto.list_musket)}",
+				tale=f"{choice(config_foto.list_tale)}",
+				eyes=f"{choice(config_foto.list_eyes)}",
+				medal=f"None"
+			)
 			return Character().get(vk_id=user_id)
 
 

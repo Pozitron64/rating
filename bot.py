@@ -66,6 +66,8 @@ class Vk_bot:
 						handler.top(self.vk_session,user,msg,event.chat_id)
 						handler.help(self.vk_session,user,msg,event.chat_id)
 						handler.dangeon_menu(self.vk_session,user,msg,event.chat_id)
+						handler.barber(self.vk_session,user,msg,event.chat_id)
+						handler.hair_cut(self.vk_session, user, msg, event.chat_id)
 			except Exception as e:
 				my_fail = open(f"Log/{datetime.datetime.now().date()}.txt", "a")
 				print(traceback.format_exc())

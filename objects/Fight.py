@@ -3,7 +3,6 @@ from datetime import datetime
 import config
 import interface
 import utils
-from model.Character import Character
 from model.Fight_model import Fight_model
 from objects.User import User
 
@@ -75,7 +74,7 @@ class Fight():
 
 	def check_time(self, user, vk_session):
 		if self.fight.status_fight == "real":
-			if self.fight.agree2 == "True" and self.fight.agree1 == "True":
+			if self.fight.agree2 == "1" and self.fight.agree1 == "1":
 				who1 = False
 				who2 = False
 				if (datetime.now() - self.fight.last_ection_time1).total_seconds() > config.time_for_turn_minute * 60 and self.fight.defend1 is None:

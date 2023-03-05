@@ -1,9 +1,9 @@
 from vk_api.keyboard import VkKeyboard
 from random import choice
+from PIL import Image
 import interface
 
 def send_some_msg(vk_session, user_id, inter, chat_id=None):
-
 	if (chat_id == None):
 		post = {"user_id": user_id, "random_id": 0}
 	else:
@@ -21,6 +21,34 @@ def send_some_msg(vk_session, user_id, inter, chat_id=None):
 	post["disable_mentions"] = 1
 
 	return vk_session.method("messages.send", post)
+
+
+def doing_foto(user):
+	fon = Image.open(f"foto/фон/1.png")
+	body = Image.open(f"foto/корпус/{user.appearance.body}.png")
+	ears = Image.open(f"foto/уши/{user.appearance.ears}.png")
+	mouth = Image.open(f"foto/мордочка/{user.appearance.mouth}.png")
+	legs = Image.open(f"foto/ноги/{user.appearance.legs}.png")
+	weapons = Image.open(f"foto/оружие/{user.appearance.weapons}.png")
+	musket = Image.open(f"foto/усы/{user.appearance.musket}.png")
+	tale = Image.open(f"foto/хвост/{user.appearance.tale}.png")
+	eyes = Image.open(f"foto/глаза/{user.appearance.eyes}.png")
+	if user.appearance.medal != "None":
+		medal = Image.open(f"foto/медали/{user.appearance.medal}.png")
+
+	res = fon.copy()
+	if user.appearance.medal != "None":
+		res.paste(medal, mask=medal)
+	res.paste(weapons, mask=weapons)
+	res.paste(tale, mask=tale)
+	res.paste(body, mask=body)
+	res.paste(legs, mask=legs)
+	res.paste(ears, mask=ears)
+	res.paste(mouth, mask=mouth)
+	res.paste(musket, mask=musket)
+	res.paste(eyes, mask=eyes)
+	res.save("res.jpg")
+	res.close()
 
 
 def card_generation() -> list:
@@ -108,3 +136,5 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_name_already_exists(user,chat_id),chat_id)
 	if ('неверная ставка') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_bet(user,chat_id),chat_id)
+	if ('крысы с таким именем нет') in exception.args:
+		send_some_msg(vk_session,user.user.vk_id,interface.fight_start_friend_wrong(user,chat_id),chat_id)

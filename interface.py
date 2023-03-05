@@ -5,13 +5,17 @@ from datetime import datetime
 from model.Const_model import Const
 from objects.Work import Work
 import utils
+from vk_api.upload import VkUpload
 
-def rat(user, chat_id):
+def rat(user, chat_id, vk_session):
     msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
             user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
     key = keyboard.user_rat_modify_menu(user) if (
             chat_id == None) else keyboard.chat_rat_modify_menu(user)
-    photo = f'photo-{config.group_id}_{user.user.photo_id}_eea58abbd82cc85434'
+
+    utils.doing_foto(user)
+    response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
+    photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
 
     out = {
             'msg': msg,
@@ -32,6 +36,34 @@ def hole(user, chat_id):
             'msg': msg,
             'key': key,
             'photo': photo,
+    }
+    return out
+
+
+def barber(user, chat_id):
+    msg = 'Как хочешь выглядеть сегодня?\n'
+    key = keyboard.barber_menu() if (
+            chat_id == None) else keyboard.barber_menu()
+
+    out = {
+            'msg': msg,
+            'key': key
+    }
+    return out
+
+
+def res_after_barber(user, chat_id, vk_session):
+    msg = 'Поменять ещё что-нибудь?'
+    key = keyboard.barber_menu()
+
+    utils.doing_foto(user)
+    response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
+    photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
     }
     return out
 
@@ -527,6 +559,19 @@ def wrong_bet(user, chat_id):
 
 def fight_wrong(user, chat_id):
     msg = 'Ты находишься в драке, сосредоточься на битве💪🏻\n'
+    key = None
+    photo = None
+
+    out = {
+                    'msg': msg,
+                    'key': key,
+                    'photo': photo,
+    }
+    return out
+
+
+def fight_start_friend_wrong(user, chat_id):
+    msg = 'Крысюка с таким именем не существует💪🏻\n'
     key = None
     photo = None
 
