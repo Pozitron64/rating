@@ -413,7 +413,7 @@ def top(vk_session, char, event_message, chat_id=None):
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] in ("победы", "побед"):
 				otvet = f"Топ по победам:\n"
-				users = Character().select(Character.vk_id, Character.number_win, Character.name).order_by(Character.number_win.desc()).limit(5)
+				users = Character().select(Character.vk_id, Character.number_win, Character.name).order_by(Character.number_win.desc()).limit(10)
 				schet = 1
 				for user in users:
 					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"

@@ -7,6 +7,7 @@ from math import ceil
 from random import randint
 from random import choice
 from foto import config_foto
+from objects.Work import Work
 class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
@@ -175,6 +176,13 @@ class User():
 				self.save()
 				return [True,10000]
 			return [False,10000]
+		elif self.user.lvl == 9:
+			if self.user.xp >= 22000:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,22000]
+			return [False,22000]
 		else:
 			return False
 
@@ -304,7 +312,8 @@ class User():
 
 
 	def not_work_check(self):
-		if self.user.status in 'work':
+		work = Work(self.user)
+		if work.work != 0:
 			raise Exception('крыса работает')
 
 

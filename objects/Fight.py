@@ -489,8 +489,6 @@ class Fight():
 	def status_check_real_start(self, user):
 		if user.user.status in ('name_setup'):
 			raise Exception('крыса меняет имя')
-		if user.user.status in ('work'):
-			raise Exception('крыса работает')
 		if user.user.status in ('fight'):
 			raise Exception('крыса уже сражается')
 		if user.user.status in ('registration'):

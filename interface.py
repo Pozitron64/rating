@@ -1139,7 +1139,7 @@ def kit(user):
 
 
 def energetics(user):
-    return f"⛽Энргетики: {user.inventory.energetics}\n"
+    return f"⛽Энергетики: {user.inventory.energetics}\n"
 
 
 def evolve_stone(user):

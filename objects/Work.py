@@ -1,27 +1,23 @@
 from model.Work_model import Work_model
-from utils import *
 from datetime import datetime
 from random import randint
 
 class Work():
-	work1_payment = randint(20,50)
-	work2_payment = randint(80,139)
-	work3_payment = randint(170,240)
 
 	work1_xp=5
 	work2_xp=12
 	work3_xp=30
 
-
 	work1_time_in_min=15
 	work2_time_in_min=120
 	work3_time_in_min=480
 
-
-
 	def __init__(self,user) -> None:
 		self.user=user
 		self.status_check(user)
+		self.work1_payment = randint(20,50)
+		self.work2_payment = randint(80,139)
+		self.work3_payment = randint(170,240)
 		try:
 			self.work = self.get_work_by_id(self.user.user.vk_id)
 		except:
@@ -41,13 +37,12 @@ class Work():
 				raise Exception('отправка уже работающей крысы на работу')
 			else:
 				self.user.take_energy(1)
-				self.user.user.status = 'work'
 				self.user.save()
 				Work_model().create(
 						vk_id = self.user.user.vk_id,
 						status_work = type_of_work,
 						date_start = datetime.now()
-							)
+						)
 				self.work = self.get_work_by_id(self.user.user.vk_id)
 
 
@@ -59,20 +54,17 @@ class Work():
 		self.time_check()
 		if self.work.status_work in ('work1'):
 			self.user.user.money += self.work1_payment
-			self.user.user.status = 'wait'
 			self.user.user.xp += self.work1_xp
 			self.user.save()	
 			return self.work1_payment
 		if self.work.status_work in ('work2'):
 			self.user.user.money += self.work2_payment
 			self.user.user.xp += self.work2_xp
-			self.user.user.status = 'wait'
 			self.user.save()	
 			return self.work2_payment
 		if self.work.status_work in ('work3'):
 			self.user.user.xp += self.work3_xp
 			self.user.user.money += self.work3_payment
-			self.user.user.status = 'wait'
 			self.user.save()	
 			return self.work3_payment		
 
