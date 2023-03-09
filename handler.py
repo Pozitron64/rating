@@ -10,6 +10,7 @@ from objects.Work import Work
 from objects.Casino import Casino
 # from objects.Dungeon import Dungeon
 from model.Character import Character
+from objects.Check_rose import Check_rose
 
 
 def my_rat(vk_session, user, event_message, chat_id=None):
@@ -413,11 +414,12 @@ def top(vk_session, char, event_message, chat_id=None):
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] in ("победы", "побед"):
 				otvet = f"Топ по победам:\n"
-				users = Character().select(Character.vk_id, Character.number_win, Character.name).order_by(Character.number_win.desc()).limit(10)
+				users = Character().select(Character.vk_id, Character.number_win, Character.name).where(Character.vk_id > 0, Character.number_win > 0).order_by(Character.number_win.desc()).limit(16)
 				schet = 1
 				for user in users:
-					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"
-					schet += 1
+					if user.vk_id > 0:
+						otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"
+						schet += 1
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] == ("уровень"):
 				otvet = f"Топ по уровню:\n"
@@ -426,6 +428,15 @@ def top(vk_session, char, event_message, chat_id=None):
 				for user in users:
 					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.lvl} &#11088;\n"
 					schet += 1
+				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
+			elif msg[1] in ("розы", "роза", "роз", "цветы", "цветок"):
+				otvet = f"Топ по количеству роз:\n"
+				users = Character().select(Character.vk_id, Character.number_rose, Character.name).where(Character.vk_id > 0, Character.number_rose > 0).order_by(Character.number_rose.desc()).limit(5)
+				schet = 1
+				for user in users:
+					if user.vk_id > 0:
+						otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_rose} 🌹\n"
+						schet += 1
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			else:
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(f"Топа {msg[1]} пока нет"), chat_id)
@@ -683,3 +694,31 @@ def dangeon(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def marta(vk_session, user, event_message, chat_id=None):
+	try:
+		msg = event_message.lower()
+		msg = msg.split()
+		if len(msg) == 3:
+			if msg[0]+msg[1] == "подаритьрозу":
+				friend_user = user.get_character_by_name(msg[2])
+				if user.user.name == friend_user.user.name:
+					utils.send_some_msg(vk_session, user.user.vk_id,
+										interface.defoult_interface(f"Ты не можешь дарить самому себе"),
+										chat_id)
+					raise Exception
+				check_rose = Check_rose(user.user.vk_id, friend_user.user.vk_id)
+				if check_rose.check_rose != "0":
+					utils.send_some_msg(vk_session, user.user.vk_id,
+										interface.defoult_interface(f"Ты уже дарил {friend_user.user.name} цветок"),
+										chat_id)
+					raise Exception
+				friend_user.appearance.weapons = "роза"
+				friend_user.user.number_rose += 1
+				friend_user.user.save()
+				friend_user.appearance.save()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(f"Ты подарил цветок {friend_user.user.name}"), chat_id)
+				utils.send_some_msg(vk_session, friend_user.user.vk_id, interface.defoult_interface(f"{user.user.name} подарил тебе цветок"))
+	except Exception as exception:
+		utils.exceptions(vk_session, user, chat_id, exception)

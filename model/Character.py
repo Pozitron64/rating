@@ -27,7 +27,7 @@ class Character(BaseModel):
 	number_lose = IntegerField(column_name='number_lose')
 	number_win = IntegerField(column_name='number_win')
 	From = TextField(column_name='from')
-
+	number_rose = IntegerField(column_name='number_rose')
 
 	class Meta:
 		table_name = "Character"

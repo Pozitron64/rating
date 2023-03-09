@@ -13,7 +13,7 @@ class Work():
 	work3_time_in_min=480
 
 	def __init__(self,user) -> None:
-		self.user=user
+		self.user = user
 		self.status_check(user)
 		self.work1_payment = randint(20,50)
 		self.work2_payment = randint(80,139)

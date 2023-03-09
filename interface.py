@@ -8,7 +8,7 @@ import utils
 from vk_api.upload import VkUpload
 
 def rat(user, chat_id, vk_session):
-    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
+    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_rose(user) + interface_clan_user(user) + interface_premium(
             user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
     key = keyboard.user_rat_modify_menu(user) if (
             chat_id == None) else keyboard.chat_rat_modify_menu(user)
@@ -570,6 +570,19 @@ def fight_wrong(user, chat_id):
     return out
 
 
+def fight_wrong_start(user, chat_id):
+    msg = 'Ты уже начал поиск сражения💪🏻\n'
+    key = None
+    photo = None
+
+    out = {
+                    'msg': msg,
+                    'key': key,
+                    'photo': photo,
+    }
+    return out
+
+
 def fight_start_friend_wrong(user, chat_id):
     msg = 'Крысюка с таким именем не существует💪🏻\n'
     key = None
@@ -1103,6 +1116,10 @@ def interface_lvl(user):
 
 def interface_points(user):
     return f"👌 Очков улучшений: {user.user.points}\n"
+
+
+def interface_rose(user):
+    return f"🌹 Количество роз: {user.user.number_rose}\n"
 
 
 def interface_clan_user(user):

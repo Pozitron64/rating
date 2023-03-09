@@ -44,6 +44,7 @@ class User():
 				number_lose = 0,
 				number_win = 0,
 				From = '',
+				number_rose = 0
 			)
 
 			ChangableValues_model().create(

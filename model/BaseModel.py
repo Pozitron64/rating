@@ -8,7 +8,7 @@ conn = peewee.MySQLDatabase(
         port=3306,
         user="u1853281_default",
         password="12345678q",
-        database="u1853281_database_rat",
+        database="u1853281_test",
     )
 
 

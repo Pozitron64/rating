@@ -21,7 +21,7 @@ class Fight():
 		except:
 			return Fight_model().get(vk_id2=user_id)
 
-	def start(self, user, status_fight, vk_session, user2=None):
+	def start(self, user, status_fight, vk_session, user2=None, chat_id=None):
 		if self.fight is None:
 			if status_fight == "real":
 				self.status_check_real_start(user)
@@ -88,6 +88,8 @@ class Fight():
 					user2.user.status = "wait"
 					user1.user.money += config.price_fight
 					user2.user.money += config.price_fight
+					user1.user.number_lose += 1
+					user2.user.number_lose += 1
 					user1.save()
 					user2.save()
 					self.delete_model()
@@ -103,6 +105,8 @@ class Fight():
 					user1.user.status = "wait"
 					user2.user.status = "wait"
 					user1.user.money += config.price_fight * 1.7
+					user1.user.number_lose += 1
+					user2.user.number_win += 1
 					user1.save()
 					user2.save()
 					self.delete_model()
@@ -111,13 +115,15 @@ class Fight():
 					utils.send_some_msg(vk_session, user2.user.vk_id,
 										interface.defoult_interface_with_key(f"{user1.user.name} просрочил время, ты выиграл бой"))
 					utils.send_some_msg(vk_session, user1.user.vk_id, interface.defoult_interface_with_key(
-						f"{user1.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
+						f"{user2.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 				elif who2:
 					user1 = User(self.fight.vk_id1)
 					user2 = User(self.fight.vk_id2)
 					user1.user.status = "wait"
 					user2.user.status = "wait"
 					user2.user.money += config.price_fight * 1.7
+					user1.user.number_win += 1
+					user2.user.number_lose += 1
 					user1.save()
 					user2.save()
 					self.delete_model()
@@ -126,7 +132,7 @@ class Fight():
 					utils.send_some_msg(vk_session, user1.user.vk_id,
 										interface.defoult_interface_with_key(f"{user2.user.name} просрочил время, ты выиграл бой"))
 					utils.send_some_msg(vk_session, user2.user.vk_id, interface.defoult_interface_with_key(
-						f"{user2.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
+						f"{user1.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 				else:
 					utils.send_some_msg(vk_session, user.user.vk_id,
 										interface.defoult_interface("Не бугурти, у соперника ещё есть время"))
@@ -228,7 +234,7 @@ class Fight():
 			if self.fight.vk_id1 == user.user.vk_id:
 				if self.fight.attack1 not in ('голову', 'тело', 'ноги'):
 					self.fight.attack1 = msg
-					if user.changable_values.energy_now <= 0:
+					if self.fight.energy_friendly1 <= 0:
 						self.fight.defend1 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
 						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего'):
@@ -242,7 +248,7 @@ class Fight():
 			elif self.fight.vk_id2 == user.user.vk_id:
 				if self.fight.attack2 not in ('голову', 'тело', 'ноги'):
 					self.fight.attack2 = msg
-					if user.changable_values.energy_now <= 0:
+					if self.fight.energy_friendly2 <= 0:
 						self.fight.defend2 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
 

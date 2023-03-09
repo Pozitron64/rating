@@ -68,7 +68,10 @@ class Vk_bot:
 						handler.dangeon_menu(self.vk_session,user,msg,event.chat_id)
 						handler.barber(self.vk_session,user,msg,event.chat_id)
 						handler.hair_cut(self.vk_session, user, msg, event.chat_id)
+						handler.marta(self.vk_session, user, msg, event.chat_id)
 			except Exception as e:
+				if e == "list index out of range":
+					continue
 				my_fail = open(f"Log/{datetime.datetime.now().date()}.txt", "a")
 				print(traceback.format_exc())
 				my_fail.write(f"{datetime.datetime.now()} - {e}\n")
