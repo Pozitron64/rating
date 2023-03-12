@@ -38,21 +38,40 @@ class Fight():
 						agree1=1,
 						agree2=0
 					)
-					utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_fight(user))
+					self.fight = self.get_fight_for_random_id()
+					try:
+						utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_fight(user))
+					except Exception as e:
+						if e.code == 901:
+							user.user.status = "wait"
+							user.user.money += config.price_fight
+							user.save()
+							self.delete_model()
+							utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты не можешь сражаться пока не напишешь боту - https://vk.com/theratbot"), chat_id)
 				else:
-					user.take_money(config.price_fight)
-					self.fight.vk_id2 = user.user.vk_id
-					self.fight.agree2 = 1
-					self.fight.last_ection_time1 = datetime.now()
-					self.fight.last_ection_time2 = datetime.now()
-					self.save()
-					user.user.status = "fight"
-					user.changable_values.damage_now = math.ceil(user.user.damage * user.changable_values.damage_multiplier)
-					user.save()
-					utils.send_some_msg(vk_session, self.fight.vk_id1,
-										interface.start_fight(User(self.fight.vk_id1), user))
-					utils.send_some_msg(vk_session, user.user.vk_id,
-										interface.start_fight(User(self.fight.vk_id1), user))
+					try:
+						user.changable_values.damage_now = math.ceil(
+							user.user.damage * user.changable_values.damage_multiplier)
+						user.save()
+						utils.send_some_msg(vk_session, user.user.vk_id,
+											interface.start_fight(User(self.fight.vk_id1), user))
+						utils.send_some_msg(vk_session, self.fight.vk_id1,
+											interface.start_fight(User(self.fight.vk_id1), user))
+						user.take_money(config.price_fight)
+						self.fight.vk_id2 = user.user.vk_id
+						self.fight.agree2 = 1
+						self.fight.last_ection_time1 = datetime.now()
+						self.fight.last_ection_time2 = datetime.now()
+						self.save()
+						user.user.status = "fight"
+						user.save()
+					except Exception as e:
+						if e.code == 901:
+							utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(
+								"Ты не можешь сражаться пока не напишешь боту - https://vk.com/theratbot"), chat_id)
+						else:
+							raise e
+
 			elif status_fight == "friendly":
 				self.status_check_friendly_start(user)
 				if user2.user.status == "wait" or user2.user.status == "work":
@@ -199,66 +218,70 @@ class Fight():
 		self.fight.save()
 
 	def kick_fight(self, user, vk_session, msg):
+		if msg == 'голова':
+			msg = 'голову'
+		if self.fight.agree1 != "1" or self.fight.agree2 != "1":
+			raise Exception('пока никто не принял вызов')
 		if self.fight.status_fight == "real":
 			if self.fight.vk_id1 == user.user.vk_id:
 				self.fight.last_ection_time1 = datetime.now()
-				if self.fight.attack1 not in ('голову','тело','ноги'):
+				if self.fight.attack1 not in ('голову','тело','ноги','голова'):
 					self.fight.attack1 = msg
 					if user.changable_values.energy_now <= 0:
 						self.fight.defend1 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
-						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего'):
+						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 							self.check_round(vk_session)
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
-				elif self.fight.defend1 not in ('голову','тело','ноги','ничего'):
+				elif self.fight.defend1 not in ('голову','тело','ноги','ничего','голова'):
 					self.fight.defend1 = msg
-					if self.fight.defend2 in ('голову','тело','ноги','ничего'):
+					if self.fight.defend2 in ('голову','тело','ноги','ничего','голова'):
 						self.check_round(vk_session)
 			elif self.fight.vk_id2 == user.user.vk_id:
 				self.fight.last_ection_time2 = datetime.now()
-				if self.fight.attack2 not in ('голову','тело','ноги'):
+				if self.fight.attack2 not in ('голову','тело','ноги','голова'):
 					self.fight.attack2 = msg
 					if user.changable_values.energy_now <= 0:
 						self.fight.defend2 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
-						if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего'):
+						if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 							self.check_round(vk_session)
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
-				elif self.fight.defend2 not in ('голову', 'тело', 'ноги', 'ничего'):
+				elif self.fight.defend2 not in ('голову', 'тело', 'ноги', 'ничего','голова'):
 					self.fight.defend2 = msg
-					if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего'):
+					if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 						self.check_round(vk_session)
 		if self.fight.status_fight == "friendly":
 			if self.fight.vk_id1 == user.user.vk_id:
-				if self.fight.attack1 not in ('голову', 'тело', 'ноги'):
+				if self.fight.attack1 not in ('голову', 'тело', 'ноги','голова'):
 					self.fight.attack1 = msg
 					if self.fight.energy_friendly1 <= 0:
 						self.fight.defend1 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
-						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего'):
+						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 							self.check_round(vk_session)
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
-				elif self.fight.defend1 not in ('голову', 'тело', 'ноги', 'ничего'):
+				elif self.fight.defend1 not in ('голову', 'тело', 'ноги', 'ничего','голова'):
 					self.fight.defend1 = msg
-					if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего'):
+					if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 						self.check_round(vk_session)
 			elif self.fight.vk_id2 == user.user.vk_id:
-				if self.fight.attack2 not in ('голову', 'тело', 'ноги'):
+				if self.fight.attack2 not in ('голову', 'тело', 'ноги','голова'):
 					self.fight.attack2 = msg
 					if self.fight.energy_friendly2 <= 0:
 						self.fight.defend2 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
 
-						if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего'):
+						if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 							self.check_round(vk_session)
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
-				elif self.fight.defend2 not in ('голову', 'тело', 'ноги', 'ничего'):
+				elif self.fight.defend2 not in ('голову', 'тело', 'ноги', 'ничего','голова'):
 					self.fight.defend2 = msg
-					if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего'):
+					if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего','голова'):
 						self.check_round(vk_session)
 		self.save()
 
@@ -272,7 +295,7 @@ class Fight():
 			message = f"{self.fight.number_round} раунд\n=====================\n"
 			if self.fight.defend2 == "ноги":
 				smile2 = "&#128094;"
-			if self.fight.defend2 == "голову":
+			if self.fight.defend2 == "голову" or self.fight.defend2 == "голова":
 				smile2 = "&#129301;"
 			if self.fight.defend2 == "тело":
 				smile2 = "&#128085;"
@@ -282,7 +305,7 @@ class Fight():
 				if self.fight.attack1 == "ноги":
 					smile1 = "&#128094;"
 					user2.changable_values.energy_now -= user1.changable_values.damage_now
-				if self.fight.attack1 == "голову":
+				if self.fight.attack1 == "голову" or self.fight.attack1 == "голова":
 					smile1 = "&#129301;"
 					user2.changable_values.health_now -= user1.changable_values.damage_now
 				if self.fight.attack1 == "тело":
@@ -294,7 +317,7 @@ class Fight():
 				message += f"{user2.user.name} защитил {self.fight.defend2}{smile2} от удара {user1.user.name}\n"
 			if self.fight.defend1 == "ноги":
 				smile1 = "&#128094;"
-			if self.fight.defend1 == "голову":
+			if self.fight.defend1 == "голову" or self.fight.defend1 == "голова":
 				smile1 = "&#129301;"
 			if self.fight.defend1 == "тело":
 				smile1 = "&#128085;"
@@ -304,7 +327,7 @@ class Fight():
 				if self.fight.attack2 == "ноги":
 					smile2 = "&#128094;"
 					user1.changable_values.energy_now -= user2.changable_values.damage_now
-				if self.fight.attack2 == "голову":
+				if self.fight.attack2 == "голову" or self.fight.attack2 == "голова":
 					smile2 = "&#129301;"
 					user1.changable_values.health_now -= user2.changable_values.damage_now
 				if self.fight.attack2 == "тело":
@@ -397,7 +420,7 @@ class Fight():
 			message = f"{self.fight.number_round} раунд\n=====================\n"
 			if self.fight.defend2 == "ноги":
 				smile2 = "&#128094;"
-			if self.fight.defend2 == "голову":
+			if self.fight.defend2 == "голову" or self.fight.defend2 == "голова":
 				smile2 = "&#129301;"
 			if self.fight.defend2 == "тело":
 				smile2 = "&#128085;"
@@ -407,7 +430,7 @@ class Fight():
 				if self.fight.attack1 == "ноги":
 					smile1 = "&#128094;"
 					self.fight.energy_friendly2 -= self.fight.damage_friendly1
-				if self.fight.attack1 == "голову":
+				if self.fight.attack1 == "голову" or self.fight.attack1 == "голова":
 					smile1 = "&#129301;"
 					self.fight.health_friendly2 -= self.fight.damage_friendly1
 				if self.fight.attack1 == "тело":
@@ -419,7 +442,7 @@ class Fight():
 				message += f"{user2.user.name} защитил {self.fight.defend2}{smile2} от удара {user1.user.name}\n"
 			if self.fight.defend1 == "ноги":
 				smile1 = "&#128094;"
-			if self.fight.defend1 == "голову":
+			if self.fight.defend1 == "голову" or self.fight.defend1 == "голова":
 				smile1 = "&#129301;"
 			if self.fight.defend1 == "тело":
 				smile1 = "&#128085;"
@@ -429,7 +452,7 @@ class Fight():
 				if self.fight.attack2 == "ноги":
 					smile2 = "&#128094;"
 					self.fight.energy_friendly1 -= self.fight.damage_friendly2
-				if self.fight.attack2 == "голову":
+				if self.fight.attack2 == "голову" or self.fight.attack2 == "голова":
 					smile2 = "&#129301;"
 					self.fight.health_friendly1 -= self.fight.damage_friendly2
 				if self.fight.attack2 == "тело":

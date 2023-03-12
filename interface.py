@@ -6,6 +6,7 @@ from model.Const_model import Const
 from objects.Work import Work
 import utils
 from vk_api.upload import VkUpload
+from config_mob import mobs
 
 def rat(user, chat_id, vk_session):
     msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_rose(user) + interface_clan_user(user) + interface_premium(
@@ -849,6 +850,27 @@ def start_fight(user1, user2):
           f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
           f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
           f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
+    key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
+def start_fight_with_mob(user1, mob):
+    msg = f'Бой между {user1.user.name} и {mobs[mob]["name"]} начался\n' \
+          f'Характеристики {user1.user.name}\n' \
+          f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+          f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+          f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
+          f'Характеристики {mobs[mob]["name"]}\n' \
+          f'&#128298; Урон: {mobs[mob]["damage"]} / {mobs[mob]["damage"]} \n' \
+          f'&#10084; Здоровье: {mobs[mob]["hp"]} / {mobs[mob]["hp"]} \n' \
+          f'&#9889; Энергия: {mobs[mob]["energy"]} / {mobs[mob]["energy"]} \n'
     key = keyboard.user_fight_attack_menu()
     photo = None
 

@@ -120,7 +120,7 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
 	if ('нет аптечки') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_kit(user,chat_id),chat_id)
-	if ('нет энергеика') in exception.args:
+	if ('нет энергетика') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energetics(user,chat_id),chat_id)
 	if ('у крысы недостаточно денег') in exception.args:
 		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
@@ -140,3 +140,5 @@ def exceptions(vk_session,user,chat_id,exception):
 		send_some_msg(vk_session,user.user.vk_id,interface.fight_start_friend_wrong(user,chat_id),chat_id)
 	if ('крыса уже сражается') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.fight_wrong_start(user, chat_id), chat_id)
+	if ('пока никто не принял вызов') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Пока никто не принял вызов"), chat_id)

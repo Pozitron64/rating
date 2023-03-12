@@ -835,3 +835,5 @@
 2023-03-09 12:58:18.894124 - HTTPSConnectionPool(host='lp.vk.com', port=443): Max retries exceeded with url: /wh217584897?act=a_check&key=b4906ba5cc481e7ba9b552a4b77127e3de223dd8&ts=7575&wait=25 (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x00000152D09D8FD0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))
 2023-03-09 12:58:18.910083 - HTTPSConnectionPool(host='lp.vk.com', port=443): Max retries exceeded with url: /wh217584897?act=a_check&key=b4906ba5cc481e7ba9b552a4b77127e3de223dd8&ts=7575&wait=25 (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x00000152D09D8FD0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))
 2023-03-09 12:58:18.940999 - HTTPSConnectionPool(host='lp.vk.com', port=443): Max retries exceeded with url: /wh217584897?act=a_check&key=b4906ba5cc481e7ba9b552a4b77127e3de223dd8&ts=7575&wait=25 (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x00000152D09D8FD0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))
+2023-03-09 18:30:01.189073 - (0, '')
+2023-03-09 18:30:05.930841 - (0, '')

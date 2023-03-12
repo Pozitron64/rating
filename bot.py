@@ -48,6 +48,7 @@ class Vk_bot:
 						handler.inventory(self.vk_session,user,msg,event.chat_id)
 						handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
 						handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
+						handler.go_fight_with_mob(self.vk_session, user, msg, event.chat_id)
 						handler.roulette(self.vk_session,user,msg,event.chat_id)
 						handler.onehand(self.vk_session,user,msg,event.chat_id)
 						handler.use(self.vk_session,user,msg,event.chat_id)
@@ -69,6 +70,7 @@ class Vk_bot:
 						handler.barber(self.vk_session,user,msg,event.chat_id)
 						handler.hair_cut(self.vk_session, user, msg, event.chat_id)
 						handler.marta(self.vk_session, user, msg, event.chat_id)
+
 			except Exception as e:
 				if e == "list index out of range":
 					continue

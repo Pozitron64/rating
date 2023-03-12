@@ -11,6 +11,7 @@ from objects.Casino import Casino
 # from objects.Dungeon import Dungeon
 from model.Character import Character
 from objects.Check_rose import Check_rose
+from objects.Fight_mob import Fight_mob
 
 
 def my_rat(vk_session, user, event_message, chat_id=None):
@@ -370,7 +371,7 @@ def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'бой со случайным противником':
 		try:
 			duel = Fight(user)
-			duel.start(user, "real", vk_session)
+			duel.start(user, "real", vk_session, None, chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 
@@ -382,20 +383,26 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 			try:
 				duel = Fight(user)
 				user2 = user.get_character_by_name(msg[1])
-				duel.start(user, "friendly", vk_session, user2)
+				duel.start(user, "friendly", vk_session, user2, chat_id)
 			except Exception as exception:
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
 def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
+	event_message.lower()
 	msg = event_message.split(" ")
 	if len(msg) >= 3:
-		if msg[0].lower() == 'сразится' and msg[1].lower() == 'с':
+		if msg[0] + msg[1] == 'сразитсяс':
 			try:
-				if event_message.lower() in ('сразится c тараканом',"сразится c дикой крысой"):
-					if event_message.lower() == 'сразится c тараканом':
-						fight = Fight
-
+				if msg[2] == 'тараканом':
+					fight = Fight_mob(user)
+					fight.start(user, vk_session, "tarakan")
+				if msg[2] == 'крысой':
+					fight = Fight_mob(user)
+					fight.start(user, vk_session, "rat")
+				if msg[2] == 'зомби':
+					fight = Fight_mob(user)
+					fight.start(user, vk_session, "zombi")
 			except Exception as exception:
 				utils.exceptions(vk_session, user, chat_id, exception)
 
@@ -493,11 +500,18 @@ def cancel_fight(vk_session, user, event_message, chat_id=None):
 
 
 def kick_fight(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('голову','тело','ноги'):
+	if event_message.lower() in ('голову','тело','ноги','голова'):
 		try:
-			duel = Fight(user)
-			if duel is not None:
-				duel.kick_fight(user, vk_session, event_message.lower())
+			if event_message == 'голова':
+				event_message = 'голову'
+			if user.user.status == "fight" or user.user.status == "fight_mob":
+				duel = Fight(user)
+				fight = Fight_mob(user)
+				if duel.fight is not None:
+					duel.kick_fight(user, vk_session, event_message.lower())
+				elif fight.fight_mob is not None:
+					fight.kick_fight(user, vk_session, event_message.lower())
+
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 
