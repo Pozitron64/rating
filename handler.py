@@ -45,6 +45,17 @@ def my_hole(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
+def pve(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'бой с монстром':
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.pve(),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
 def barber(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('цирюльник',):
 		try:
@@ -389,10 +400,9 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 
 
 def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
-	event_message.lower()
-	msg = event_message.split(" ")
+	msg = event_message.lower().split(" ")
 	if len(msg) >= 3:
-		if msg[0] + msg[1] == 'сразитсяс':
+		if msg[0] + msg[1] == 'сразитьсяс':
 			try:
 				if msg[2] == 'тараканом':
 					fight = Fight_mob(user)
@@ -436,15 +446,15 @@ def top(vk_session, char, event_message, chat_id=None):
 					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.lvl} &#11088;\n"
 					schet += 1
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
-			elif msg[1] in ("розы", "роза", "роз", "цветы", "цветок"):
-				otvet = f"Топ по количеству роз:\n"
-				users = Character().select(Character.vk_id, Character.number_rose, Character.name).where(Character.vk_id > 0, Character.number_rose > 0).order_by(Character.number_rose.desc()).limit(5)
-				schet = 1
-				for user in users:
-					if user.vk_id > 0:
-						otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_rose} 🌹\n"
-						schet += 1
-				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
+			# elif msg[1] in ("розы", "роза", "роз", "цветы", "цветок"):
+			# 	otvet = f"Топ по количеству роз:\n"
+			# 	users = Character().select(Character.vk_id, Character.number_rose, Character.name).where(Character.vk_id > 0, Character.number_rose > 0).order_by(Character.number_rose.desc()).limit(5)
+			# 	schet = 1
+			# 	for user in users:
+			# 		if user.vk_id > 0:
+			# 			otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_rose} 🌹\n"
+			# 			schet += 1
+			# 	utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			else:
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(f"Топа {msg[1]} пока нет"), chat_id)
 

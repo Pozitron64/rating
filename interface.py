@@ -9,7 +9,7 @@ from vk_api.upload import VkUpload
 from config_mob import mobs
 
 def rat(user, chat_id, vk_session):
-    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_rose(user) + interface_clan_user(user) + interface_premium(
+    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
             user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
     key = keyboard.user_rat_modify_menu(user) if (
             chat_id == None) else keyboard.chat_rat_modify_menu(user)
@@ -1018,35 +1018,9 @@ def desagree_fight(user):
     return out
 
 
-def error_agree_fight(user):
-    msg = f'Тебе не предлагали сражаться'
-    key = keyboard.user_main_menu()
-    photo = None
-
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
-
-
-def desagree_fight(user):
-    msg = f'{user.user.name} отказался от дружеского поединка'
-    key = keyboard.user_main_menu()
-    photo = None
-
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
-
-
-def error_agree_fight():
-    msg = f'Тебе не предлагали сражаться'
-    key = keyboard.user_main_menu()
+def pve():
+    msg = f'С каким монстром сразишься сегодня?'
+    key = keyboard.pve()
     photo = None
 
     out = {

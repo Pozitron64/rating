@@ -155,6 +155,8 @@ class Fight_mob():
 		if user.changable_values.health_now > 0 and self.fight_mob.hp <= 0:
 			user.user.status = "wait"
 			user.user.money += mobs[self.fight_mob.name]['loot_money']
+			user.user.xp += mobs[self.fight_mob.name]['xp']
+			user.lvl_check()
 			user.save()
 			self.delete_model()
 			message += f"\n{user.user.name} победил!!!"
@@ -202,7 +204,7 @@ class Fight_mob():
 					attack = [1, "голову"]
 				else:
 					attack = [8, "голову"]
-					attack.append(math.ceil((user.changable_values.damage_now - 1) / 2))
+					attack.append(math.ceil((user.changable_values.damage_now - 1) / 6))
 					attack.append("тело")
 			return self.random_kick(attack)
 
@@ -225,6 +227,7 @@ class Fight_mob():
 				attack.append("голову")
 			attack.append(math.ceil((user.changable_values.damage_now - 1) / 5))
 			attack.append("тело")
+			return self.random_kick(attack)
 
 	def random_kick(self, data):
 		i = 0

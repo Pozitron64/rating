@@ -3,6 +3,7 @@ from random import choice
 from PIL import Image
 import interface
 
+
 def send_some_msg(vk_session, user_id, inter, chat_id=None):
 	if (chat_id == None):
 		post = {"user_id": user_id, "random_id": 0}
@@ -80,64 +81,67 @@ def indecators_view(first_get, second_get):
 	first = first_get
 	second = second_get
 	if first_get < 0:
-			first = 0
+		first = 0
 	if second_get < 0:
-			second = 0
+		second = 0
 	n = (first * 100 // second) // 10
 	s = ""
 	if first != 0 and n == 0:
-			n += 1
+		n += 1
 	for i in range(n):
-			s += f"■"
+		s += f"■"
 	for i in range(10 - n):
-			s += f"□"
-	s+='\n'
+		s += f"□"
+	s += '\n'
 	return s
 
-def msg_len_check(msg,len):
-	if msg !=len:
+
+def msg_len_check(msg, len):
+	if msg != len:
 		raise Exception('неверная длина сообщения')
 
 
-def exceptions(vk_session,user,chat_id,exception):
+def exceptions(vk_session, user, chat_id, exception):
+	if ('мало здоровья') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("У тебя мало здоровья, чтобы начать бой нужно иметь больше половины"), chat_id)
 	if ('крыса дерется') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.fight_wrong(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.fight_wrong(user, chat_id), chat_id)
 	if ('крыса меняет имя') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.name_setup_wrong(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.name_setup_wrong(user, chat_id), chat_id)
 	if ('крыса работает') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_working_now(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_working_now(user, chat_id), chat_id)
 	if ('игра уже идет') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_already_started(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_game_already_started(user, chat_id), chat_id)
 	if ('игра еще не начата') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_game_not_started(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_game_not_started(user, chat_id), chat_id)
 	if ('попытка вернуть крысу с работы, когда она не на работе') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_started(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_work_not_started(user, chat_id), chat_id)
 	if ('отправка уже работающей крысы на работу') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_already_started(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_work_already_started(user, chat_id), chat_id)
 	if ('попытка вернуться с работы раньше времнени') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_work_not_end(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_work_not_end(user, chat_id), chat_id)
 	if ('нет камня эволюции') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_evolve_stone(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_no_evolve_stone(user, chat_id), chat_id)
 	if ('нет аптечки') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_kit(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_no_kit(user, chat_id), chat_id)
 	if ('нет энергетика') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energetics(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_no_energetics(user, chat_id), chat_id)
 	if ('у крысы недостаточно денег') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_many(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_no_many(user, chat_id), chat_id)
 	if ('у крысы недостаточно энергии') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_no_energy(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_no_energy(user, chat_id), chat_id)
 	if ('имя с пробелами') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_name_with_spase(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_name_with_spase(user, chat_id), chat_id)
 	if ('слишком длинное имя') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_long_name(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_long_name(user, chat_id), chat_id)
 	if ('крыса еще не зарегистрирована') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_not_register(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_not_register(user, chat_id), chat_id)
 	if ('такая крыса уже есть') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_name_already_exists(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_name_already_exists(user, chat_id), chat_id)
 	if ('неверная ставка') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.wrong_bet(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_bet(user, chat_id), chat_id)
 	if ('крысы с таким именем нет') in exception.args:
-		send_some_msg(vk_session,user.user.vk_id,interface.fight_start_friend_wrong(user,chat_id),chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.fight_start_friend_wrong(user, chat_id), chat_id)
 	if ('крыса уже сражается') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.fight_wrong_start(user, chat_id), chat_id)
 	if ('пока никто не принял вызов') in exception.args:

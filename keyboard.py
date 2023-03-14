@@ -176,7 +176,21 @@ def arena():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Бой со случайным противником", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
+	keyboard.add_button(label="Бой с монстром", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
 	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
+def pve():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Сразиться с тараканом", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Сразиться с крысой", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Сразиться с зомби", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Арена", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
 

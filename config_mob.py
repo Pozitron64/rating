@@ -5,7 +5,8 @@ mobs = {
 		"hp": 5,
 		"energy": 5,
 		"behaviour": "low_insect",
-		"loot_money": 5
+		"loot_money": 6,
+		"xp": 3
 	},
 	"rat": {
 		"name": "дикая крыса",
@@ -13,7 +14,8 @@ mobs = {
 		"hp": 15,
 		"energy": 15,
 		"behaviour": "default",
-		"loot_money": 30
+		"loot_money": 22,
+		"xp": 11
 	},
 	"zombi": {
 		"name": "зомби",
@@ -21,7 +23,8 @@ mobs = {
 		"hp": 25,
 		"energy": 25,
 		"behaviour": "default",
-		"loot_money": 60
+		"loot_money": 40,
+		"xp": 20
 	}
 }
 

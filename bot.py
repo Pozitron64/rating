@@ -69,7 +69,8 @@ class Vk_bot:
 						handler.dangeon_menu(self.vk_session,user,msg,event.chat_id)
 						handler.barber(self.vk_session,user,msg,event.chat_id)
 						handler.hair_cut(self.vk_session, user, msg, event.chat_id)
-						handler.marta(self.vk_session, user, msg, event.chat_id)
+						handler.pve(self.vk_session, user, msg, event.chat_id)
+						# handler.marta(self.vk_session, user, msg, event.chat_id)
 
 			except Exception as e:
 				if e == "list index out of range":
