@@ -7,1100 +7,1219 @@ from objects.Work import Work
 import utils
 
 def rat(user, chat_id):
-    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
-            user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
-    key = keyboard.user_rat_modify_menu(user) if (
-            chat_id == None) else keyboard.chat_rat_modify_menu(user)
-    photo = f'photo-{config.group_id}_{user.user.photo_id}_eea58abbd82cc85434'
+		msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
+						user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
+		key = keyboard.user_rat_modify_menu(user) if (
+						chat_id == None) else keyboard.chat_rat_modify_menu(user)
+		photo = f'photo-{config.group_id}_{user.user.photo_id}_eea58abbd82cc85434'
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 
 def hole(user, chat_id):
-    msg = 'Вы у себя дома, чем займетесь?\n'
-    key = keyboard.user_my_rat_menu() if (
-            chat_id == None) else keyboard.chat_my_rat_menu()
-    photo = f'photo-{config.group_id}_{457239028}_eea58abbd82cc85434'
+		msg = 'Вы у себя дома, чем займетесь?\n'
+		key = keyboard.user_my_rat_menu() if (
+						chat_id == None) else keyboard.chat_my_rat_menu()
+		photo = f'photo-{config.group_id}_{457239028}_eea58abbd82cc85434'
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def street(user, chat_id):
-    msg = 'Куда пойдем?\n'
-    key = keyboard.user_main_menu() if (
-            chat_id == None) else keyboard.chat_main_menu()
-    photo = None
+		msg = 'Куда пойдем?\n'
+		key = keyboard.user_main_menu() if (
+						chat_id == None) else keyboard.chat_main_menu()
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def food_search(user, chat_id):
-    msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?\n'
-    key = keyboard.user_taverna_menu() if (
-            chat_id == None) else keyboard.chat_taverna_menu()
-    photo = None
+		msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?\n'
+		key = keyboard.user_taverna_menu() if (
+						chat_id == None) else keyboard.chat_taverna_menu()
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
-def dungeon_menu(user, dungeon, chat_id):
-    msg = 'Вход\n'
-    key = keyboard.user_dungeon_menu() if (
-            chat_id == None) else keyboard.chat_dungeon_menu()
-    photo = None
+def dungeon_menu(user,dungeon, chat_id):
+		msg = messasge_right(dungeon) + messasge_left(dungeon) + message_now(dungeon)
+		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+						chat_id == None) else keyboard.chat_dungeon_menu()
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_treasure(user,dungeon, chat_id,money,item,count):
+		msg = 'Вы обнаружили сокровище!\n'
+		if item :
+				msg += f'Вы получили {count} {item}\n'
+		if money :
+				msg += f'На дне сундука вы обнаружили {money}🧀\n'
+		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+						chat_id == None) else keyboard.chat_dungeon_continue()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_regeneration(user,dungeon, chat_id):
+		msg = 'Вы видите поток кристально чистой воды, который вытекает из просторной полированной скалы. Он словно сияет радужными оттенками, излучая волшебство и силу. Вы наклоняетесь над потоком и взглядываете вниз. Вода кажется магической, она зовет вас, обещая восстановить силы, проводит заманчивый свист. Вы не раздумывая, доверяясь чарующей красоте этого места, погружаете свои губы в источник. Яркий свет озаряет ваши глаза и вдохновляет, заставляя чувствовать себя лучше и более живым. Вы замечаете, что источник регенерации снабжает вас чудодейственной энергией, что заполняет ваше тело восстановительными силами, как будто очищает все болезни и раны. Лишь после того, как вы достигли полного излечения, вы осознаете мощь этого источника. Вы с чувством благодарности оставляете это место, зная, что ваше здоровье и энергия теперь находятся в гармонии.\n'
+		msg += interface_health(user) + interface_energy(user)
+		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+						chat_id == None) else keyboard.chat_dungeon_continue()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_stair(user,dungeon, chat_id):
+		msg = 'Перед вами открывается удивительное зрелище - плавно скользящая по стенам каменных лабиринтов лестница, словно ювелирное изделие, которое сияет отражая его контуры на глазах затаившихся глубоко в темноте кристаллических сталактитов. Ступени, будто скапливающие в себе всю силу глубин, сами по себе обладают чарующей красотой, притворяясь теми, кто ведает проходом на следующий уровень подземелий. Под каждой ступенью словно скрыт кусочек загадки, и только самому смелому и находчивому удастся пройти по ней и достойно достичь новой ступени, чтобы продолжить свой путь.\n'
+	
+		key = keyboard.user_dungeon_stairs() if (
+						chat_id == None) else keyboard.chat_dungeon_continue()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_shop(user,dungeon, chat_id,product1,product2,product3):
+		msg = 'Вы натыкаетесь на крысу-торговца, которой явно не хватает опыта или ресурсов, чтобы предложить вам множество товаров, которые обычно ожидаются от поставщиков. Тем не менее, у нее есть несколько предметов, которые будут вам полезны в пути, и она предлагает вам купить их по очень выгодной цене. Ее товары, конечно, не так удивительны, как у некоторых других торговцев, но тем не менее они соответствуют вашим текущим потребностям. \n'
+		msg +=f'Доступно для покупки: \n {product1} \n {product2} \n {product3} \n'  
+		key = keyboard.user_dungeon_shop(product1,product2,product3) if (
+						chat_id == None) else keyboard.chat_dungeon_shop(product1,product2,product3)
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_mob(user,dungeon, chat_id):
+		msg = 'В глубинах подземелья в вашем пути возникает громадный, ужасный монстр, который загородил вам дорогу. Его мощные лапы, острые зубы и жуткий рык указывают на то, что с этим зверем вам придется сражаться. Вы осознаете, что сможете победить его только если окажетесь смелым и осторожным. Он внушительного размера и выглядит опасным, но вы готовы принять вызов и доказать свою силу.\n'
+		key = keyboard.user_dungeon_mob() if (
+						chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_trap(user,dungeon, chat_id):
+		msg = 'Вы вошли в комнату подземелья и уже чувствуете, что что-то не так. Вдруг замечаете, что невидимая ловушка активировалась и вы попались в нее. Оглядевшись, вы понимаете, что комната заполняется ядовитым газом, который нужно как можно быстрее отчистить.\n'
+		msg += interface_health(user) + interface_energy(user)
+		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+						chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_neitral(user,dungeon, chat_id):
+		msg = 'Вы проникаете в комнату подземелья, но обнаруживаете, что в ней не осталось вещей или существ, которые могли бы помочь вам в пути. Комната пуста, и нет никакой очевидной причины, почему это так. Может быть, здесь было что-то раньше, но кто-то или что-то уже забрал здесь все ценное. Однако, это также может быть знаком, что вы находитесь на правильном пути, и что давняя цель, которую вы преследуете, становится все ближе и ближе.\n'
+		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+						chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
 
 def help(user, chat_id):
-    msg = 'Гайд - https://vk.com/@theratbot-gaid\n'
-    key = None
-    photo = None
+		msg = 'Гайд - https://vk.com/@theratbot-gaid\n'
+		key = None
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def evolve_menu(user, chat_id):
-    msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе."'
-    key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
-    photo = None
+		msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе."'
+		key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def rat_evolve(user, chat_id):
-    msg = f'Ваш крыс эволюционировал'
-    key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
-    photo = None
+		msg = f'Ваш крыс эволюционировал'
+		key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def casino_menu(user, chat_id):
-    msg = 'Сыграем?\n'
-    key = keyboard.casino() if not chat_id else 0
-    photo = None
+		msg = 'Сыграем?\n'
+		key = keyboard.casino() if not chat_id else 0
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def name_change(user, chat_id):
-    msg = f'Введите имя персонажа'
-    key = None
-    photo = None
+		msg = f'Введите имя персонажа'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def name_confirm(user, chat_id):
-    msg = f'Изменить имя на: {user.user.required}. Все верно?\n'
-    key = keyboard.user_confirm_meny() if not chat_id else keyboard.chat_confirm_meny()
-    photo = None
+		msg = f'Изменить имя на: {user.user.required}. Все верно?\n'
+		key = keyboard.user_confirm_meny() if not chat_id else keyboard.chat_confirm_meny()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def name_accept(user,name, chat_id):
-    msg = f'теперь ваше имя: {name}\n'
-    key = keyboard.user_main_menu() if not chat_id else keyboard.chat_main_menu()
-    photo = None
+		msg = f'теперь ваше имя: {name}\n'
+		key = keyboard.user_main_menu() if not chat_id else keyboard.chat_main_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def work1_start(user, work, chat_id):
-    msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 15 минут\n'
-    key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
-    photo = None
+		msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 15 минут\n'
+		key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def work2_start(user, work, chat_id):
-    msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 2 часа\n'
-    key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
-    photo = None
+		msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 2 часа\n'
+		key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def work3_start(user, work, chat_id):
-    msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 8 часов\n'
-    key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
-    photo = None
+		msg = f'Крыс ушел на поиски еды, не забудь отозвать его командой "завершить поиски", через 8 часов\n'
+		key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def work_end(user, work, payment, chat_id):
-    msg = f'Поздравляю, вы успешно справились \n + {payment}🧀 \n'
-    key = keyboard.user_main_menu() if not chat_id else keyboard.chat_main_menu()
-    photo = None
+		msg = f'Поздравляю, вы успешно справились \n + {payment}🧀 \n'
+		key = keyboard.user_main_menu() if not chat_id else keyboard.chat_main_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def blackjack(bj):
-    dealer_sum = bj.bj.dealer_sum
-    dealer_check_A = bj.bj.dealer_check_A if bj.bj.dealer_sum + \
-            bj.bj.dealer_check_A <= 21 else 0
-    player_sum = bj.bj.player_sum
-    player_check_A = bj.bj.player_check_A if bj.bj.player_sum + \
-            bj.bj.player_check_A <= 21 else 0
+		dealer_sum = bj.bj.dealer_sum
+		dealer_check_A = bj.bj.dealer_check_A if bj.bj.dealer_sum + \
+						bj.bj.dealer_check_A <= 21 else 0
+		player_sum = bj.bj.player_sum
+		player_check_A = bj.bj.player_check_A if bj.bj.player_sum + \
+						bj.bj.player_check_A <= 21 else 0
 
-    st = f"Карты дилера ({dealer_sum+dealer_check_A}): \n"
-    st += f"{bj.bj.dealer_card} \n \n "
-    st += f"Ваши карты ({player_sum+player_check_A}): \n" if not player_check_A else f"Ваши карты ({player_sum}/{player_sum+player_check_A}): \n"
-    st += f"{bj.bj.player_card} \n \n"
+		st = f"Карты дилера ({dealer_sum+dealer_check_A}): \n"
+		st += f"{bj.bj.dealer_card} \n \n "
+		st += f"Ваши карты ({player_sum+player_check_A}): \n" if not player_check_A else f"Ваши карты ({player_sum}/{player_sum+player_check_A}): \n"
+		st += f"{bj.bj.player_card} \n \n"
 
-    msg = st
-    return msg
+		msg = st
+		return msg
 
 
 def blackjack_menu(user, chat_id):
-    msg = 'Сыграем?'
-    key = keyboard.black_jack_start(
-            user.user.bet) if (chat_id == None) else None
-    photo = None
+		msg = 'Сыграем?'
+		key = keyboard.black_jack_start(
+						user.user.bet) if (chat_id == None) else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def blackjack_show(user, chat_id, bj):
-    msg = blackjack(bj)
-    key = keyboard.black_jack_play() if (chat_id == None) else None
-    photo = None
+		msg = blackjack(bj)
+		key = keyboard.black_jack_play() if (chat_id == None) else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def winbj(user, chat_id, bj):
-    msg = blackjack(
-                    bj) + f'Блэк Джек &#128526;\n' + win(user,math.ceil(user.user.bet*2.5))
-    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
-    photo = None
+		msg = blackjack(
+										bj) + f'Блэк Джек &#128526;\n' + win(user,math.ceil(user.user.bet*2.5))
+		key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def win_blackjack(user, chat_id, bj):
-    msg = blackjack(bj) + win(user,user.user.bet*2 )
-    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
-    photo = None
+		msg = blackjack(bj) + win(user,user.user.bet*2 )
+		key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def loss_blackjeck(user, chat_id, bj):
-    msg = blackjack(bj) + loss(user)
-    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
-    photo = None
+		msg = blackjack(bj) + loss(user)
+		key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def draw_blackjack(user, chat_id, bj):
-    msg = blackjack(bj) + draw(user)
-    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
-    photo = None
+		msg = blackjack(bj) + draw(user)
+		key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def win_roulette(user, chat_id, prize):
-    msg = 'Выпало ' + prize[0] + win(user,prize[1])
-    key = keyboard.roulette(user.user.bet) if not chat_id else None
-    photo = None
+		msg = 'Выпало ' + prize[0] + win(user,prize[1])
+		key = keyboard.roulette(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def loss_roulette(user, chat_id, win):
-    msg = 'Выпало ' + win[0] + loss(user)
-    key = keyboard.roulette(user.user.bet) if not chat_id else None
-    photo = None
+		msg = 'Выпало ' + win[0] + loss(user)
+		key = keyboard.roulette(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def roulette_menu(user, chat_id):
-    msg = 'Сыграем?\n'
-    key = keyboard.roulette(user.user.bet) if not chat_id else None
-    photo = None
+		msg = 'Сыграем?\n'
+		key = keyboard.roulette(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def win_onehand(user, chat_id, prize):
-    msg = jackpot(user) + 'Выпало \n' + prize[0] + win(user,prize[1])
-    key = keyboard.onehand(user.user.bet) if not chat_id else None
-    photo = None
+		msg = jackpot(user) + 'Выпало \n' + prize[0] + win(user,prize[1])
+		key = keyboard.onehand(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def loss_onehand(user, chat_id, win):
-    msg = jackpot(user) +  'Выпало \n' + win[0] + 'Ничего не сыграло \n' + balnce(user)
-    key = keyboard.onehand(user.user.bet) if not chat_id else None
-    photo = None
+		msg = jackpot(user) +  'Выпало \n' + win[0] + 'Ничего не сыграло \n' + balnce(user)
+		key = keyboard.onehand(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def onehand_menu(user, chat_id):
-    msg = 'Сыграем?\n' + jackpot(user)
-    key = keyboard.onehand(user.user.bet) if not chat_id else None
-    photo = None
+		msg = 'Сыграем?\n' + jackpot(user)
+		key = keyboard.onehand(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 def blackjeck_menu(user, chat_id):
-    msg = 'Сыграем?\n'
-    key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
-    photo = None
+		msg = 'Сыграем?\n'
+		key = keyboard.black_jack_start(user.user.bet) if not chat_id else None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def inventory(user, chat_id):
-    msg = f'Ваш инвентарь: \n' + kit(user) + energetics(user) + evolve_stone(user) + beer(user)
-    key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
-    photo = None
+		msg = f'Ваш инвентарь: \n' + kit(user) + energetics(user) + evolve_stone(user) + beer(user)
+		key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def buy(user, chat_id):
-    msg = f'Товар добавлен в ваш инвентарь\n'
-    key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
-    photo = None
+		msg = f'Товар добавлен в ваш инвентарь\n'
+		key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def shop(user, chat_id):
-    msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n 🗿Камни эволюции -3000 \n'
-    key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
-    photo = None
+		msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n 🗿Камни эволюции -3000 \n'
+		key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def increace_complite(user, chat_id):
-    msg = f'Характеристики повышены'
-    key = keyboard.user_rat_modify_menu(user) if not chat_id else keyboard.chat_rat_modify_menu(user)
-    photo = None
+		msg = f'Характеристики повышены'
+		key = keyboard.user_rat_modify_menu(user) if not chat_id else keyboard.chat_rat_modify_menu(user)
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def lvl_up(user, chat_id):
-    msg = f'Поздравляю, вы получили уровень!!!'
-    key = None
-    photo = None
+		msg = f'Поздравляю, вы получили уровень!!!'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def health_restored(user, chat_id):
-    msg = 'Здоровье восполнено\n'
-    key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
-    photo = None
+		msg = 'Здоровье восполнено\n'
+		key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def energy_restored(user, chat_id):
-    msg = 'Энергия восполнена\n'
-    key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
-    photo = None
+		msg = 'Энергия восполнена\n'
+		key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 
 def name_setup_wrong(user, chat_id):
-    msg = 'Для начала заверши смену имени 😕\n'
-    key = None
-    photo = None
+		msg = 'Для начала заверши смену имени 😕\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_bet(user, chat_id):
-    msg = 'Ставка должна быть от 10 до 1000 хавчика\n'
-    key = None
-    photo = None
+		msg = 'Ставка должна быть от 10 до 1000 хавчика\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def fight_wrong(user, chat_id):
-    msg = 'Ты находишься в драке, сосредоточься на битве💪🏻\n'
-    key = None
-    photo = None
+		msg = 'Ты находишься в драке, сосредоточься на битве💪🏻\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_not_register(user,chat_id):
-    msg = 'Ты еще не зарегестрирован, чтобы получить крысюка напиши "начать"\n'
-    key = None
-    photo = None
+		msg = 'Ты еще не зарегестрирован, чтобы получить крысюка напиши "начать"\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_name_with_spase(user,chat_id):
-    msg = 'Имя не должно содержать пробелов.\n Введите имя:\n'
-    key = None
-    photo = None
+		msg = 'Имя не должно содержать пробелов.\n Введите имя:\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_long_name(user,chat_id):
-    msg = 'Размер имени не должен превышать 19 символов.\n Введите имя:\n'
-    key = None
-    photo = None
+		msg = 'Размер имени не должен превышать 19 символов.\n Введите имя:\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_name_already_exists(user,chat_id):
-    msg = 'Крыса с таким именем уже существует, выбери другое имя.\n Введите имя:\n'
-    key = None
-    photo = None
+		msg = 'Крыса с таким именем уже существует, выбери другое имя.\n Введите имя:\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_game_not_started(user, chat_id):
-    msg = 'Игра еще не начата\n'
-    key = None
-    photo = None
+		msg = 'Игра еще не начата\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_no_many(user, chat_id):
-    msg = 'Недостаточно хавчика\n'
-    key = None
-    photo = None
+		msg = 'Недостаточно хавчика\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_no_energy(user, chat_id):
-    msg = 'Тебе не хватает энергии, чтобы сделать это, отдохни немного и попробуй снова\n'
-    key = None
-    photo = None
+		msg = 'Тебе не хватает энергии, чтобы сделать это, отдохни немного и попробуй снова\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_no_evolve_stone(user, chat_id):
-    msg = 'У вас нет камня эволюции, вы можете приобрести его в магзине за 3000🧀\n'
-    key = None
-    photo = None
+		msg = 'У вас нет камня эволюции, вы можете приобрести его в магзине за 3000🧀\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_no_kit(user, chat_id):
-    msg = 'У вас нет аптечки, вы можете приобрести ее в магзине за 200🧀\n'
-    key = None
-    photo = None
+		msg = 'У вас нет аптечки, вы можете приобрести ее в магзине за 200🧀\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_no_energetics(ser, chat_id):
-    msg = 'У вас нет энергетика, вы можете приобрести его в магзине за 250🧀\n'
-    key = None
-    photo = None
+		msg = 'У вас нет энергетика, вы можете приобрести его в магзине за 250🧀\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_working_now(user, chat_id):
-    msg = 'Ваш крыс на работе, заканчивай ее и приходи\n'
-    key = None
-    photo = None
+		msg = 'Ваш крыс на работе, заканчивай ее и приходи\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_game_already_started(user, chat_id):
-    msg = 'игра уже идет\n'
-    key = None
-    photo = None
+		msg = 'игра уже идет\n'
+		key = None
+		photo = None
 
-    out = {
-                    'msg': msg,
-                    'key': key,
-                    'photo': photo,
-    }
-    return out
+		out = {
+										'msg': msg,
+										'key': key,
+										'photo': photo,
+		}
+		return out
 
 
 def wrong_work_already_started(user, chat_id):
-    msg = 'Ты уже ушел на поиски\n'
-    key = None
-    photo = None
+		msg = 'Ты уже ушел на поиски\n'
+		key = None
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
-
-
-def wrong_work_not_started(user, chat_id):
-    msg = 'Ты все это время сидел дома, нечего завершать\n'
-    key = None
-    photo = None
-
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def wrong_work_not_started(user, chat_id):
-    msg = 'Ты все это время сидел дома, нечего завершать\n'
-    key = None
-    photo = None
+		msg = 'Ты все это время сидел дома, нечего завершать\n'
+		key = None
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def wrong_work_not_started(user, chat_id):
+		msg = 'Ты все это время сидел дома, нечего завершать\n'
+		key = None
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def wrong_work_not_end(user,chat_id):
 
-    work = Work(user)
-    if work.work.status_work in ('work1'):
-        time = work.work1_time_in_min - (datetime.now() - work.work.date_start).total_seconds()//60
-    elif work.work.status_work in ('work2'):
-        time = work.work2_time_in_min - (datetime.now() - work.work.date_start).total_seconds()//60
-    elif work.work.status_work in ('work3'):
-        time = work.work3_time_in_min - (datetime.now() - work.work.date_start).total_seconds()//60
+		work = Work(user)
+		if work.work.status_work in ('work1'):
+				time = work.work1_time_in_min - (datetime.now() - work.work.date_start).total_seconds()//60
+		elif work.work.status_work in ('work2'):
+				time = work.work2_time_in_min - (datetime.now() - work.work.date_start).total_seconds()//60
+		elif work.work.status_work in ('work3'):
+				time = work.work3_time_in_min - (datetime.now() - work.work.date_start).total_seconds()//60
 
-    msg = f'Еще слишком рано, ты сможешь вернуться через {int(time)} минут\n'
-    key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
-    photo = None
+		msg = f'Еще слишком рано, ты сможешь вернуться через {int(time)} минут\n'
+		key = keyboard.user_work_menu() if not chat_id else keyboard.chat_work_menu()
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def wrong_rat_evolve(user, chat_id):
-    msg = f'у вас нет каменя эволюции'
-    key = keyboard.user_evolve_menu if not chat_id else keyboard.chat_evolve_menu
-    photo = None
+		msg = f'у вас нет каменя эволюции'
+		key = keyboard.user_evolve_menu if not chat_id else keyboard.chat_evolve_menu
+		photo = None
 
-    out = {
-            'msg': msg,
-            'key': key,
-            'photo': photo,
-    }
-    return out
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
 
 
 def waiting_fight(user):
-    msg = f'Ожидание соперника...'
-    key = keyboard.cancel_fight()
-    photo = None
+		msg = f'Ожидание соперника...'
+		key = keyboard.cancel_fight()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def start_fight(user1, user2):
-    msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
-          f'Характеристики {user1.user.name}\n' \
-          f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
-          f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-          f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
-          f'Характеристики {user2.user.name}\n' \
-          f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
-          f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
-          f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
-    key = keyboard.user_fight_attack_menu()
-    photo = None
+		msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
+					f'Характеристики {user1.user.name}\n' \
+					f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+					f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+					f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
+					f'Характеристики {user2.user.name}\n' \
+					f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
+					f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
+					f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
+		key = keyboard.user_fight_attack_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def start_friendly_fight(user1, user2, fight):
-    msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
-          f'Характеристики {user1.user.name}\n' \
-          f'&#128298; Урон: {fight.fight.damage_friendly1} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
-          f'&#10084; Здоровье: {fight.fight.health_friendly1} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-          f'&#9889; Энергия: {fight.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
-          f'Характеристики {user2.user.name}\n' \
-          f'&#128298; Урон: {fight.fight.damage_friendly2} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
-          f'&#10084; Здоровье: {fight.fight.health_friendly2} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
-          f'&#9889; Энергия: {fight.fight.energy_friendly2} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
-    key = keyboard.user_fight_attack_menu()
-    photo = None
+		msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
+					f'Характеристики {user1.user.name}\n' \
+					f'&#128298; Урон: {fight.fight.damage_friendly1} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+					f'&#10084; Здоровье: {fight.fight.health_friendly1} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+					f'&#9889; Энергия: {fight.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
+					f'Характеристики {user2.user.name}\n' \
+					f'&#128298; Урон: {fight.fight.damage_friendly2} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
+					f'&#10084; Здоровье: {fight.fight.health_friendly2} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
+					f'&#9889; Энергия: {fight.fight.energy_friendly2} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
+		key = keyboard.user_fight_attack_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def arena():
-    msg = f'Стоймость боя со слуйчайным противником 50 хавчика🧀,\n при победе ты получишь 85 хавчика🧀.\nПравила боя - https://vk.com/@theratbot-gaid'
-    key = keyboard.arena()
-    photo = None
+		msg = f'Стоймость боя со слуйчайным противником 50 хавчика🧀,\n при победе ты получишь 85 хавчика🧀.\nПравила боя - https://vk.com/@theratbot-gaid'
+		key = keyboard.arena()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def defend_fight():
-    msg = "Что защищаете"
-    key = keyboard.user_fight_defend_menu()
-    photo = None
+		msg = "Что защищаете"
+		key = keyboard.user_fight_defend_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def round_fight(msg):
-    key = keyboard.user_fight_attack_menu()
-    photo = None
+		key = keyboard.user_fight_attack_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def cancel_fight():
-    msg = "Вы отменили поединок"
-    key = keyboard.user_my_rat_menu()
-    photo = None
+		msg = "Вы отменили поединок"
+		key = keyboard.user_my_rat_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def end_fight(msg):
-    key = keyboard.user_my_rat_menu()
-    photo = None
+		key = keyboard.user_my_rat_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def none_defend_fight():
-    msg = "Тебе не хватило сил поднять щит"
-    key = None
-    photo = None
+		msg = "Тебе не хватило сил поднять щит"
+		key = None
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def check_fight(user):
-    msg = f'{user.user.name} вызвал вас на дружеский поединок'
-    key = keyboard.user_check_fight_menu()
-    photo = None
+		msg = f'{user.user.name} вызвал вас на дружеский поединок'
+		key = keyboard.user_check_fight_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
-
-
-def error_agree_fight(user):
-    msg = f'Тебе не предлагали сражаться'
-    key = keyboard.user_main_menu()
-    photo = None
-
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
-
-
-def desagree_fight(user):
-    msg = f'{user.user.name} отказался от дружеского поединка'
-    key = keyboard.user_main_menu()
-    photo = None
-
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def error_agree_fight(user):
-    msg = f'Тебе не предлагали сражаться'
-    key = keyboard.user_main_menu()
-    photo = None
+		msg = f'Тебе не предлагали сражаться'
+		key = keyboard.user_main_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def desagree_fight(user):
-    msg = f'{user.user.name} отказался от дружеского поединка'
-    key = keyboard.user_main_menu()
-    photo = None
+		msg = f'{user.user.name} отказался от дружеского поединка'
+		key = keyboard.user_main_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
+
+
+def error_agree_fight(user):
+		msg = f'Тебе не предлагали сражаться'
+		key = keyboard.user_main_menu()
+		photo = None
+
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
+
+
+def desagree_fight(user):
+		msg = f'{user.user.name} отказался от дружеского поединка'
+		key = keyboard.user_main_menu()
+		photo = None
+
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def error_agree_fight():
-    msg = f'Тебе не предлагали сражаться'
-    key = keyboard.user_main_menu()
-    photo = None
+		msg = f'Тебе не предлагали сражаться'
+		key = keyboard.user_main_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def error_cancel_fight():
-    msg = f'Нельзя отменить бой, он уже начался'
-    key = None
-    photo = None
+		msg = f'Нельзя отменить бой, он уже начался'
+		key = None
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def enemy_not_fight():
-    msg = f'Твой противник меняет имя или уже сражается'
-    key = None
-    photo = None
+		msg = f'Твой противник меняет имя или уже сражается'
+		key = None
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def defoult_interface_with_key(msg):
-    key = keyboard.user_main_menu()
-    photo = None
+		key = keyboard.user_main_menu()
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def defoult_interface(msg):
-    key = None
-    photo = None
+		key = None
+		photo = None
 
-    out = {
-        'msg': msg,
-        'key': key,
-        'photo': photo,
-    }
-    return out
+		out = {
+				'msg': msg,
+				'key': key,
+				'photo': photo,
+		}
+		return out
 
 
 def win(user, prize, chat_id=None):
-    msg = f'Ты победил!\n +{prize}🧀 \n ' + balnce(user)
-    return msg
+		msg = f'Ты победил!\n +{prize}🧀 \n ' + balnce(user)
+		return msg
 
 
 def draw(user, chat_id=None):
-    msg = f'Ничья &#128533;\n +{user.user.bet}🧀 \n' + balnce(user)
-    return msg
+		msg = f'Ничья &#128533;\n +{user.user.bet}🧀 \n' + balnce(user)
+		return msg
 
 
 def loss(user, chat_id=None):
-    msg = f'Ты проиграл! \n ' + balnce(user)
-    return msg
+		msg = f'Ты проиграл! \n ' + balnce(user)
+		return msg
 
 
 def jackpot(user):
-    jackpott = Const().get(name='jackpot')
-    msg = f"Джекпот: {jackpott.values}🧀\n\n"
-    return msg
+		jackpott = Const().get(name='jackpot')
+		msg = f"Джекпот: {jackpott.values}🧀\n\n"
+		return msg
 
 
 def interface_name(user):
-    return f"🐀 Имя крысы: {user.user.name}\n"
+		return f"🐀 Имя крысы: {user.user.name}\n"
 
 
 def interface_lvl(user):
-    return f"⭐ Уровень: {user.user.lvl} ({user.user.xp}/{user.lvl_check()[1]}) \n"  # !!!!!!!
+		return f"⭐ Уровень: {user.user.lvl} ({user.user.xp}/{user.lvl_check()[1]}) \n"  # !!!!!!!
 
 
 def interface_points(user):
-    return f"👌 Очков улучшений: {user.user.points}\n"
+		return f"👌 Очков улучшений: {user.user.points}\n"
 
 
 def interface_clan_user(user):
-    return f"🕋 Клан: скоро будет 👍\n"
+		return f"🕋 Клан: скоро будет 👍\n"
 
 
 def interface_premium(user):
-    return f"{'&#9989; Премиум аккаунт ' if user.user.premium in( 'admin','premium') else '&#10060; Обычный работяга'}\n"
+		return f"{'&#9989; Премиум аккаунт ' if user.user.premium in( 'admin','premium') else '&#10060; Обычный работяга'}\n"
 
 
 def interface_money(user):
-    return f"🧀 Хавчик: {user.user.money}\n"
+		return f"🧀 Хавчик: {user.user.money}\n"
 
 
 def interface_damage(user):
-    return f"🔪 Урон: {math.ceil(user.user.damage * user.changable_values.damage_multiplier)}\n"
+		return f"🔪 Урон: {math.ceil(user.user.damage * user.changable_values.damage_multiplier)}\n"
 
 
 def interface_health(user):
-    msg =f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max*user.changable_values.hp_multiplier)}\n" + utils.indecators_view(user.changable_values.health_now, math.ceil(user.user.health_max*user.changable_values.hp_multiplier))
-    return msg
+		msg =f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max*user.changable_values.hp_multiplier)}\n" + utils.indecators_view(user.changable_values.health_now, math.ceil(user.user.health_max*user.changable_values.hp_multiplier))
+		return msg
 
 
 def interface_energy(user):
-    return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max*user.changable_values.energy_multiplier)}\n" + utils.indecators_view(user.changable_values.energy_now, math.ceil(user.user.energy_max*user.changable_values.energy_multiplier))
+		return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max*user.changable_values.energy_multiplier)}\n" + utils.indecators_view(user.changable_values.energy_now, math.ceil(user.user.energy_max*user.changable_values.energy_multiplier))
 
 
 def balnce(user):
-    return f"💳Баланс: {user.user.money}\n"
+		return f"💳Баланс: {user.user.money}\n"
 
 
 def kit(user):
-    return f"💊Аптечки: {user.inventory.kit}\n"
+		return f"💊Аптечки: {user.inventory.kit}\n"
 
 
 def energetics(user):
-    return f"⛽Энргетики: {user.inventory.energetics}\n"
+		return f"⛽Энргетики: {user.inventory.energetics}\n"
 
 
 def evolve_stone(user):
-    return f"🗿Камни эволюции: {user.inventory.evolve_stone}\n"
+		return f"🗿Камни эволюции: {user.inventory.evolve_stone}\n"
 
 
 def beer(user):
-    return f"🍺Пиво: {user.inventory.beer}\n"
+		return f"🍺Пиво: {user.inventory.beer}\n"
+
+
+def messasge_left(dungeon):	
+		return f"Слева: {dungeon.get_message_text(dungeon.room.id_message_left)}\n"
+
+
+def messasge_right(dungeon):
+    return f"Справа: {dungeon.get_message_text(dungeon.room.id_message_right)}\n"
+
+
+def message_now(dungeon):
+	return f"Сейчас: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"
 

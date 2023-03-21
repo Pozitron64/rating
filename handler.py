@@ -7,7 +7,7 @@ from objects.BJ import BlackJack
 from objects.Fight import Fight
 from objects.Work import Work
 from objects.Casino import Casino
-# from objects.Dungeon import Dungeon
+from objects.Dungeon import Dungeon
 from model.Character import Character
 
 
@@ -599,26 +599,90 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 	
-def dangeon_menu(vk_session, user, event_message, chat_id=None):
+def dungeon_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('в канализацию',):
+		# try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user)
+			dungeon.start()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		# except Exception as exception:
+		# 	utils.exceptions(vk_session,user,chat_id,exception)
+
+	
+def dungeon(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('<'):
+		# try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user)
+			dungeon.go_left()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		# except Exception as exception:
+		# 	utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('>'):
 		try:
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,chat_id),chat_id)
+			dungeon =Dungeon(user)
+			dungeon.go_right()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('исследовать'):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user)
+			room = dungeon.search()
+			if room[0] == 'treasure':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_treasure(user,dungeon,chat_id,room[1],room[2],room[3]),chat_id)
+			if room[0] == 'regeneration':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_regeneration(user,dungeon,chat_id),chat_id)
+			if room[0] == 'stairs':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_stair(user,dungeon,chat_id),chat_id)
+			if room[0] == 'shop':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_shop(user,dungeon,chat_id,room[1],room[2],room[3]),chat_id)
+			if room[0] == 'mob':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_mob(user,dungeon,chat_id),chat_id)
+			if room[0] == 'trap':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_trap(user,dungeon,chat_id),chat_id)
+			if room[0] == 'neitral':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_neitral(user,dungeon,chat_id),chat_id)
+			if room[0] == 'event':
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
-	
-def dangeon(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('<','>','^'):
+def dungeon_stair(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('вниз'):
 		try:
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,chat_id),chat_id)
+			dungeon =Dungeon(user)
+			dungeon.go_down()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('вверх'):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user)
+			dungeon.go_up()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)

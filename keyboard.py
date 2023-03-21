@@ -19,13 +19,48 @@ def user_main_menu():
 
 
 
-def user_dungeon_menu():
+def user_dungeon_menu(checked):
 	keyboard = VkKeyboard(one_time=False, inline=False)
+	if checked == 0:
+		keyboard.add_button(label="исследовать", color=VkKeyboardColor.POSITIVE)
+		keyboard.add_line()
 	keyboard.add_button(label="<", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="^", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="&#10148;", color=VkKeyboardColor.POSITIVE)
-	# keyboard.add_line()
+	keyboard.add_button(label=">", color=VkKeyboardColor.POSITIVE)
+	return keyboard
 
+
+def user_dungeon_continue():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="продолжить", color=VkKeyboardColor.POSITIVE)
+	return keyboard
+
+
+def user_dungeon_stairs():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Вверх", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Вниз", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Выход", color=VkKeyboardColor.PRIMARY)
+	return keyboard
+
+
+def user_dungeon_shop(product1, product2, product3):
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label=f"{product1}", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label=f"{product2}", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label=f"{product3}", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="<", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label=">", color=VkKeyboardColor.POSITIVE)
+	return keyboard
+
+
+def user_dungeon_mob():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 

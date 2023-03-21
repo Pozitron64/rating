@@ -7,9 +7,11 @@ from model.Const_model import Const
 class Casino():
 	def __init__(self,user) -> None:
 		self.user = user
-		# self.user.user.bet =bet
+		
 
 	def roulette(self,bet,ishod):
+		self.user.user.bet =bet
+		self.user.save()
 		if bet <10 or bet> 1000:
 			raise Exception('неверная ставка')
 		self.user.take_money(self.user.user.bet)

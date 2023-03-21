@@ -49,6 +49,7 @@ class User():
 					damage_multiplier = 1,
 					hp_multiplier = 1,
 					energy_multiplier = 1,
+					dungeon_lvl_now = 1,
 				)
 
 			Inventory_model().create(

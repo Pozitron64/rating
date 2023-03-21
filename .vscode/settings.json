@@ -1,0 +1,30 @@
+{
+	"sqltools.connections": [
+		{
+			"mysqlOptions": {
+				"authProtocol": "default"
+			},
+			"previewLimit": 50,
+			"server": "31.31.196.209",
+			"port": 3306,
+			"driver": "MySQL",
+			"name": "Test",
+			"database": "u1853281_test",
+			"username": "u1853281_default",
+			"password": "12345678q"
+		},
+		{
+			"mysqlOptions": {
+				"authProtocol": "default"
+			},
+			"previewLimit": 50,
+			"server": "31.31.196.209",
+			"port": 3306,
+			"driver": "MySQL",
+			"name": "Main",
+			"database": "u1853281_database_rat",
+			"username": "u1853281_default",
+			"password": "12345678q"
+		}
+	]
+}
