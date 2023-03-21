@@ -28,7 +28,7 @@ class Character(BaseModel):
 	number_win = IntegerField(column_name='number_win')
 	From = TextField(column_name='from')
 	dungeon_lvl_max = IntegerField(column_name='dungeon_lvl_max')
-
+	number_rose = IntegerField(column_name='number_rose')
 
 	class Meta:
 		table_name = "Character"

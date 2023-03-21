@@ -12,9 +12,11 @@ def user_main_menu():
 	keyboard.add_button(label="Казино", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_button(label="Арена", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
+	keyboard.add_button(label="Цирюльник", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Магазин", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_line()
-	keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+
+	# keyboard.add_line()
+	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
@@ -61,6 +63,25 @@ def user_dungeon_shop(product1, product2, product3):
 def user_dungeon_mob():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.PRIMARY)
+	return keyboard
+
+
+def barber_menu():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Подстричь усы", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Отрастить усы", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Завязать усы", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Подвязать усы бородой", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Накрасить ногти", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Татуировать пальцы", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Оттереть все изменения", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Изменить внешность полностью", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
 
@@ -190,7 +211,21 @@ def arena():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Бой со случайным противником", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
+	keyboard.add_button(label="Бой с монстром", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
 	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
+def pve():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Сразиться с тараканом", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Сразиться с крысой", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Сразиться с зомби", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Арена", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
 

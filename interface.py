@@ -5,13 +5,18 @@ from datetime import datetime
 from model.Const_model import Const
 from objects.Work import Work
 import utils
+from vk_api.upload import VkUpload
+from config_mob import mobs
 
-def rat(user, chat_id):
-		msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
-						user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
-		key = keyboard.user_rat_modify_menu(user) if (
-						chat_id == None) else keyboard.chat_rat_modify_menu(user)
-		photo = f'photo-{config.group_id}_{user.user.photo_id}_eea58abbd82cc85434'
+def rat(user, chat_id, vk_session):
+    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
+            user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
+    key = keyboard.user_rat_modify_menu(user) if (
+            chat_id == None) else keyboard.chat_rat_modify_menu(user)
+
+    utils.doing_foto(user)
+    response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
+    photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
 
 		out = {
 						'msg': msg,
@@ -34,6 +39,34 @@ def hole(user, chat_id):
 						'photo': photo,
 		}
 		return out
+
+
+def barber(user, chat_id):
+    msg = 'Как хочешь выглядеть сегодня?\n'
+    key = keyboard.barber_menu() if (
+            chat_id == None) else keyboard.barber_menu()
+
+    out = {
+            'msg': msg,
+            'key': key
+    }
+    return out
+
+
+def res_after_barber(user, chat_id, vk_session):
+    msg = 'Поменять ещё что-нибудь?'
+    key = keyboard.barber_menu()
+
+    utils.doing_foto(user)
+    response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
+    photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
 
 
 def street(user, chat_id):
@@ -645,6 +678,32 @@ def fight_wrong(user, chat_id):
 		return out
 
 
+def fight_wrong_start(user, chat_id):
+    msg = 'Ты уже начал поиск сражения💪🏻\n'
+    key = None
+    photo = None
+
+    out = {
+                    'msg': msg,
+                    'key': key,
+                    'photo': photo,
+    }
+    return out
+
+
+def fight_start_friend_wrong(user, chat_id):
+    msg = 'Крысюка с таким именем не существует💪🏻\n'
+    key = None
+    photo = None
+
+    out = {
+                    'msg': msg,
+                    'key': key,
+                    'photo': photo,
+    }
+    return out
+
+
 def wrong_not_register(user,chat_id):
 		msg = 'Ты еще не зарегестрирован, чтобы получить крысюка напиши "начать"\n'
 		key = None
@@ -909,6 +968,27 @@ def start_fight(user1, user2):
 		return out
 
 
+def start_fight_with_mob(user1, mob):
+    msg = f'Бой между {user1.user.name} и {mobs[mob]["name"]} начался\n' \
+          f'Характеристики {user1.user.name}\n' \
+          f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
+          f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
+          f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
+          f'Характеристики {mobs[mob]["name"]}\n' \
+          f'&#128298; Урон: {mobs[mob]["damage"]} / {mobs[mob]["damage"]} \n' \
+          f'&#10084; Здоровье: {mobs[mob]["hp"]} / {mobs[mob]["hp"]} \n' \
+          f'&#9889; Энергия: {mobs[mob]["energy"]} / {mobs[mob]["energy"]} \n'
+    key = keyboard.user_fight_attack_menu()
+    photo = None
+
+    out = {
+        'msg': msg,
+        'key': key,
+        'photo': photo,
+    }
+    return out
+
+
 def start_friendly_fight(user1, user2, fight):
 		msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
 					f'Характеристики {user1.user.name}\n' \
@@ -1045,35 +1125,9 @@ def desagree_fight(user):
 		return out
 
 
-def error_agree_fight(user):
-		msg = f'Тебе не предлагали сражаться'
-		key = keyboard.user_main_menu()
-		photo = None
-
-		out = {
-				'msg': msg,
-				'key': key,
-				'photo': photo,
-		}
-		return out
-
-
-def desagree_fight(user):
-		msg = f'{user.user.name} отказался от дружеского поединка'
-		key = keyboard.user_main_menu()
-		photo = None
-
-		out = {
-				'msg': msg,
-				'key': key,
-				'photo': photo,
-		}
-		return out
-
-
-def error_agree_fight():
-		msg = f'Тебе не предлагали сражаться'
-		key = keyboard.user_main_menu()
+def pve():
+		msg = f'С каким монстром сразишься сегодня?'
+		key = keyboard.pve()
 		photo = None
 
 		out = {
@@ -1167,6 +1221,10 @@ def interface_points(user):
 		return f"👌 Очков улучшений: {user.user.points}\n"
 
 
+def interface_rose(user):
+    return f"🌹 Количество роз: {user.user.number_rose}\n"
+
+
 def interface_clan_user(user):
 		return f"🕋 Клан: скоро будет 👍\n"
 
@@ -1201,7 +1259,7 @@ def kit(user):
 
 
 def energetics(user):
-		return f"⛽Энргетики: {user.inventory.energetics}\n"
+    return f"⛽Энергетики: {user.inventory.energetics}\n"
 
 
 def evolve_stone(user):

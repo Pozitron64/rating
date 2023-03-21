@@ -1,15 +1,20 @@
 from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
 from model.Inventory_model import Inventory_model
+from model.Appearance_model import Appearance_model
 from datetime import datetime
 from math import ceil
 from random import randint
+from random import choice
+from foto import config_foto
+from objects.Work import Work
 class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
 		self.user = self.get_character_by_id(user_id)
 		self.changable_values = ChangableValues_model().get(vk_id=user_id)
-		self.inventory =Inventory_model().get(vk_id=user_id)
+		self.inventory = Inventory_model().get(vk_id=user_id)
+		self.appearance = Appearance_model().get(vk_id=user_id)
 
 
 	def get_character_by_id(self,user_id):
@@ -39,7 +44,8 @@ class User():
 				number_lose = 0,
 				number_win = 0,
 				From = '',
-				)
+				number_rose = 0
+			)
 
 			ChangableValues_model().create(
 					vk_id = user_id,
@@ -53,12 +59,26 @@ class User():
 				)
 
 			Inventory_model().create(
-					vk_id = user_id,
-					kit = 1,
-					energetics = 1,
-					evolve_stone = 0,
-					beer = 1,
-				)
+				vk_id = user_id,
+				kit = 1,
+				energetics = 1,
+				evolve_stone = 0,
+				beer = 1,
+			)
+
+			Appearance_model().create(
+				vk_id=user_id,
+				fone=f"1",
+				body=f"{choice(config_foto.list_body)}",
+				ears=f"{choice(config_foto.list_ears)}",
+				mouth=f"{choice(config_foto.list_mouth)}",
+				legs=f"{choice(config_foto.list_legs)}",
+				weapons=f"{choice(config_foto.list_weapons)}",
+				musket=f"{choice(config_foto.list_musket)}",
+				tale=f"{choice(config_foto.list_tale)}",
+				eyes=f"{choice(config_foto.list_eyes)}",
+				medal=f"None"
+			)
 			return Character().get(vk_id=user_id)
 
 
@@ -158,6 +178,13 @@ class User():
 				self.save()
 				return [True,10000]
 			return [False,10000]
+		elif self.user.lvl == 9:
+			if self.user.xp >= 22000:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,22000]
+			return [False,22000]
 		else:
 			return False
 
@@ -287,7 +314,8 @@ class User():
 
 
 	def not_work_check(self):
-		if self.user.status in 'work':
+		work = Work(self.user)
+		if work.work != 0:
 			raise Exception('крыса работает')
 
 

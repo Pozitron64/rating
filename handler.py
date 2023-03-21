@@ -1,6 +1,7 @@
 import config
 import interface
-
+from random import choice
+from foto import config_foto
 import utils
 from model.Fight_model import Fight_model
 from objects.BJ import BlackJack
@@ -9,6 +10,8 @@ from objects.Work import Work
 from objects.Casino import Casino
 from objects.Dungeon import Dungeon
 from model.Character import Character
+from objects.Check_rose import Check_rose
+from objects.Fight_mob import Fight_mob
 
 
 def my_rat(vk_session, user, event_message, chat_id=None):
@@ -17,7 +20,7 @@ def my_rat(vk_session, user, event_message, chat_id=None):
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id,vk_session),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -40,6 +43,62 @@ def my_hole(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.hole(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def pve(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() == 'бой с монстром':
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.pve(),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def barber(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('цирюльник',):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.barber(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session, user, chat_id, exception)
+
+
+def hair_cut(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ("подстричь усы","отрастить усы","завязать усы","подвязать усы бородой","накрасить ногти","татуировать пальцы","оттереть все изменения","изменить внешность полностью"):
+		try:
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			if (event_message.lower() == "подстричь усы"):
+				user.appearance.musket = "обычные усы"
+			if (event_message.lower() == "отрастить усы"):
+				user.appearance.musket = "длинные усы"
+			if (event_message.lower() == "завязать усы"):
+				user.appearance.musket = "усы узлом"
+			if (event_message.lower() == "подвязать усы бородой"):
+				user.appearance.musket = "усы бородой"
+			if (event_message.lower() == "накрасить ногти"):
+				user.appearance.legs = "накрашенные ногти"
+			if (event_message.lower() == "татуировать пальцы"):
+				user.appearance.legs = "татуировки"
+			if (event_message.lower() == "оттереть все изменения"):
+				user.appearance.legs = "обычные ноги"
+			if (event_message.lower() == "изменить внешность полностью"):
+				user.appearance.ears = f"{choice(config_foto.list_ears)}"
+				user.appearance.mouth = f"{choice(config_foto.list_mouth)}"
+				user.appearance.legs = f"{choice(config_foto.list_legs)}"
+				user.appearance.weapons = f"{choice(config_foto.list_weapons)}"
+				user.appearance.musket = f"{choice(config_foto.list_musket)}"
+				user.appearance.tale = f"{choice(config_foto.list_tale)}"
+				user.appearance.eyes = f"{choice(config_foto.list_eyes)}"
+			user.appearance.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.res_after_barber(user,chat_id,vk_session),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session, user, chat_id, exception)
 
 
 def street(vk_session, user, event_message, chat_id=None):
@@ -323,7 +382,7 @@ def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'бой со случайным противником':
 		try:
 			duel = Fight(user)
-			duel.start(user, "real", vk_session)
+			duel.start(user, "real", vk_session, None, chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 
@@ -335,7 +394,25 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 			try:
 				duel = Fight(user)
 				user2 = user.get_character_by_name(msg[1])
-				duel.start(user, "friendly", vk_session, user2)
+				duel.start(user, "friendly", vk_session, user2, chat_id)
+			except Exception as exception:
+				utils.exceptions(vk_session, user, chat_id, exception)
+
+
+def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
+	msg = event_message.lower().split(" ")
+	if len(msg) >= 3:
+		if msg[0] + msg[1] == 'сразитьсяс':
+			try:
+				if msg[2] == 'тараканом':
+					fight = Fight_mob(user)
+					fight.start(user, vk_session, "tarakan")
+				if msg[2] == 'крысой':
+					fight = Fight_mob(user)
+					fight.start(user, vk_session, "rat")
+				if msg[2] == 'зомби':
+					fight = Fight_mob(user)
+					fight.start(user, vk_session, "zombi")
 			except Exception as exception:
 				utils.exceptions(vk_session, user, chat_id, exception)
 
@@ -354,11 +431,12 @@ def top(vk_session, char, event_message, chat_id=None):
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] in ("победы", "побед"):
 				otvet = f"Топ по победам:\n"
-				users = Character().select(Character.vk_id, Character.number_win, Character.name).order_by(Character.number_win.desc()).limit(5)
+				users = Character().select(Character.vk_id, Character.number_win, Character.name).where(Character.vk_id > 0, Character.number_win > 0).order_by(Character.number_win.desc()).limit(16)
 				schet = 1
 				for user in users:
-					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"
-					schet += 1
+					if user.vk_id > 0:
+						otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"
+						schet += 1
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] == ("уровень"):
 				otvet = f"Топ по уровню:\n"
@@ -368,6 +446,15 @@ def top(vk_session, char, event_message, chat_id=None):
 					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.lvl} &#11088;\n"
 					schet += 1
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
+			# elif msg[1] in ("розы", "роза", "роз", "цветы", "цветок"):
+			# 	otvet = f"Топ по количеству роз:\n"
+			# 	users = Character().select(Character.vk_id, Character.number_rose, Character.name).where(Character.vk_id > 0, Character.number_rose > 0).order_by(Character.number_rose.desc()).limit(5)
+			# 	schet = 1
+			# 	for user in users:
+			# 		if user.vk_id > 0:
+			# 			otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_rose} 🌹\n"
+			# 			schet += 1
+			# 	utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			else:
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(f"Топа {msg[1]} пока нет"), chat_id)
 
@@ -393,6 +480,8 @@ def agree_fight(vk_session, user, event_message, chat_id=None):
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 
+
+# def start_fight_with_mob(vk_session, user, event_message, chat_id=None):
 
 
 
@@ -421,11 +510,18 @@ def cancel_fight(vk_session, user, event_message, chat_id=None):
 
 
 def kick_fight(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('голову','тело','ноги'):
+	if event_message.lower() in ('голову','тело','ноги','голова'):
 		try:
-			duel = Fight(user)
-			if duel is not None:
-				duel.kick_fight(user, vk_session, event_message.lower())
+			if event_message == 'голова':
+				event_message = 'голову'
+			if user.user.status == "fight" or user.user.status == "fight_mob":
+				duel = Fight(user)
+				fight = Fight_mob(user)
+				if duel.fight is not None:
+					duel.kick_fight(user, vk_session, event_message.lower())
+				elif fight.fight_mob is not None:
+					fight.kick_fight(user, vk_session, event_message.lower())
+
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 
@@ -686,3 +782,31 @@ def dungeon_stair(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+def marta(vk_session, user, event_message, chat_id=None):
+	try:
+		msg = event_message.lower()
+		msg = msg.split()
+		if len(msg) == 3:
+			if msg[0]+msg[1] == "подаритьрозу":
+				friend_user = user.get_character_by_name(msg[2])
+				if user.user.name == friend_user.user.name:
+					utils.send_some_msg(vk_session, user.user.vk_id,
+										interface.defoult_interface(f"Ты не можешь дарить самому себе"),
+										chat_id)
+					raise Exception
+				check_rose = Check_rose(user.user.vk_id, friend_user.user.vk_id)
+				if check_rose.check_rose != "0":
+					utils.send_some_msg(vk_session, user.user.vk_id,
+										interface.defoult_interface(f"Ты уже дарил {friend_user.user.name} цветок"),
+										chat_id)
+					raise Exception
+				friend_user.appearance.weapons = "роза"
+				friend_user.user.number_rose += 1
+				friend_user.user.save()
+				friend_user.appearance.save()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(f"Ты подарил цветок {friend_user.user.name}"), chat_id)
+				utils.send_some_msg(vk_session, friend_user.user.vk_id, interface.defoult_interface(f"{user.user.name} подарил тебе цветок"))
+	except Exception as exception:
+		utils.exceptions(vk_session, user, chat_id, exception)
