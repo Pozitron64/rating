@@ -9,21 +9,21 @@ from vk_api.upload import VkUpload
 from config_mob import mobs
 
 def rat(user, chat_id, vk_session):
-    msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
-            user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
-    key = keyboard.user_rat_modify_menu(user) if (
-            chat_id == None) else keyboard.chat_rat_modify_menu(user)
+	msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
+					user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
+	key = keyboard.user_rat_modify_menu(user) if (
+					chat_id == None) else keyboard.chat_rat_modify_menu(user)
 
-    utils.doing_foto(user)
-    response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
-    photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
+	utils.doing_foto(user)
+	response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
+	photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
 
-		out = {
-						'msg': msg,
-						'key': key,
-						'photo': photo,
-		}
-		return out
+	out = {
+					'msg': msg,
+					'key': key,
+					'photo': photo,
+	}
+	return out
 
 
 
@@ -98,8 +98,40 @@ def food_search(user, chat_id):
 
 
 def dungeon_menu(user,dungeon, chat_id):
-		msg = messasge_right(dungeon) + messasge_left(dungeon) + message_now(dungeon)
-		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+		msg= f'Канализация({user.changable_values.dungeon_lvl_now} лвл) \n'
+		msg += messasge_right(dungeon) + messasge_left(dungeon) + message_now(dungeon)
+		msg += '\n' +balnce_dungeon(dungeon)+'\n'+ interface_health(user) + interface_energy(user) 
+		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
+						chat_id == None) else keyboard.chat_dungeon_menu()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_prepare(user,dungeon, chat_id):
+		msg= f'Привет, приятель! Перед тем, как кинуться в подземелье, убедись, что у тебя всё есть для выживания. Не забудь взять с собой нормальный запас еды, медикаментов и прочих штук, которые могут понадобиться в бою. И помни, не делай глупостей и не иди на поводу у своей жадности! Удачи и не смей вернуться без добычи!\n'
+		# msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energy(dungeon)
+		key = keyboard.user_dungeon_enter() if (
+						chat_id == None) else keyboard.chat_dungeon_menu()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_bag(user,dungeon, chat_id):
+		msg= f'В сумке:\n'
+		msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energetics_dungeon(dungeon)
+		key = keyboard.user_dungeon_bag() if (
 						chat_id == None) else keyboard.chat_dungeon_menu()
 		photo = None
 
@@ -117,7 +149,7 @@ def dungeon_treasure(user,dungeon, chat_id,money,item,count):
 				msg += f'Вы получили {count} {item}\n'
 		if money :
 				msg += f'На дне сундука вы обнаружили {money}🧀\n'
-		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
 		photo = None
 
@@ -132,7 +164,7 @@ def dungeon_treasure(user,dungeon, chat_id,money,item,count):
 def dungeon_regeneration(user,dungeon, chat_id):
 		msg = 'Вы видите поток кристально чистой воды, который вытекает из просторной полированной скалы. Он словно сияет радужными оттенками, излучая волшебство и силу. Вы наклоняетесь над потоком и взглядываете вниз. Вода кажется магической, она зовет вас, обещая восстановить силы, проводит заманчивый свист. Вы не раздумывая, доверяясь чарующей красоте этого места, погружаете свои губы в источник. Яркий свет озаряет ваши глаза и вдохновляет, заставляя чувствовать себя лучше и более живым. Вы замечаете, что источник регенерации снабжает вас чудодейственной энергией, что заполняет ваше тело восстановительными силами, как будто очищает все болезни и раны. Лишь после того, как вы достигли полного излечения, вы осознаете мощь этого источника. Вы с чувством благодарности оставляете это место, зная, что ваше здоровье и энергия теперь находятся в гармонии.\n'
 		msg += interface_health(user) + interface_energy(user)
-		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
 		photo = None
 
@@ -159,11 +191,25 @@ def dungeon_stair(user,dungeon, chat_id):
 		return out
 
 
-def dungeon_shop(user,dungeon, chat_id,product1,product2,product3):
+def dungeon_shop_first(user,dungeon,shop, chat_id,):
 		msg = 'Вы натыкаетесь на крысу-торговца, которой явно не хватает опыта или ресурсов, чтобы предложить вам множество товаров, которые обычно ожидаются от поставщиков. Тем не менее, у нее есть несколько предметов, которые будут вам полезны в пути, и она предлагает вам купить их по очень выгодной цене. Ее товары, конечно, не так удивительны, как у некоторых других торговцев, но тем не менее они соответствуют вашим текущим потребностям. \n'
-		msg +=f'Доступно для покупки: \n {product1} \n {product2} \n {product3} \n'  
-		key = keyboard.user_dungeon_shop(product1,product2,product3) if (
-						chat_id == None) else keyboard.chat_dungeon_shop(product1,product2,product3)
+		msg +=f'Доступно для покупки: \n {shop.shop.product1} : {shop.shop.count_product1} \n {shop.shop.product2} : {shop.shop.count_product2}\n {shop.shop.product3} : {shop.shop.count_product3}\n'  
+		key = keyboard.user_dungeon_shop() if (
+						chat_id == None) else keyboard.chat_dungeon_shop()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+def dungeon_shop(user,dungeon,shop, chat_id,):
+		msg = ''
+		msg +=f'Доступно для покупки: \n {shop.shop.product1} : {shop.shop.count_product1} \n {shop.shop.product2} : {shop.shop.count_product2}\n {shop.shop.product3} : {shop.shop.count_product3}\n'  
+		key = keyboard.user_dungeon_shop() if (
+						chat_id == None) else keyboard.chat_dungeon_shop()
 		photo = None
 
 		out = {
@@ -174,9 +220,49 @@ def dungeon_shop(user,dungeon, chat_id,product1,product2,product3):
 		return out
 
 
-def dungeon_mob(user,dungeon, chat_id):
+def dungeon_end_fight(mob,result):
+		if result == 'win':
+			msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {mob["loot_money"]} \n 🧀 Опыт: {mob["loot_money"]}'
+		if result == 'loss':
+			msg = f'Вы погибли \n Получено: \n Пиздюлей: 1 \n 🧀 Опыт: 0'
+		if result == 'draw':
+			msg = f'Схватка была равной, но вы погибли {mob["name"]} '
+		
+ 
+		key = keyboard.user_dungeon_continue()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+def dungeon_mob(user, dungeon, chat_id):
 		msg = 'В глубинах подземелья в вашем пути возникает громадный, ужасный монстр, который загородил вам дорогу. Его мощные лапы, острые зубы и жуткий рык указывают на то, что с этим зверем вам придется сражаться. Вы осознаете, что сможете победить его только если окажетесь смелым и осторожным. Он внушительного размера и выглядит опасным, но вы готовы принять вызов и доказать свою силу.\n'
 		key = keyboard.user_dungeon_mob() if (
+						chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
+
+def dungeon_exit(user, dungeon, money, chat_id):
+		if user.changable_values.health_now > 0:
+			msg = 'О, наш маленький боец! Ты великолепно справился с заданием и вернулся с богатой добычей! Пусть этот успех будет только началом твоих великих подвигов!\n'
+			msg+= f'Добча: \n {money}'
+		if user.changable_values.health_now <= 0:
+			msg = 'Слава богу, ты вернулся! Жаль, что добыча не полная, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
+			msg+= f'Добча: \n {money}'
+		key = keyboard.user_main_menu() if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
 
@@ -191,7 +277,7 @@ def dungeon_mob(user,dungeon, chat_id):
 def dungeon_trap(user,dungeon, chat_id):
 		msg = 'Вы вошли в комнату подземелья и уже чувствуете, что что-то не так. Вдруг замечаете, что невидимая ловушка активировалась и вы попались в нее. Оглядевшись, вы понимаете, что комната заполняется ядовитым газом, который нужно как можно быстрее отчистить.\n'
 		msg += interface_health(user) + interface_energy(user)
-		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
 
@@ -205,7 +291,7 @@ def dungeon_trap(user,dungeon, chat_id):
 
 def dungeon_neitral(user,dungeon, chat_id):
 		msg = 'Вы проникаете в комнату подземелья, но обнаруживаете, что в ней не осталось вещей или существ, которые могли бы помочь вам в пути. Комната пуста, и нет никакой очевидной причины, почему это так. Может быть, здесь было что-то раньше, но кто-то или что-то уже забрал здесь все ценное. Однако, это также может быть знаком, что вы находитесь на правильном пути, и что давняя цель, которую вы преследуете, становится все ближе и ближе.\n'
-		key = keyboard.user_dungeon_menu(dungeon.room.checked) if (
+		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
 
@@ -1254,12 +1340,24 @@ def balnce(user):
 		return f"💳Баланс: {user.user.money}\n"
 
 
+def balnce_dungeon(dungeon):
+		return f"🧀 Хавчик: {dungeon.Dungeon_model.money}\n"
+
+
 def kit(user):
 		return f"💊Аптечки: {user.inventory.kit}\n"
 
 
+def kit_dungeon(dungeon):
+		return f"💊Аптечки: {dungeon.Dungeon_model.count_kit}\n"
+
+
 def energetics(user):
     return f"⛽Энергетики: {user.inventory.energetics}\n"
+
+
+def energetics_dungeon(dungeon):
+    return f"⛽Энергетики: {dungeon.Dungeon_model.count_energetik}\n"
 
 
 def evolve_stone(user):

@@ -90,11 +90,11 @@ class Work():
 
 
 	def status_check(self,user):
-		if user.user.status in ('fight'):
+		if user.status in ('fight'):
 			raise Exception('крыса дерется')
-		if user.user.status in ('name_setup'):
+		if user.status in ('name_setup'):
 			raise Exception('крыса меняет имя')
-		if user.user.status in ('registration'):
+		if user.status in ('registration'):
 			raise Exception('крыса еще не зарегистрирована')
 
 

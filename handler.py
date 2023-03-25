@@ -12,11 +12,14 @@ from objects.Dungeon import Dungeon
 from model.Character import Character
 from objects.Check_rose import Check_rose
 from objects.Fight_mob import Fight_mob
+from objects.Shop import Shop
+import asyncio
 
 
-def my_rat(vk_session, user, event_message, chat_id=None):
+async def my_rat(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('мой крысюк', "моя крыса"):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -25,18 +28,20 @@ def my_rat(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def arena(vk_session, user, event_message, chat_id=None):
+async def arena(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'арена':
 		try:
+			user.not_dungeon_check()
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.arena(),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def my_hole(vk_session, user, event_message, chat_id=None):
+async def my_hole(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'моя нора':
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -45,9 +50,10 @@ def my_hole(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def pve(vk_session, user, event_message, chat_id=None):
+async def pve(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'бой с монстром':
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -56,9 +62,10 @@ def pve(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def barber(vk_session, user, event_message, chat_id=None):
+async def barber(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('цирюльник',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -67,9 +74,10 @@ def barber(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def hair_cut(vk_session, user, event_message, chat_id=None):
+async def hair_cut(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ("подстричь усы","отрастить усы","завязать усы","подвязать усы бородой","накрасить ногти","татуировать пальцы","оттереть все изменения","изменить внешность полностью"):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -101,9 +109,10 @@ def hair_cut(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def street(vk_session, user, event_message, chat_id=None):
+async def street(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('выйти', 'на улицу'):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -112,7 +121,7 @@ def street(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def help(vk_session, user, event_message, chat_id=None):
+async def help(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('помощь', 'крысабот помощь'):
 		try:
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.help(user,chat_id),chat_id)
@@ -120,9 +129,10 @@ def help(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def food_serch(vk_session, user, event_message, chat_id=None):
+async def food_serch(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('поиск еды',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -131,9 +141,10 @@ def food_serch(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def casino_menu(vk_session, user, event_message, chat_id=None):
+async def casino_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('казино',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -142,9 +153,10 @@ def casino_menu(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def inventory(vk_session, user, event_message, chat_id=None):
+async def inventory(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('инвентарь',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -153,9 +165,10 @@ def inventory(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def shop(vk_session, user, event_message, chat_id=None):
+async def shop(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('магазин',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -164,7 +177,7 @@ def shop(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def buy(vk_session, user, event_message, chat_id=None):
+async def buy(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg =msg.split()
 	if msg[0] in ('купить',):
@@ -172,6 +185,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 			if msg[1] in ('аптечку',):
 				try:
 					cost = 100
+					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_name_change_check()
 					user.not_fight_check()
@@ -184,6 +198,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 			elif msg[1] in ('энергетик',):
 				try:
 					cost = 150
+					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_name_change_check()
 					user.not_fight_check()
@@ -196,6 +211,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 			elif msg[1] in ('пиво',):
 				try:
 					cost = 200
+					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_name_change_check()
 					user.not_fight_check()
@@ -209,6 +225,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 			if msg[1]+msg[2] in ('каменьэволюции',):
 				try:
 					cost = 3000
+					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_name_change_check()
 					user.not_fight_check()
@@ -220,7 +237,7 @@ def buy(vk_session, user, event_message, chat_id=None):
 					utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def registration(vk_session, user, event_message, chat_id=None):
+async def registration(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('начать',):
 		try:
 			user.registration()
@@ -229,9 +246,10 @@ def registration(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def name_change(vk_session, user, event_message, chat_id=None):
+async def name_change(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('сменить имя','изменить имя','поменять имя'):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_work_check()
@@ -243,16 +261,17 @@ def name_change(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def post_name(vk_session, user, event_message, chat_id=None):
+async def post_name(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() not in ('начать','принять','отменить','сменить имя','изменить имя','поменять имя'):
 		try:
+			user.not_dungeon_check()
 			user.name_setup(event_message)
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def confirm(vk_session, user, event_message, chat_id=None):
+async def confirm(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('принять',):
 		try:
 			if user.user.status == 'name_confirm':
@@ -273,10 +292,11 @@ def confirm(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def use_points(vk_session, user, event_message, chat_id=None):
+async def use_points(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	if msg in ('+2 энергии',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_name_change_check()
 			user.not_fight_check()
@@ -288,6 +308,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if msg in ('+1 атака',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_name_change_check()
 			user.not_fight_check()
@@ -299,6 +320,7 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if msg in ('+3 хп',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_name_change_check()
 			user.not_fight_check()
@@ -310,13 +332,14 @@ def use_points(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def use(vk_session, user, event_message, chat_id=None):
+async def use(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg =msg.split()
 	if msg[0] in ('использовать',):
 		if len(msg)==2:
 			if msg[1] in ('аптечку',):
 				try:
+					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_fight_check()
 					user.not_name_change_check()
@@ -327,6 +350,7 @@ def use(vk_session, user, event_message, chat_id=None):
 					utils.exceptions(vk_session,user,chat_id,exception)
 			if msg[1] in ('энергетик',):
 				try:
+					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_fight_check()
 					user.not_name_change_check()
@@ -337,9 +361,10 @@ def use(vk_session, user, event_message, chat_id=None):
 					utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def evolve_menu(vk_session, user, event_message, chat_id=None):
+async def evolve_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('пройти эволюцию',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -348,9 +373,10 @@ def evolve_menu(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def evolve(vk_session, user, event_message, chat_id=None):
+async def evolve(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('урон',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -360,6 +386,7 @@ def evolve(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('здоровье',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -369,6 +396,7 @@ def evolve(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('энергия',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -378,7 +406,7 @@ def evolve(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def go_fight_with_random(vk_session, user, event_message, chat_id=None):
+async def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'бой со случайным противником':
 		try:
 			duel = Fight(user)
@@ -387,7 +415,7 @@ def go_fight_with_random(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
+async def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 	msg = event_message.split(" ")
 	if len(msg) == 2:
 		if msg[0].lower() == 'бой':
@@ -399,7 +427,7 @@ def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
+async def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower().split(" ")
 	if len(msg) >= 3:
 		if msg[0] + msg[1] == 'сразитьсяс':
@@ -417,7 +445,7 @@ def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def top(vk_session, char, event_message, chat_id=None):
+async def top(vk_session, char, event_message, chat_id=None):
 	msg = event_message.split(" ")
 	if len(msg) == 2:
 		if msg[0].lower() == 'топ':
@@ -459,7 +487,7 @@ def top(vk_session, char, event_message, chat_id=None):
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(f"Топа {msg[1]} пока нет"), chat_id)
 
 
-def check_time(vk_session, user, event_message, chat_id=None):
+async def check_time(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'соперник вышел':
 		try:
 			duel = Fight(user)
@@ -469,7 +497,7 @@ def check_time(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def agree_fight(vk_session, user, event_message, chat_id=None):
+async def agree_fight(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'согласиться':
 		try:
 			duel = Fight(user)
@@ -481,11 +509,11 @@ def agree_fight(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-# def start_fight_with_mob(vk_session, user, event_message, chat_id=None):
+# async def start_fight_with_mob(vk_session, user, event_message, chat_id=None):
 
 
 
-def desagree_fight(vk_session, user, event_message, chat_id=None):
+async def desagree_fight(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'отказаться':
 		try:
 			duel = Fight(user)
@@ -497,7 +525,7 @@ def desagree_fight(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def cancel_fight(vk_session, user, event_message, chat_id=None):
+async def cancel_fight(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() == 'отменить бой':
 		try:
 			duel = Fight(user)
@@ -509,7 +537,7 @@ def cancel_fight(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def kick_fight(vk_session, user, event_message, chat_id=None):
+async def kick_fight(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('голову','тело','ноги','голова'):
 		try:
 			if event_message == 'голова':
@@ -526,7 +554,7 @@ def kick_fight(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session, user, chat_id, exception)
 
 
-def roulette(vk_session, user, event_message, chat_id=None):
+async def roulette(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg= msg.split()
 	if msg[0] in ('рулетка',):
@@ -543,6 +571,7 @@ def roulette(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 		elif len(msg) ==1:
 			try:
+				user.not_dungeon_check()
 				user.not_registration_check()
 				user.not_fight_check()
 				user.not_name_change_check()
@@ -553,7 +582,7 @@ def roulette(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def onehand(vk_session, user, event_message, chat_id=None):
+async def onehand(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg= msg.split()
 	if msg[0] in ('однорукий',):
@@ -570,6 +599,7 @@ def onehand(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session,user,chat_id,exception)
 	elif msg[0] in ('слоты',):
 		try:
+			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
@@ -580,11 +610,12 @@ def onehand(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def bet_change(vk_session, user, event_message, chat_id=None):
+async def bet_change(vk_session, user, event_message, chat_id=None):
 		msg = event_message.lower()
 		msg = msg.split()
 		if len(msg)==2:
 			if msg[0] == 'ставка':
+				user.not_dungeon_check()
 				user.not_registration_check()
 				user.not_fight_check()
 				user.not_name_change_check()
@@ -604,7 +635,7 @@ def bet_change(vk_session, user, event_message, chat_id=None):
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.onehand_menu(user,chat_id,),chat_id)
 
 
-def work(vk_session, user, event_message, chat_id=None):
+async def work(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	if msg in ('пошарить по мусоркам',):
 		try:	
@@ -639,7 +670,7 @@ def work(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def blackjeck(vk_session, user, event_message, chat_id=None):
+async def blackjeck(vk_session, user, event_message, chat_id=None):
 	msg = event_message.lower()
 	msg = msg.split()
 	if len(msg)==3:
@@ -658,6 +689,7 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 	elif len(msg)==2:
 		if msg[0]+msg[1] in ('блэкджек','блэкджэк','блекджек','блекджек'):
 			try:
+				user.not_dungeon_check()
 				user.not_fight_check()
 				user.not_name_change_check()
 				user.user.From = "blackjack"
@@ -695,50 +727,181 @@ def blackjeck(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 	
-def dungeon_menu(vk_session, user, event_message, chat_id=None):
+async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('в канализацию',):
-		# try:
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.not_work_check()
-			dungeon =Dungeon(user)
-			dungeon.start()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
-		# except Exception as exception:
-		# 	utils.exceptions(vk_session,user,chat_id,exception)
-
-	
-def dungeon(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('<'):
-		# try:
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.not_work_check()
-			dungeon =Dungeon(user)
-			dungeon.go_left()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
-		# except Exception as exception:
-		# 	utils.exceptions(vk_session,user,chat_id,exception)
-	if event_message.lower() in ('>'):
 		try:
+			user.not_dungeon_check()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.start()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_prepare(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+	if event_message.lower() in ('в путь',):
+		try:
+			user.rat_in_dungeon()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user)
-			dungeon.go_right()
+			dungeon =Dungeon(user,vk_session)
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
-	if event_message.lower() in ('исследовать'):
+
+	if event_message.lower() in ('собрать сумку',):
 		try:
+			user.rat_in_dungeon()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user)
+			dungeon =Dungeon(user,vk_session)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+	if event_message.lower() in ('сумка собрана',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_prepare(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+async def dungeon_bag(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('+1 энергетик',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.energetik_in_bag(user)
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('+1 аптечка',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.kit_in_bag(user)
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('+100 хавчика',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.money_in_bag(user)
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('-1 энергетик',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.energetik_out_bag(user)
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('-1 аптечка',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.kit_out_bag(user)
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if event_message.lower() in ('-100 хавчика',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.money_out_bag(user)
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+	
+async def dungeon(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('<'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			room = dungeon.go_left()
+			if room:
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_mob(user,dungeon,chat_id),chat_id)
+				fight = Fight_mob(user)
+				fight.start(user,vk_session,room[1])
+			else:
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	elif event_message.lower() in ('>'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			room = dungeon.go_right()
+			if room:
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_mob(user,dungeon,chat_id),chat_id)
+				fight = Fight_mob(user)
+				fight.start(user,vk_session,room[1])
+			else:
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	elif event_message.lower() in ('исследовать'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
 			room = dungeon.search()
 			if room[0] == 'treasure':
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_treasure(user,dungeon,chat_id,room[1],room[2],room[3]),chat_id)
@@ -747,9 +910,12 @@ def dungeon(vk_session, user, event_message, chat_id=None):
 			if room[0] == 'stairs':
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_stair(user,dungeon,chat_id),chat_id)
 			if room[0] == 'shop':
-				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_shop(user,dungeon,chat_id,room[1],room[2],room[3]),chat_id)
+				shop = Shop(user,dungeon)
+				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_shop_first(user,dungeon,shop,chat_id),chat_id)
 			if room[0] == 'mob':
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_mob(user,dungeon,chat_id),chat_id)
+				fight = Fight_mob(user)
+				fight.start(user,vk_session,room[1])
 			if room[0] == 'trap':
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_trap(user,dungeon,chat_id),chat_id)
 			if room[0] == 'neitral':
@@ -758,33 +924,103 @@ def dungeon(vk_session, user, event_message, chat_id=None):
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
-
-def dungeon_stair(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('вниз'):
+	elif event_message.lower() in ('продолжить'):
 		try:
+			user.rat_in_dungeon()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user)
+			dungeon =Dungeon(user,vk_session)
+			shop =Shop(user,dungeon)
+			shop.end()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	elif event_message.lower() in ('выход'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			money = dungeon.exit()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_exit(user,dungeon,money,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+async def dungeon_stair(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('вниз'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
 			dungeon.go_down()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('вверх'):
 		try:
+			user.rat_in_dungeon()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user)
+			dungeon =Dungeon(user,vk_session)
 			dungeon.go_up()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-def marta(vk_session, user, event_message, chat_id=None):
+async def dungeon_shop(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('товар 1'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			shop = Shop(user,dungeon)
+			shop.buy_product1()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_shop(user,dungeon,shop,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	elif event_message.lower() in ('товар 2'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			shop = Shop(user,dungeon)
+			shop.buy_product2()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_shop(user,dungeon,shop,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	elif event_message.lower() in ('товар 3'):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			shop = Shop(user,dungeon)
+			shop.buy_product3()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_shop(user,dungeon,shop,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+			
+
+async def marta(vk_session, user, event_message, chat_id=None):
 	try:
 		msg = event_message.lower()
 		msg = msg.split()

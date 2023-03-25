@@ -12,6 +12,8 @@ import config
 from objects.User import User
 import interface
 
+import asyncio
+
 class Vk_bot:
 
 
@@ -23,7 +25,7 @@ class Vk_bot:
 		self.vk_session = VkApi(token=GROUP_TOKEN, api_version=API_VERSION)
 		self.longpoll = VkBotLongPoll(self.vk_session, group_id=GROUP_ID)
 
-	def run(self):
+	async def run(self):
 		while (True):
 			# try:
 				for event in self.longpoll.listen():
@@ -34,44 +36,46 @@ class Vk_bot:
 						# if "[club216937413|@theratbot] " in msg:
 						# 	msg = msg[27:]
 						user = User(event.message.get("from_id"))
-						handler.registration(self.vk_session,user,msg,event.chat_id)
-						handler.my_rat(self.vk_session,user,msg,event.chat_id)
-						handler.my_hole(self.vk_session,user,msg,event.chat_id)
-						handler.street(self.vk_session,user,msg,event.chat_id)
-						handler.food_serch(self.vk_session,user,msg,event.chat_id)
-						handler.casino_menu(self.vk_session,user,msg,event.chat_id)
-						handler.blackjeck(self.vk_session,user,msg,event.chat_id)
-						handler.bet_change(self.vk_session,user,msg,event.chat_id)
-						handler.work(self.vk_session,user,msg,event.chat_id)
-						handler.evolve_menu(self.vk_session,user,msg,event.chat_id)
-						handler.evolve(self.vk_session,user,msg,event.chat_id)
-						handler.inventory(self.vk_session,user,msg,event.chat_id)
-						handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
-						handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
-						handler.go_fight_with_mob(self.vk_session, user, msg, event.chat_id)
-						handler.roulette(self.vk_session,user,msg,event.chat_id)
-						handler.onehand(self.vk_session,user,msg,event.chat_id)
-						handler.use(self.vk_session,user,msg,event.chat_id)
-						handler.shop(self.vk_session,user,msg,event.chat_id)
-						handler.use_points(self.vk_session,user,msg,event.chat_id)
-						handler.buy(self.vk_session,user,msg,event.chat_id)
-						handler.desagree_fight(self.vk_session,user,msg,event.chat_id)
-						handler.name_change(self.vk_session,user,msg,event.chat_id)
-						handler.confirm(self.vk_session,user,msg,event.chat_id)
-						handler.post_name(self.vk_session,user,msg,event.chat_id)
-						handler.agree_fight(self.vk_session,user,msg,event.chat_id)
-						handler.kick_fight(self.vk_session,user,msg,event.chat_id)
-						handler.cancel_fight(self.vk_session,user,msg,event.chat_id)
-						handler.arena(self.vk_session,user,msg,event.chat_id)
-						handler.check_time(self.vk_session,user,msg,event.chat_id)
-						handler.top(self.vk_session,user,msg,event.chat_id)
-						handler.help(self.vk_session,user,msg,event.chat_id)
-						handler.dungeon_menu(self.vk_session,user,msg,event.chat_id)
-						handler.dungeon(self.vk_session,user,msg,event.chat_id)
-						handler.dungeon_stair(self.vk_session,user,msg,event.chat_id)
-						handler.barber(self.vk_session,user,msg,event.chat_id)
-						handler.hair_cut(self.vk_session, user, msg, event.chat_id)
-						handler.pve(self.vk_session, user, msg, event.chat_id)
+						await handler.registration(self.vk_session,user,msg,event.chat_id)
+						await handler.my_rat(self.vk_session,user,msg,event.chat_id)
+						await handler.my_hole(self.vk_session,user,msg,event.chat_id)
+						await handler.street(self.vk_session,user,msg,event.chat_id)
+						await handler.food_serch(self.vk_session,user,msg,event.chat_id)
+						await handler.casino_menu(self.vk_session,user,msg,event.chat_id)
+						await handler.blackjeck(self.vk_session,user,msg,event.chat_id)
+						await handler.bet_change(self.vk_session,user,msg,event.chat_id)
+						await handler.work(self.vk_session,user,msg,event.chat_id)
+						await handler.evolve_menu(self.vk_session,user,msg,event.chat_id)
+						await handler.evolve(self.vk_session,user,msg,event.chat_id)
+						await handler.inventory(self.vk_session,user,msg,event.chat_id)
+						await handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
+						await handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
+						await handler.go_fight_with_mob(self.vk_session, user, msg, event.chat_id)
+						await handler.roulette(self.vk_session,user,msg,event.chat_id)
+						await handler.onehand(self.vk_session,user,msg,event.chat_id)
+						await handler.use(self.vk_session,user,msg,event.chat_id)
+						await handler.shop(self.vk_session,user,msg,event.chat_id)
+						await handler.use_points(self.vk_session,user,msg,event.chat_id)
+						await handler.buy(self.vk_session,user,msg,event.chat_id)
+						await handler.desagree_fight(self.vk_session,user,msg,event.chat_id)
+						await handler.name_change(self.vk_session,user,msg,event.chat_id)
+						await handler.confirm(self.vk_session,user,msg,event.chat_id)
+						await handler.post_name(self.vk_session,user,msg,event.chat_id)
+						await handler.agree_fight(self.vk_session,user,msg,event.chat_id)
+						await handler.kick_fight(self.vk_session,user,msg,event.chat_id)
+						await handler.cancel_fight(self.vk_session,user,msg,event.chat_id)
+						await handler.arena(self.vk_session,user,msg,event.chat_id)
+						await handler.check_time(self.vk_session,user,msg,event.chat_id)
+						await handler.top(self.vk_session,user,msg,event.chat_id)
+						await handler.help(self.vk_session,user,msg,event.chat_id)
+						await handler.dungeon_menu(self.vk_session,user,msg,event.chat_id)
+						await handler.dungeon(self.vk_session,user,msg,event.chat_id)
+						await handler.dungeon_stair(self.vk_session,user,msg,event.chat_id)
+						await handler.dungeon_shop(self.vk_session,user,msg,event.chat_id)
+						await handler.dungeon_bag(self.vk_session,user,msg,event.chat_id)
+						await handler.barber(self.vk_session,user,msg,event.chat_id)
+						await handler.hair_cut(self.vk_session, user, msg, event.chat_id)
+						await handler.pve(self.vk_session, user, msg, event.chat_id)
 						# handler.marta(self.vk_session, user, msg, event.chat_id)
 
 			# except Exception as e:

@@ -9,7 +9,7 @@ class Dungeon_model(BaseModel):
 	count_energetik = IntegerField(primary_key=False, column_name='count_energetik')
 	count_kit = IntegerField(primary_key=False, column_name='count_kit')
 	id_room = IntegerField(primary_key=False, column_name='id_room')
-	
+	id_shop = IntegerField(primary_key=False, column_name='id_shop')
 
 
 	class Meta:
