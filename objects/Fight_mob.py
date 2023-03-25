@@ -149,8 +149,12 @@ class Fight_mob():
 			user.user.status = "wait"
 			user.save()
 			self.delete_model()
-			message += f"\nМежду {user.user.name} и {mobs[self.fight_mob.name]['name']} случилась ничья"
-			utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
+			try:
+				user.rat_in_dungeon()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"draw"))
+			except :
+				message += f"\nМежду {user.user.name} и {mobs[self.fight_mob.name]['name']} случилась ничья"
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
 
 		if user.changable_values.health_now > 0 and self.fight_mob.hp <= 0:
 			user.user.status = "wait"
@@ -160,9 +164,13 @@ class Fight_mob():
 			user.save()
 			self.delete_model()
 			message += f"\n{user.user.name} победил!!!"
-			utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
-			utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface_with_key(
-				f"{user.user.name} выиграл {mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
+			try:
+				user.rat_in_dungeon()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"win"))
+			except :
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface_with_key(
+					f"{user.user.name} выиграл {mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
 
 		if user.changable_values.health_now <= 0 and self.fight_mob.hp > 0:
 			user.changable_values.health_now = 0
@@ -170,8 +178,13 @@ class Fight_mob():
 			user.user.status = "wait"
 			user.save()
 			self.delete_model()
-			message += f"\n{mobs[self.fight_mob.name]['name']} победил!!!"
-			utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
+			try:
+				user.rat_in_dungeon()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"loss"))
+			except :
+				message += f"\n{mobs[self.fight_mob.name]['name']} победил!!!"
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
+			
 
 
 	def behaviour_attack(self, style):

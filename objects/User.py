@@ -2,12 +2,14 @@ from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
 from model.Inventory_model import Inventory_model
 from model.Appearance_model import Appearance_model
+from model.Dungeon_model import Dungeon_model
 from datetime import datetime
 from math import ceil
 from random import randint
 from random import choice
 from foto import config_foto
 from objects.Work import Work
+from model.Dungeon_model import Dungeon_model
 class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
@@ -48,14 +50,15 @@ class User():
 			)
 
 			ChangableValues_model().create(
-				vk_id = user_id,
-				health_now = 5,
-				energy_now = 5,
-				damage_now = 2,
-				damage_multiplier = 1,
-				hp_multiplier = 1,
-				energy_multiplier = 1,
-			)
+					vk_id = user_id,
+					health_now = 5,
+					energy_now = 5,
+					damage_now = 2,
+					damage_multiplier = 1,
+					hp_multiplier = 1,
+					energy_multiplier = 1,
+					dungeon_lvl_now = 1,
+				)
 
 			Inventory_model().create(
 				vk_id = user_id,
@@ -232,6 +235,7 @@ class User():
 		self.user.user.energy+=1
 		self.save()
 
+
 	def hp_regen(self):
 		self.changable_values.health_now =ceil(self.user.health_max * self.changable_values.hp_multiplier)
 		self.save()
@@ -251,6 +255,15 @@ class User():
 			self.save()
 		else:
 			raise Exception('нет аптечки')
+		
+
+	def take_dungeon_kit(self):
+		dungeon = self.rat_in_dungeon()
+		if dungeon.count_kit >= 1:
+				dungeon.count_kit -=1
+				dungeon.save()
+		else:
+			raise Exception('нет аптечки')
 
 
 	def take_beer(self):
@@ -267,6 +280,15 @@ class User():
 			self.save()
 		else:
 			raise Exception('нет энергетика')
+		
+
+	def take_dungeon_energetics(self):
+		dungeon = self.rat_in_dungeon()
+		if dungeon.count_energetik >= 1:
+				dungeon.count_energetik -=1
+				dungeon.save()
+		else:
+			raise Exception('нет энергетика')
 
 
 	def take_evolve_stone(self):
@@ -278,6 +300,7 @@ class User():
 
 
 	def take_money(self,money):
+
 		if self.user.money >= money:
 			self.user.money = self.user.money - money
 			self.save()
@@ -285,6 +308,16 @@ class User():
 		else:
 			raise Exception('у крысы недостаточно денег')
 	
+
+	def take_dungeon_money(self, money):
+			dungeon = self.rat_in_dungeon()
+			if dungeon.money >= money:
+					dungeon.money = dungeon.money - money
+					dungeon.save()
+					return dungeon
+			else:
+				raise Exception('у крысы недостаточно денег')
+
 
 	def take_energy(self,energy):
 		if self.changable_values.energy_now >= energy:
@@ -316,6 +349,23 @@ class User():
 		work = Work(self.user)
 		if work.work != 0:
 			raise Exception('крыса работает')
+
+
+	def not_dungeon_check(self):
+		try:
+			dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
+			raise Exception('крыса не в подземелье')
+		except Exception as e:
+			if 'крыса не в подземелье' in e.args:
+				raise Exception('крыса не в подземелье')
+
+
+	def rat_in_dungeon(self):
+		try:
+			dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
+			return dungeon_model
+		except:
+			raise Exception('крыса не в подземелье')
 
 
 	def not_registration_check(self):

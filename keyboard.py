@@ -14,20 +14,84 @@ def user_main_menu():
 	keyboard.add_line()
 	keyboard.add_button(label="Цирюльник", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Магазин", color=VkKeyboardColor.POSITIVE)
-
-	# keyboard.add_line()
-	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
 
-def user_dungeon_menu():
+def user_dungeon_menu(checked,hp):
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="<", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="^", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="&#10148;", color=VkKeyboardColor.POSITIVE)
-	# keyboard.add_line()
+	if  hp > 0:
+		if checked == 0:
+			keyboard.add_button(label="исследовать", color=VkKeyboardColor.POSITIVE)
+			keyboard.add_line()
+		keyboard.add_button(label="<", color=VkKeyboardColor.POSITIVE)
+		keyboard.add_button(label=">", color=VkKeyboardColor.POSITIVE)
+		keyboard.add_line()
+	keyboard.add_button(label="Выход", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Сумка", color=VkKeyboardColor.POSITIVE)
+	return keyboard
 
+
+def user_dungeon_enter():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Собрать сумку", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="В путь", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Отменить поход", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
+def user_dungeon_bag():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="+1 аптечка", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="-1 аптечка", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="+1 энергетик", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="-1 энергетик", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="+100 хавчика", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="-100 хавчика", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Сумка собрана", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
+def user_dungeon_continue():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.POSITIVE)
+	return keyboard
+
+
+def user_dungeon_stairs():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Вверх", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Вниз", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Выход", color=VkKeyboardColor.PRIMARY)
+	
+	return keyboard
+
+
+def user_dungeon_shop():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label=f"Товар 1", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label=f"Товар 2", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label=f"Товар 3", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.POSITIVE)
+	
+	return keyboard
+
+
+def user_dungeon_mob():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 

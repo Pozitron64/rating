@@ -4,16 +4,21 @@ from random import randint
 
 class Work():
 
-	work1_xp=5
-	work2_xp=12
-	work3_xp=30
-
-	work1_time_in_min=15
-	work2_time_in_min=120
-	work3_time_in_min=480
-
 	def __init__(self,user) -> None:
-		self.user = user
+
+		self.work1_payment = randint(20,50)
+		self.work2_payment = randint(80,139)
+		self.work3_payment = randint(170,240)
+
+		self.work1_xp=5
+		self.work2_xp=12
+		self.work3_xp=30
+
+		self.work1_time_in_min=15
+		self.work2_time_in_min=120
+		self.work3_time_in_min=480
+
+		self.user=user
 		self.status_check(user)
 		self.work1_payment = randint(20,50)
 		self.work2_payment = randint(80,139)
@@ -85,11 +90,11 @@ class Work():
 
 
 	def status_check(self,user):
-		if user.user.status in ('fight'):
+		if user.status in ('fight'):
 			raise Exception('крыса дерется')
-		if user.user.status in ('name_setup'):
+		if user.status in ('name_setup'):
 			raise Exception('крыса меняет имя')
-		if user.user.status in ('registration'):
+		if user.status in ('registration'):
 			raise Exception('крыса еще не зарегистрирована')
 
 
