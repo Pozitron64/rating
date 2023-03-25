@@ -27,13 +27,23 @@ class Vk_bot:
 		while (True):
 			try:
 				for event in self.longpoll.listen():
+					if event.type == 'donut_subscription_create':
+						user = User(int(event.obj.get("user_id")))
+						user.user.premium = "prime"
+						user.save()
 					if event.type == VkBotEventType.MESSAGE_NEW:
 						msg = event.message.get("text")
+						user = User(event.message.get("from_id"))
+						if event.message.get("from_id") == 232859478:
+							utils.send_some_msg(self.vk_session, user.user.vk_id, interface.defoult_interface("Ваш аккаунт забанен за пидорство, если вы хотите его разбанить обращайтесь к админам"), event.chat_id)
+							my_fail = open(f"Log/semen_hui.txt", "a")
+							print(traceback.format_exc())
+							my_fail.write(f"{datetime.datetime.now()} - {msg}\n")
+							my_fail.close()
 						if "[club217584897|@public217584897] " in msg:
 							msg = msg[33:]
 						# if "[club216937413|@theratbot] " in msg:
 						# 	msg = msg[27:]
-						user = User(event.message.get("from_id"))
 						handler.registration(self.vk_session,user,msg,event.chat_id)
 						handler.my_rat(self.vk_session,user,msg,event.chat_id)
 						handler.my_hole(self.vk_session,user,msg,event.chat_id)
