@@ -98,8 +98,9 @@ def food_search(user, chat_id):
 
 
 def dungeon_menu(user,dungeon, chat_id):
-		msg= f'Канализация({user.changable_values.dungeon_lvl_now} лвл) \n'
-		msg += messasge_right(dungeon) + messasge_left(dungeon) + message_now(dungeon)
+		msg= f'Канализация({user.changable_values.dungeon_lvl_now} лвл): \n'
+		msg += message_now(dungeon)
+		msg += messasge_left(dungeon) + messasge_right(dungeon)  
 		msg += '\n' +balnce_dungeon(dungeon)+'\n'+ interface_health(user) + interface_energy(user) 
 		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_menu()
@@ -143,6 +144,21 @@ def dungeon_bag(user,dungeon, chat_id):
 		return out
 
 
+def dungeon_bag2(user,dungeon, chat_id):
+		msg= f'В сумке:\n'
+		msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energetics_dungeon(dungeon)
+		key = keyboard.user_dungeon_bag2() if (
+						chat_id == None) else keyboard.chat_dungeon_menu()
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
 def dungeon_treasure(user,dungeon, chat_id,money,item,count):
 		msg = 'Вы обнаружили сокровище!\n'
 		if item :
@@ -162,7 +178,7 @@ def dungeon_treasure(user,dungeon, chat_id,money,item,count):
 
 
 def dungeon_regeneration(user,dungeon, chat_id):
-		msg = 'Вы видите поток кристально чистой воды, который вытекает из просторной полированной скалы. Он словно сияет радужными оттенками, излучая волшебство и силу. Вы наклоняетесь над потоком и взглядываете вниз. Вода кажется магической, она зовет вас, обещая восстановить силы, проводит заманчивый свист. Вы не раздумывая, доверяясь чарующей красоте этого места, погружаете свои губы в источник. Яркий свет озаряет ваши глаза и вдохновляет, заставляя чувствовать себя лучше и более живым. Вы замечаете, что источник регенерации снабжает вас чудодейственной энергией, что заполняет ваше тело восстановительными силами, как будто очищает все болезни и раны. Лишь после того, как вы достигли полного излечения, вы осознаете мощь этого источника. Вы с чувством благодарности оставляете это место, зная, что ваше здоровье и энергия теперь находятся в гармонии.\n'
+		msg = 'Вы замечаете, что вода, текущая в трубах, обладает целебными свойствами. Возможно, это источник регенерации, который может восстановить ваше здоровье. Попробуйте окунуться в воду и почувствуйте разницу\n Здоровье восполнено\n Энергия восполнена\n'
 		msg += interface_health(user) + interface_energy(user)
 		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
@@ -177,7 +193,7 @@ def dungeon_regeneration(user,dungeon, chat_id):
 
 
 def dungeon_stair(user,dungeon, chat_id):
-		msg = 'Перед вами открывается удивительное зрелище - плавно скользящая по стенам каменных лабиринтов лестница, словно ювелирное изделие, которое сияет отражая его контуры на глазах затаившихся глубоко в темноте кристаллических сталактитов. Ступени, будто скапливающие в себе всю силу глубин, сами по себе обладают чарующей красотой, притворяясь теми, кто ведает проходом на следующий уровень подземелий. Под каждой ступенью словно скрыт кусочек загадки, и только самому смелому и находчивому удастся пройти по ней и достойно достичь новой ступени, чтобы продолжить свой путь.\n'
+		msg = 'Вы замечаете лестницу. Судя по всему, она может вывести вас из канализации и наружу или же наоборот опустить в глубь канализации\n'
 	
 		key = keyboard.user_dungeon_stairs() if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
@@ -192,7 +208,7 @@ def dungeon_stair(user,dungeon, chat_id):
 
 
 def dungeon_shop_first(user,dungeon,shop, chat_id,):
-		msg = 'Вы натыкаетесь на крысу-торговца, которой явно не хватает опыта или ресурсов, чтобы предложить вам множество товаров, которые обычно ожидаются от поставщиков. Тем не менее, у нее есть несколько предметов, которые будут вам полезны в пути, и она предлагает вам купить их по очень выгодной цене. Ее товары, конечно, не так удивительны, как у некоторых других торговцев, но тем не менее они соответствуют вашим текущим потребностям. \n'
+		msg = 'Вы заходите в комнату, которая кажется отличается от других. Несмотря на грязь и гниль, вокруг вас разложены стойки с различными товарами. Вы видите странствующего торговца, который демонстрирует свой товар.\n'
 		msg +=f'Доступно для покупки: \n {shop.shop.product1} : {shop.shop.count_product1} \n {shop.shop.product2} : {shop.shop.count_product2}\n {shop.shop.product3} : {shop.shop.count_product3}\n'  
 		key = keyboard.user_dungeon_shop() if (
 						chat_id == None) else keyboard.chat_dungeon_shop()
@@ -241,7 +257,7 @@ def dungeon_end_fight(mob,result):
 
 
 def dungeon_mob(user, dungeon, chat_id):
-		msg = 'В глубинах подземелья в вашем пути возникает громадный, ужасный монстр, который загородил вам дорогу. Его мощные лапы, острые зубы и жуткий рык указывают на то, что с этим зверем вам придется сражаться. Вы осознаете, что сможете победить его только если окажетесь смелым и осторожным. Он внушительного размера и выглядит опасным, но вы готовы принять вызов и доказать свою силу.\n'
+		msg = 'Вы слышите шумы, доносящиеся из темноты. Похоже, что вы не одни в канализации. Вы можете увидеть очертания фигур, двигающихся вокруг вас. Будьте осторожны, кто знает, что находится здесь вместе с вами\n'
 		key = keyboard.user_dungeon_mob() if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
@@ -275,7 +291,7 @@ def dungeon_exit(user, dungeon, money, chat_id):
 
 
 def dungeon_trap(user,dungeon, chat_id):
-		msg = 'Вы вошли в комнату подземелья и уже чувствуете, что что-то не так. Вдруг замечаете, что невидимая ловушка активировалась и вы попались в нее. Оглядевшись, вы понимаете, что комната заполняется ядовитым газом, который нужно как можно быстрее отчистить.\n'
+		msg = 'Внезапно вода из труб начинает быстро подниматься, вы замечаете, что ловушка была спроектирована таким образом, чтобы утопить тех, кто попадает в нее.\n'
 		msg += interface_health(user) + interface_energy(user)
 		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
@@ -290,7 +306,7 @@ def dungeon_trap(user,dungeon, chat_id):
 
 
 def dungeon_neitral(user,dungeon, chat_id):
-		msg = 'Вы проникаете в комнату подземелья, но обнаруживаете, что в ней не осталось вещей или существ, которые могли бы помочь вам в пути. Комната пуста, и нет никакой очевидной причины, почему это так. Может быть, здесь было что-то раньше, но кто-то или что-то уже забрал здесь все ценное. Однако, это также может быть знаком, что вы находитесь на правильном пути, и что давняя цель, которую вы преследуете, становится все ближе и ближе.\n'
+		msg = 'Вы оказались в комнате, которая не содержит ничего, кроме пыли и труб. Возможно, она была использована каким-то образом в прошлом, но сейчас здесь нет ничего полезного\n'
 		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
@@ -1369,13 +1385,13 @@ def beer(user):
 
 
 def messasge_left(dungeon):	
-		return f"Слева: {dungeon.get_message_text(dungeon.room.id_message_left)}\n"
+		return f"&#128682;Левая дверь: {dungeon.get_message_text(dungeon.room.id_message_left)}\n"
 
 
 def messasge_right(dungeon):
-    return f"Справа: {dungeon.get_message_text(dungeon.room.id_message_right)}\n"
+    return f"&#128682;Правая дверь: {dungeon.get_message_text(dungeon.room.id_message_right)}\n"
 
 
 def message_now(dungeon):
-	return f"Сейчас: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"
+	return f"{dungeon.get_message_text(dungeon.room.id_message_now)}\n"
 
