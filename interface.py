@@ -1332,7 +1332,7 @@ def interface_clan_user(user):
 
 
 def interface_premium(user):
-		return f"{'&#9989; Премиум аккаунт ' if user.user.premium in( 'admin','premium') else '&#10060; Обычный работяга'}\n"
+		return f"{'&#9989; Премиум аккаунт ' if user.user.premium in( 'admin','prime') else '&#10060; Обычный работяга'}\n"
 
 
 def interface_money(user):
