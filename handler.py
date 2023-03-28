@@ -748,7 +748,22 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 			user.not_name_change_check()
 			user.not_work_check()
 			dungeon =Dungeon(user,vk_session)
+			dungeon.Dungeon_model.started = 1
+			dungeon.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+	if event_message.lower() in ('отменить поход',):
+		try:
+			user.rat_in_dungeon()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			user.not_work_check()
+			dungeon =Dungeon(user,vk_session)
+			dungeon.cansel()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -1009,7 +1024,7 @@ async def dungeon_stair(vk_session, user, event_message, chat_id=None):
 			user.not_name_change_check()
 			user.not_work_check()
 			dungeon =Dungeon(user,vk_session)
-			user.take_dungeon_kit()
+			dungeon.Dungeon_model=user.take_dungeon_kit()
 			user.hp_regen()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
@@ -1022,7 +1037,7 @@ async def dungeon_stair(vk_session, user, event_message, chat_id=None):
 			user.not_name_change_check()
 			user.not_work_check()
 			dungeon =Dungeon(user,vk_session)
-			user.take_dungeon_energetics()
+			dungeon.Dungeon_model=user.take_dungeon_energetics()
 			user.energy_regen()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,dungeon,chat_id),chat_id)
 		except Exception as exception:

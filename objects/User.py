@@ -262,8 +262,10 @@ class User():
 		if dungeon.count_kit >= 1:
 				dungeon.count_kit -=1
 				dungeon.save()
+				return dungeon
+
 		else:
-			raise Exception('нет аптечки')
+			raise Exception('нет аптечки данж')
 
 
 	def take_beer(self):
@@ -279,7 +281,7 @@ class User():
 			self.inventory.energetics -=1
 			self.save()
 		else:
-			raise Exception('нет энергетика')
+			raise Exception('нет энергетика ')
 		
 
 	def take_dungeon_energetics(self):
@@ -287,8 +289,9 @@ class User():
 		if dungeon.count_energetik >= 1:
 				dungeon.count_energetik -=1
 				dungeon.save()
+				return dungeon
 		else:
-			raise Exception('нет энергетика')
+			raise Exception('нет энергетика данж')
 
 
 	def take_evolve_stone(self):
@@ -354,7 +357,7 @@ class User():
 	def not_dungeon_check(self):
 		try:
 			dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
-			raise Exception('крыса не в подземелье')
+			raise Exception('крыса в подземелье')
 		except Exception as e:
 			if 'крыса не в подземелье' in e.args:
 				raise Exception('крыса не в подземелье')

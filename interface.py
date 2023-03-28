@@ -114,6 +114,20 @@ def dungeon_menu(user,dungeon, chat_id):
 		return out
 
 
+def wrong_msg(message, chat_id):
+		msg= message
+		
+		key = None
+		photo = None
+
+		out = {
+						'msg': msg,
+						'key': key,
+						'photo': photo,
+		}
+		return out
+
+
 def dungeon_prepare(user,dungeon, chat_id):
 		msg= f'Привет, приятель! Перед тем, как кинуться в подземелье, убедись, что у тебя всё есть для выживания. Не забудь взять с собой нормальный запас еды, медикаментов и прочих штук, которые могут понадобиться в бою. И помни, не делай глупостей и не иди на поводу у своей жадности! Удачи и не смей вернуться без добычи!\n'
 		# msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energy(dungeon)
@@ -195,7 +209,7 @@ def dungeon_regeneration(user,dungeon, chat_id):
 def dungeon_stair(user,dungeon, chat_id):
 		msg = 'Вы замечаете лестницу. Судя по всему, она может вывести вас из канализации и наружу или же наоборот опустить в глубь канализации\n'
 	
-		key = keyboard.user_dungeon_stairs() if (
+		key = keyboard.user_dungeon_stairs(user) if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
 		photo = None
 
@@ -238,9 +252,9 @@ def dungeon_shop(user,dungeon,shop, chat_id,):
 
 def dungeon_end_fight(mob,result):
 		if result == 'win':
-			msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {mob["loot_money"]} \n 🧀 Опыт: {mob["loot_money"]}'
+			msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {mob["loot_money"]} \n 🧀 Опыт: {mob["xp"]}'
 		if result == 'loss':
-			msg = f'Вы погибли \n Получено: \n Пиздюлей: 1 \n 🧀 Опыт: 0'
+			msg = f'Вы погибли😢 \n'
 		if result == 'draw':
 			msg = f'Схватка была равной, но вы погибли {mob["name"]} '
 		
@@ -257,9 +271,8 @@ def dungeon_end_fight(mob,result):
 
 
 def dungeon_mob(user, dungeon, chat_id):
-		msg = 'Вы слышите шумы, доносящиеся из темноты. Похоже, что вы не одни в канализации. Вы можете увидеть очертания фигур, двигающихся вокруг вас. Будьте осторожны, кто знает, что находится здесь вместе с вами\n'
-		key = keyboard.user_dungeon_mob() if (
-						chat_id == None) else keyboard.chat_dungeon_mob()
+		msg = 'Похоже, что вы не одни в канализации. Вы можете увидеть очертания фигур, двигающихся вокруг вас. Будьте осторожны, кто знает, что находится здесь вместе с вами\n'
+		key = None
 		photo = None
 
 		out = {
@@ -277,7 +290,7 @@ def dungeon_exit(user, dungeon, money, chat_id):
 			msg+= f'Добча: \n {money}'
 		if user.changable_values.health_now <= 0:
 			msg = 'Слава богу, ты вернулся! Жаль, что добыча не полная, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
-			msg+= f'Добча: \n {money}'
+			msg+= f'Добча: \n {money}🧀'
 		key = keyboard.user_main_menu() if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
