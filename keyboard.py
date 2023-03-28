@@ -59,6 +59,16 @@ def user_dungeon_bag():
 	return keyboard
 
 
+def user_dungeon_bag2():
+	keyboard = VkKeyboard(inline=False)
+	keyboard.add_button(label="Использовать аптечку", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Использовать энергетик", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_line()
+	keyboard.add_button(label="Убрать сумку", color=VkKeyboardColor.SECONDARY)
+	return keyboard
+
+
 def user_dungeon_continue():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.POSITIVE)

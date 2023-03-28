@@ -4,9 +4,9 @@ from datetime import datetime
 import random
 from math import ceil
 from config_mob import mobs
+from Config.Message import messages
 
 from model.Dungeon_model import Dungeon_model
-from model.Message_model import Message_model
 from model.ChangableValues_model import ChangableValues_model
 from model.Inventory_model import Inventory_model
 from model.Room_model import Room_model
@@ -16,12 +16,12 @@ from objects.Shop import Shop
 
 class Dungeon():
 
+	
+
 	def __init__(self,user,vk_session) -> None:
 		self.vk_session = vk_session
-		self.message=Message_model.select().order_by(fn.RAND()).limit(1)[0]
 		self.user = user
-		self.changable_values = ChangableValues_model().get(vk_id=user.user.vk_id)
-		self.inventory = Inventory_model().get(vk_id=user.user.vk_id)
+		self.message =  messages[random.choice(list(messages.keys()))]
 		self.start()
 
 
@@ -54,44 +54,49 @@ class Dungeon():
 	def create_room(self):
 
 		self.room = Room_model().create(
-		id_message_left	 = Message_model.select().order_by(fn.Rand()).limit(1)[0].id,
-		id_message_right = Message_model.select().order_by(fn.Rand()).limit(1)[0].id,
-		id_message_now = self.message,
+		id_message_left	 = random.choice(list(messages.keys())),
+		id_message_right = random.choice(list(messages.keys())),
+		id_message_now = random.choice(list(messages.keys())),
 		status_room = self.find_status_room(self.message),
 		checked = 0
 		)
 		
 
 	def go_left(self):
-		mob = randint(1,10)
-		if self.room.status_room == "mob" and mob in (1,10):
-			return self.search()
-		
-		self.room.checked = 0
-		self.room.id_message_now= self.room.id_message_left
-		self.room.id_message_left = Message_model.select().order_by(fn.Rand()).limit(1)[0].id
-		self.room.id_message_right = Message_model.select().order_by(fn.Rand()).limit(1)[0].id
-		self.message = Message_model.get(id=self.room.id_message_now)
-		self.room.status_room = self.find_status_room(self.message)
-		self.room.save()
-		
+		if self.user.changable_values.health_now > 0:
+			mob = randint(1,10)
+			if self.room.status_room == "mob" and mob in (1,10) and self.room.checked == 0:
+				return self.search()
+			
+			self.room.checked = 0
+			self.room.id_message_now= self.room.id_message_left
+			self.room.id_message_left = random.choice(list(messages.keys()))
+			self.room.id_message_right =random.choice(list(messages.keys()))
+			self.message = messages[f'{self.room.id_message_now}']
+			self.room.status_room = self.find_status_room(self.message)
+			self.room.save()
+		else:
+			raise Exception('Нет хп для продолжения')
 
 	def go_right(self):
-		mob = randint(1,10)
-		if self.room.status_room == "mob" and mob in (1,10):
-			return self.search()
+		if self.user.changable_values.health_now > 0:
+			mob = randint(1,10)
+			if self.room.status_room == "mob" and mob in (1,10):
+				return self.search()
 
-		self.room.checked = 0
-		self.room.id_message_now = self.room.id_message_right
-		self.room.id_message_right = Message_model.select().order_by(fn.Rand()).limit(1)[0].id
-		self.room.id_message_left = Message_model.select().order_by(fn.Rand()).limit(1)[0].id
-		self.message = Message_model.get(id=self.room.id_message_now)
-		self.room.status_room = self.find_status_room(self.message)
-		self.room.save()
+			self.room.checked = 0
+			self.room.id_message_now = self.room.id_message_right
+			self.room.id_message_right = random.choice(list(messages.keys()))
+			self.room.id_message_left = random.choice(list(messages.keys()))
+			self.message = messages[f'{self.room.id_message_now}']
+			self.room.status_room = self.find_status_room(self.message)
+			self.room.save()
+		else:
+			raise Exception('Нет хп для продолжения')
 
 
 	def find_status_room(self,message):
-		ranadom_list = ['treasure'] * message.chance_treasure + ['regeneration'] * message.chance_regeneration + ['stairs'] * message.chance_stairs + ['shop'] * message.chance_shop + ['mob'] * message.chance_mob + ['trap'] * message.chance_trap + ['neitral'] * message.chance_neitral + ['event'] * message.chance_event
+		ranadom_list = ['treasure'] * message['treasure_chance'] + ['regeneration'] * message['regeneration_chance'] + ['stairs'] * message['stairs_chance'] + ['shop'] * message['shop_chance'] + ['mob'] * message['mob_chance'] + ['trap'] * message['trap_chance'] + ['neitral'] * message['neitral_chance'] + ['event'] * message['event_chance']
 		status_room = random.choice(ranadom_list)
 		return status_room
 	
@@ -99,34 +104,37 @@ class Dungeon():
 		self.Dungeon_model.save()
 
 	def search(self):
-		if self.room.checked == 0:
-			self.room.checked = 1
-			self.room.save()
-			res = self.treasure()
-			if res:
+		if self.user.changable_values.health_now > 0:
+			if self.room.checked == 0:
+				self.room.checked = 1
+				self.room.save()
+				res = self.treasure()
+				if res:
+					return res
+				res = self.regeneration()
+				if res:
+					return res
+				res = self.stairs()
+				if res:
+					return res
+				res = self.shop()
+				if res:
+					return res
+				res = self.mob()
+				if res:
+					return res
+				res = self.trap()
+				if res:
+					return res
+				res = self.neitral()
+				if res:
+					return res
+				res = self.event()
 				return res
-			res = self.regeneration()
-			if res:
-				return res
-			res = self.stairs()
-			if res:
-				return res
-			res = self.shop()
-			if res:
-				return res
-			res = self.mob()
-			if res:
-				return res
-			res = self.trap()
-			if res:
-				return res
-			res = self.neitral()
-			if res:
-				return res
-			res = self.event()
-			return res
+			else:
+				raise Exception('Комната уже исследована')
 		else:
-			raise Exception('Комната уже исследована')
+			raise Exception('Нет хп для продолжения')
 
 	def treasure(self):
 		if self.room.status_room == 'treasure':
@@ -182,8 +190,8 @@ class Dungeon():
 		if self.room.status_room == 'trap':
 			health_damage=ceil(ceil(self.user.user.health_max * self.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.5), 2))
 			energy_damage=ceil(ceil(self.user.user.energy_max * self.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.5), 2))
-			self.user.changable_values.health_now = self.changable_values.health_now - health_damage
-			self.user.changable_values.energy_now = self.changable_values.energy_now - energy_damage
+			self.user.changable_values.health_now = max(self.changable_values.health_now - health_damage,0)
+			self.user.changable_values.energy_now = max(self.changable_values.energy_now - energy_damage,0)
 			self.user.save()
 			return ['trap',health_damage,energy_damage]
 
@@ -275,6 +283,6 @@ class Dungeon():
 
 
 	def get_message_text(self,msg_id):
-		message = Message_model.get(id = msg_id).text
+		message = messages[f'{msg_id}']['text']
 		return message
 
