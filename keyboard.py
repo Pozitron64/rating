@@ -75,9 +75,10 @@ def user_dungeon_continue():
 	return keyboard
 
 
-def user_dungeon_stairs():
+def user_dungeon_stairs(user):
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Вверх", color=VkKeyboardColor.PRIMARY)
+	if user.changable_values.dungeon_lvl_now >1:
+		keyboard.add_button(label="Вверх", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Вниз", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()

@@ -63,6 +63,7 @@ class Dungeon():
 		
 
 	def go_left(self):
+		self.started_check()
 		if self.user.changable_values.health_now > 0:
 			mob = randint(1,10)
 			if self.room.status_room == "mob" and mob in (1,10) and self.room.checked == 0:
@@ -79,6 +80,7 @@ class Dungeon():
 			raise Exception('Нет хп для продолжения')
 
 	def go_right(self):
+		self.started_check()
 		if self.user.changable_values.health_now > 0:
 			mob = randint(1,10)
 			if self.room.status_room == "mob" and mob in (1,10):
@@ -104,6 +106,7 @@ class Dungeon():
 		self.Dungeon_model.save()
 
 	def search(self):
+		self.started_check()
 		if self.user.changable_values.health_now > 0:
 			if self.room.checked == 0:
 				self.room.checked = 1
@@ -207,6 +210,7 @@ class Dungeon():
 
 
 	def go_up(self):
+		self.started_check()
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now > 1:
 				self.user.changable_values.dungeon_lvl_now -=1
@@ -218,13 +222,14 @@ class Dungeon():
 	
 	
 	def go_down(self):
+		self.started_check()
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now < 999:
 				self.user.changable_values.dungeon_lvl_now +=1
 				self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.changable_values.dungeon_lvl_now)
 				self.user.save()
 			else:
-				raise Exception('Вы не можете подняться выше')
+				raise Exception('Вы не можете подняться ниже')
 		else:
 			raise Exception('Нет лестницы')
 		
@@ -265,21 +270,59 @@ class Dungeon():
 		user.save()
 
 
+	def cansel(self):
+			if self.Dungeon_model.started == 0:
+				money =self.Dungeon_model.money
+				# money += self.Dungeon_model.count_kit * 150
+				# money += self.Dungeon_model.count_energetik *150
+
+				self.user.inventory.kit+= self.Dungeon_model.count_kit
+				self.user.inventory.energetics += self.Dungeon_model.count_energetik
+
+				self.user.user.money += money
+				self.user.save()
+				self.Dungeon_model.delete_instance()
+				self.room.delete_instance()
+			else:
+				raise Exception('Нельзя отменить уже начатый поход')
+
 	def exit(self):
+		self.started_check()
+		if self.user.changable_values.health_now <=0:
+			money =self.Dungeon_model.money
+
+			self.user.user.money += ceil(money*0.2)
+			self.user.save()
+			self.Dungeon_model.delete_instance()
+			self.room.delete_instance()
+
 		if self.room.status_room =='stairs':
 			money =self.Dungeon_model.money
+			# money += self.Dungeon_model.count_kit * 150
+			# money += self.Dungeon_model.count_energetik *150
+
+			self.user.inventory.kit+= self.Dungeon_model.count_kit
+			self.user.inventory.energetics += self.Dungeon_model.count_energetik
+
 			self.user.user.money += money
 			self.user.save()
 			self.Dungeon_model.delete_instance()
 			self.room.delete_instance()
 		else: 
-			money = ceil(self.Dungeon_model.money*0.8)
+			money = self.Dungeon_model.money
+			# self.user += self.Dungeon_model.count_kit * 150
+			# money += self.Dungeon_model.count_energetik *150
+			money = ceil(money*0.8)
 			self.user.user.money += ceil(self.Dungeon_model.money*0.8)
 			self.user.save()
 			self.Dungeon_model.delete_instance()
 			self.room.delete_instance()
+			
 		return money
 
+	def started_check(self):
+		if self.Dungeon_model.started == 0:
+			raise Exception('Вы еще не начали путь')
 
 
 	def get_message_text(self,msg_id):

@@ -146,3 +146,24 @@ def exceptions(vk_session, user, chat_id, exception):
 		send_some_msg(vk_session, user.user.vk_id, interface.fight_wrong_start(user, chat_id), chat_id)
 	if ('пока никто не принял вызов') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Пока никто не принял вызов"), chat_id)
+	if ('крыса в подземелье') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_msg("Ты находишься в канализации и не можешь использоваь эту функцию прямо сейчас"), chat_id)
+	if ('Крыса не в подземелье') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты не в канализации"), chat_id)
+	if ('Нет хп для продолжения') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("У тебя не осталось здоровья воспользуйся аптечкой или покинь канализацию"), chat_id)
+	if ('Комната уже исследована') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты уже исследовал эту комнату"), chat_id)
+	if ('Нет лестницы') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Изменить уровень канализации можно только в предназначенной для этого комнате"), chat_id)
+	if ('Вы не можете подняться выше') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты уже на самом верхнем уровне"), chat_id)
+	if ('нет аптечки данж') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("В сумке болше нет аптечек"), chat_id)
+	if ('нет энергетика данж') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("В сумке болше нет энергетиков"), chat_id)
+	if ('у крысы недостаточно денег данж') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("В сумке болше нет хавчика"), chat_id)
+	if ('товара нет в наличии') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Вы уже преобрели этот товар"), chat_id)
+
