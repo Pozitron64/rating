@@ -339,7 +339,7 @@ class User():
 
 
 	def not_fight_check(self):
-		if self.user.status in 'fight':
+		if self.user.status in ('fight','fight_mob'):
 			raise Exception('крыса дерется')
 
 
