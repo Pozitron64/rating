@@ -191,10 +191,10 @@ class Dungeon():
 
 	def trap(self):
 		if self.room.status_room == 'trap':
-			health_damage=ceil(ceil(self.user.user.health_max * self.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.5), 2))
-			energy_damage=ceil(ceil(self.user.user.energy_max * self.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.5), 2))
-			self.user.changable_values.health_now = max(self.changable_values.health_now - health_damage,0)
-			self.user.changable_values.energy_now = max(self.changable_values.energy_now - energy_damage,0)
+			health_damage=ceil(ceil(self.user.user.health_max * self.user.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.5), 2))
+			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.5), 2))
+			self.user.changable_values.health_now = max(self.user.changable_values.health_now - health_damage,0)
+			self.user.changable_values.energy_now = max(self.user.changable_values.energy_now - energy_damage,0)
 			self.user.save()
 			return ['trap',health_damage,energy_damage]
 
