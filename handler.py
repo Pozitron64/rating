@@ -911,7 +911,7 @@ async def dungeon(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user,vk_session)
+			dungeon = Dungeon(user,vk_session)
 			room = dungeon.go_left()
 			if room:
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_mob(user,dungeon,chat_id),chat_id)
@@ -1011,7 +1011,7 @@ async def dungeon(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user,vk_session)
+			dungeon = Dungeon(user,vk_session)
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)

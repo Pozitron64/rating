@@ -349,7 +349,7 @@ class User():
 
 
 	def not_work_check(self):
-		work = Work(self.user)
+		work = Work(self)
 		if work.work != 0:
 			raise Exception('крыса работает')
 
