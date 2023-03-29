@@ -7,10 +7,7 @@ from config_mob import mobs
 from Config.Message import messages
 
 from model.Dungeon_model import Dungeon_model
-from model.ChangableValues_model import ChangableValues_model
-from model.Inventory_model import Inventory_model
 from model.Room_model import Room_model
-from objects.Fight_mob import Fight_mob
 from objects.Shop import Shop
 
 
@@ -142,8 +139,8 @@ class Dungeon():
 	def treasure(self):
 		if self.room.status_room == 'treasure':
 			items =['энергетик','аптечка']
-			items += [' '] * 10
-			money = randint(2,10) * self.user.changable_values.dungeon_lvl_now
+			items += [''] * 10
+			money = randint(10,30) * self.user.changable_values.dungeon_lvl_now
 			item = random.choice(items)
 			count = 1
 
@@ -226,7 +223,7 @@ class Dungeon():
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now < 999:
 				self.user.changable_values.dungeon_lvl_now +=1
-				self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.changable_values.dungeon_lvl_now)
+				self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
 				self.user.save()
 			else:
 				raise Exception('Вы не можете подняться ниже')

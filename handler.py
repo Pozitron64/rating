@@ -763,7 +763,7 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
-			dungeon =Dungeon(user,vk_session)
+			dungeon = Dungeon(user,vk_session)
 			dungeon.start()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_prepare(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
@@ -790,7 +790,7 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 			user.not_name_change_check()
 			dungeon =Dungeon(user,vk_session)
 			dungeon.cansel()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,dungeon,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 

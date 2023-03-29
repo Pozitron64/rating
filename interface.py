@@ -9,19 +9,20 @@ from vk_api.upload import VkUpload
 from config_mob import mobs
 
 def rat(user, chat_id, vk_session):
-	msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(user) + interface_premium(
-					user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
+	msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(
+		user) + interface_premium(
+		user) + interface_money(user) + interface_damage(user) + interface_health(user) + interface_energy(user)
 	key = keyboard.user_rat_modify_menu(user) if (
-					chat_id == None) else keyboard.chat_rat_modify_menu(user)
+			chat_id == None) else keyboard.chat_rat_modify_menu(user)
 
 	utils.doing_foto(user)
 	response = VkUpload(vk_session.get_api()).photo_messages("res.jpg")[0]
 	photo = f"photo{response['owner_id']}_{response['id']}_{response['access_key']}"
 
 	out = {
-					'msg': msg,
-					'key': key,
-					'photo': photo,
+		'msg': msg,
+		'key': key,
+		'photo': photo,
 	}
 	return out
 
@@ -114,18 +115,18 @@ def dungeon_menu(user,dungeon, chat_id):
 		return out
 
 
-def wrong_msg(message, chat_id):
-		msg= message
-		
-		key = None
-		photo = None
+def wrong_msg(message, chat_id=None):
+	msg = message
 
-		out = {
-						'msg': msg,
-						'key': key,
-						'photo': photo,
-		}
-		return out
+	key = None
+	photo = None
+
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+	return out
 
 
 def dungeon_prepare(user,dungeon, chat_id):
@@ -223,7 +224,7 @@ def dungeon_stair(user,dungeon, chat_id):
 
 def dungeon_shop_first(user,dungeon,shop, chat_id,):
 		msg = 'Вы заходите в комнату, которая кажется отличается от других. Несмотря на грязь и гниль, вокруг вас разложены стойки с различными товарами. Вы видите странствующего торговца, который демонстрирует свой товар.\n'
-		msg +=f'Доступно для покупки: \n {shop.shop.product1} : {shop.shop.count_product1} \n {shop.shop.product2} : {shop.shop.count_product2}\n {shop.shop.product3} : {shop.shop.count_product3}\n'  
+		msg +=f'Доступно для покупки: \nТовар 1 - {shop.shop.product1} : {shop.shop.count_product1} \nТовар 2 - {shop.shop.product2} : {shop.shop.count_product2}\nТовар 3 - {shop.shop.product3} : {shop.shop.count_product3}\n'
 		key = keyboard.user_dungeon_shop() if (
 						chat_id == None) else keyboard.chat_dungeon_shop()
 		photo = None
@@ -237,7 +238,7 @@ def dungeon_shop_first(user,dungeon,shop, chat_id,):
 
 def dungeon_shop(user,dungeon,shop, chat_id,):
 		msg = ''
-		msg +=f'Доступно для покупки: \n {shop.shop.product1} : {shop.shop.count_product1} \n {shop.shop.product2} : {shop.shop.count_product2}\n {shop.shop.product3} : {shop.shop.count_product3}\n'  
+		msg += f'Доступно для покупки: \nТовар 1 - {shop.shop.product1} : {shop.shop.count_product1} \nТовар 2 - {shop.shop.product2} : {shop.shop.count_product2}\nТовар 3 - {shop.shop.product3} : {shop.shop.count_product3}\n'
 		key = keyboard.user_dungeon_shop() if (
 						chat_id == None) else keyboard.chat_dungeon_shop()
 		photo = None
@@ -256,7 +257,7 @@ def dungeon_end_fight(mob,result):
 		if result == 'loss':
 			msg = f'Вы погибли😢 \n'
 		if result == 'draw':
-			msg = f'Схватка была равной, но вы погибли {mob["name"]} '
+			msg = f'Схватка была равной, но вы погибли'
 		
  
 		key = keyboard.user_dungeon_continue()
@@ -287,10 +288,10 @@ def dungeon_mob(user, dungeon, chat_id):
 def dungeon_exit(user, dungeon, money, chat_id):
 		if user.changable_values.health_now > 0:
 			msg = 'О, наш маленький боец! Ты великолепно справился с заданием и вернулся с богатой добычей! Пусть этот успех будет только началом твоих великих подвигов!\n'
-			msg+= f'Добча: \n {money}'
+			msg+= f'Добыча: \n {money}'
 		if user.changable_values.health_now <= 0:
 			msg = 'Слава богу, ты вернулся! Жаль, что добыча не полная, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
-			msg+= f'Добча: \n {money}🧀'
+			msg+= f'Добыча: \n {money}🧀'
 		key = keyboard.user_main_menu() if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
@@ -911,7 +912,7 @@ def wrong_no_energy(user, chat_id):
 
 
 def wrong_no_evolve_stone(user, chat_id):
-		msg = 'У вас нет камня эволюции, вы можете приобрести его в магзине за 3000🧀\n'
+		msg = 'У вас нет камня эволюции, вы можете приобрести его в магазине за 3000🧀\n'
 		key = None
 		photo = None
 
@@ -924,7 +925,7 @@ def wrong_no_evolve_stone(user, chat_id):
 
 
 def wrong_no_kit(user, chat_id):
-		msg = 'У вас нет аптечки, вы можете приобрести ее в магзине за 200🧀\n'
+		msg = 'У вас нет аптечки, вы можете приобрести ее в магазине за 100🧀\n'
 		key = None
 		photo = None
 
@@ -936,8 +937,8 @@ def wrong_no_kit(user, chat_id):
 		return out
 
 
-def wrong_no_energetics(ser, chat_id):
-		msg = 'У вас нет энергетика, вы можете приобрести его в магзине за 250🧀\n'
+def wrong_no_energetics(user, chat_id):
+		msg = 'У вас нет энергетика, вы можете приобрести его в магазине за 150🧀\n'
 		key = None
 		photo = None
 
@@ -1084,17 +1085,17 @@ def start_fight(user1, user2):
 
 
 def start_fight_with_mob(user1, mob):
-    msg = f'Бой между {user1.user.name} и {mobs[mob]["name"]} начался\n' \
-          f'Характеристики {user1.user.name}\n' \
+    msg = f'Бой между {user1.user.name} и {mobs[mob]["name"]} начался\n\n' \
+          f'-----Характеристики {user1.user.name}\n' \
           f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
           f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-          f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
-          f'Характеристики {mobs[mob]["name"]}\n' \
+          f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n\n' \
+          f'-----Характеристики {mobs[mob]["name"]}\n' \
           f'&#128298; Урон: {mobs[mob]["damage"]} / {mobs[mob]["damage"]} \n' \
           f'&#10084; Здоровье: {mobs[mob]["hp"]} / {mobs[mob]["hp"]} \n' \
           f'&#9889; Энергия: {mobs[mob]["energy"]} / {mobs[mob]["energy"]} \n'
     key = keyboard.user_fight_attack_menu()
-    photo = None
+    photo = f'photo-{config.group_id}_{mobs[mob]["foto_id"]}_eea58abbd82cc85434'
 
     out = {
         'msg': msg,
@@ -1105,12 +1106,12 @@ def start_fight_with_mob(user1, mob):
 
 
 def start_friendly_fight(user1, user2, fight):
-		msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
-					f'Характеристики {user1.user.name}\n' \
+		msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n\n' \
+					f'-----Характеристики {user1.user.name}\n' \
 					f'&#128298; Урон: {fight.fight.damage_friendly1} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
 					f'&#10084; Здоровье: {fight.fight.health_friendly1} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-					f'&#9889; Энергия: {fight.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
-					f'Характеристики {user2.user.name}\n' \
+					f'&#9889; Энергия: {fight.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n\n' \
+					f'-----Характеристики {user2.user.name}\n' \
 					f'&#128298; Урон: {fight.fight.damage_friendly2} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
 					f'&#10084; Здоровье: {fight.fight.health_friendly2} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
 					f'&#9889; Энергия: {fight.fight.energy_friendly2} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
@@ -1406,5 +1407,5 @@ def messasge_right(dungeon):
 
 
 def message_now(dungeon):
-	return f"{dungeon.get_message_text(dungeon.room.id_message_now)}\n"
+	return f"🚩Сейчас: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"
 

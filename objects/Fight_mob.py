@@ -1,10 +1,10 @@
 import random
-import math
 import interface
 import utils
 from model.Fight_mob_model import Fight_mob_model
 from config_mob import mobs
 from objects.User import User
+from objects.Dungeon import Dungeon
 import math
 import config
 
@@ -145,41 +145,55 @@ class Fight_mob():
 			utils.send_some_msg(vk_session, user.user.vk_id, interface.round_fight(message))
 
 		if user.changable_values.health_now <= 0 and self.fight_mob.hp <= 0:
-			user.changable_values.health_now = 0
-			user.user.status = "wait"
-			user.save()
-			self.delete_model()
 			try:
 				user.rat_in_dungeon()
+				user.changable_values.health_now = 0
+				user.user.status = "wait"
+				user.save()
+				self.delete_model()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"draw"))
 			except :
+				user.changable_values.health_now = 0
+				user.user.status = "wait"
+				user.save()
+				self.delete_model()
 				message += f"\nМежду {user.user.name} и {mobs[self.fight_mob.name]['name']} случилась ничья"
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
 
 		if user.changable_values.health_now > 0 and self.fight_mob.hp <= 0:
-			user.user.status = "wait"
-			user.user.money += mobs[self.fight_mob.name]['loot_money']
-			user.user.xp += mobs[self.fight_mob.name]['xp']
-			user.lvl_check()
-			user.save()
-			self.delete_model()
 			message += f"\n{user.user.name} победил!!!"
 			try:
 				user.rat_in_dungeon()
+				user.user.status = "wait"
+				dungeon = Dungeon(user, vk_session)
+				dungeon.Dungeon_model.money += mobs[self.fight_mob.name]['loot_money']
+				user.user.xp += mobs[self.fight_mob.name]['xp']
+				user.lvl_check()
+				dungeon.save()
+				user.save()
+				self.delete_model()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"win"))
 			except :
+				user.user.status = "wait"
+				user.user.money += mobs[self.fight_mob.name]['loot_money']
+				user.user.xp += mobs[self.fight_mob.name]['xp']
+				user.lvl_check()
+				user.save()
+				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface_with_key(
 					f"{user.user.name} выиграл {mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
 
 		if user.changable_values.health_now <= 0 and self.fight_mob.hp > 0:
 			user.changable_values.health_now = 0
-			user.user.number_lose += 1
 			user.user.status = "wait"
 			user.save()
 			self.delete_model()
 			try:
 				user.rat_in_dungeon()
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"loss"))
 			except :
 				message += f"\n{mobs[self.fight_mob.name]['name']} победил!!!"

@@ -10,8 +10,6 @@ group_id = "216937413"
 vkToken_test = "vk1.a.J_EYu90y2TGGSdzGqY2UVfdEsjOfUAbM98aHRBLM7-2TiOmQIum6okVKE7FNOgHRpjGTYx3XtvgF8opd_XOUo1lYO-exmjM9sKW1D7CEwMZehd9PNURqKvJbdsfvrP03G_YYeWM1NUN8bF7345RVHk5Hl1wro3uWDto81ajv1iDBI6jfsglAnP_SUyyBYrwXQuXbYyM6kjnbEOppbIc-Yw"
 group_id_test = "217584897"
 
-
-
 album_for_messages = "290686848"
 
 points_per_lvl = 2
