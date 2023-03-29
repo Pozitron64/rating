@@ -264,7 +264,6 @@ async def name_change(vk_session, user, event_message, chat_id=None):
 async def post_name(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() not in ('начать','принять','отменить','сменить имя','изменить имя','поменять имя'):
 		try:
-			user.not_dungeon_check()
 			user.name_setup(event_message)
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_confirm(user,chat_id),chat_id)
 		except Exception as exception:
@@ -347,7 +346,21 @@ async def use(vk_session, user, event_message, chat_id=None):
 					user.hp_regen()
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.health_restored(user,chat_id),chat_id)
 				except Exception as exception:
-					utils.exceptions(vk_session,user,chat_id,exception)
+					if "крыса в подземелье" in exception.args:
+						try:
+							user.rat_in_dungeon()
+							user.not_registration_check()
+							user.not_fight_check()
+							user.not_name_change_check()
+							user.not_work_check()
+							dungeon =Dungeon(user,vk_session)
+							dungeon.Dungeon_model=user.take_dungeon_kit()
+							user.hp_regen()
+							utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,dungeon,chat_id),chat_id)
+						except Exception as exception:
+							utils.exceptions(vk_session,user,chat_id,exception)
+					else:
+						utils.exceptions(vk_session,user,chat_id,exception)
 			if msg[1] in ('энергетик',):
 				try:
 					user.not_dungeon_check()
@@ -358,7 +371,23 @@ async def use(vk_session, user, event_message, chat_id=None):
 					user.energy_regen()
 					utils.send_some_msg(vk_session,user.user.vk_id,interface. energy_restored(user,chat_id),chat_id)
 				except Exception as exception:
-					utils.exceptions(vk_session,user,chat_id,exception)
+					if "крыса в подземелье" in exception.args:
+						try:
+							user.rat_in_dungeon()
+							user.not_registration_check()
+							user.not_fight_check()
+							user.not_name_change_check()
+							user.not_work_check()
+							dungeon =Dungeon(user,vk_session)
+							dungeon.Dungeon_model=user.take_dungeon_energetics()
+							user.energy_regen()
+							utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,dungeon,chat_id),chat_id)
+						except Exception as exception:
+							utils.exceptions(vk_session,user,chat_id,exception)
+						utils.exceptions(vk_session,user,chat_id,exception)
+					else:
+						utils.exceptions(vk_session,user,chat_id,exception)
+
 
 
 async def evolve_menu(vk_session, user, event_message, chat_id=None):
@@ -1015,33 +1044,11 @@ async def dungeon_stair(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
-async def dungeon_stair(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('использовать аптечку'):
-		try:
-			user.rat_in_dungeon()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.not_work_check()
-			dungeon =Dungeon(user,vk_session)
-			dungeon.Dungeon_model=user.take_dungeon_kit()
-			user.hp_regen()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,dungeon,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
-	elif event_message.lower() in ('использовать энергетик'):
-		try:
-			user.rat_in_dungeon()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.not_work_check()
-			dungeon =Dungeon(user,vk_session)
-			dungeon.Dungeon_model=user.take_dungeon_energetics()
-			user.energy_regen()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,dungeon,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
+# async def dungeon_stair(vk_session, user, event_message, chat_id=None):
+# 	if event_message.lower() in ('использовать аптечку'):
+		
+# 	elif event_message.lower() in ('использовать энергетик'):
+		
 	
 
 
