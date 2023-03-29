@@ -142,7 +142,7 @@ class Dungeon():
 	def treasure(self):
 		if self.room.status_room == 'treasure':
 			items =['энергетик','аптечка']
-			items += '' * 10
+			items += [' '] * 10
 			money = randint(2,10) * self.user.changable_values.dungeon_lvl_now
 			item = random.choice(items)
 			count = 1

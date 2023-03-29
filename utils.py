@@ -147,7 +147,7 @@ def exceptions(vk_session, user, chat_id, exception):
 	if ('пока никто не принял вызов') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Пока никто не принял вызов"), chat_id)
 	if ('крыса в подземелье') in exception.args:
-		send_some_msg(vk_session, user.user.vk_id, interface.wrong_msg("Ты находишься в канализации и не можешь использоваь эту функцию прямо сейчас"), chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_msg("Ты находишься в канализации и не можешь использоваь эту функцию прямо сейчас",chat_id), chat_id)
 	if ('Крыса не в подземелье') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты не в канализации"), chat_id)
 	if ('Нет хп для продолжения') in exception.args:

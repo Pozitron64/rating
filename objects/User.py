@@ -359,8 +359,8 @@ class User():
 			dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
 			raise Exception('крыса в подземелье')
 		except Exception as e:
-			if 'крыса не в подземелье' in e.args:
-				raise Exception('крыса не в подземелье')
+			if 'крыса в подземелье' in e.args:
+				raise Exception('крыса в подземелье')
 
 
 	def rat_in_dungeon(self):
