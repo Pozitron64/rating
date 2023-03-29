@@ -1,28 +1,28 @@
 from vk_api.keyboard import VkKeyboard, VkKeyboardColor
 
+
 # USER BLYAT]
 
 
 def user_main_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	# keyboard.add_button(label="Кланы", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Поиск еды", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Казино", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Казино", color=VkKeyboardColor.NEGATIVE)
-	keyboard.add_button(label="Арена", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Магазин", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Арена", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Цирюльник", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_button(label="Магазин", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Цирюльник", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="В канализацию", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
-
-def user_dungeon_menu(checked,hp):
+def user_dungeon_menu(checked, hp):
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	if  hp > 0:
+	if hp > 0:
 		if checked == 0:
 			keyboard.add_button(label="исследовать", color=VkKeyboardColor.POSITIVE)
 			keyboard.add_line()
@@ -83,7 +83,7 @@ def user_dungeon_stairs(user):
 	keyboard.add_button(label="Вниз", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
 	keyboard.add_button(label="Выход", color=VkKeyboardColor.PRIMARY)
-	
+
 	return keyboard
 
 
@@ -96,7 +96,7 @@ def user_dungeon_shop():
 	keyboard.add_button(label=f"Товар 3", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
 	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.POSITIVE)
-	
+
 	return keyboard
 
 
@@ -149,7 +149,7 @@ def user_inventory_menu():
 	keyboard.add_line()
 	keyboard.add_button(label="Использовать энергетик", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
-	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
@@ -165,33 +165,32 @@ def user_clan_menu():
 
 def user_my_rat_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Моя крыса", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_button(label="Инвентарь", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Моя крыса", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Инвентарь", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
 def user_taverna_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Пошарить по мусоркам", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Пошарить по мусоркам", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Трудоустройство по специальности", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Трудоустройство по специальности", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Кража еды из ресторана", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="Кража еды из ресторана", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Завершить поиски", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Завершить поиски", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
-	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
 def user_work_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Завершить поиски", color=VkKeyboardColor.NEGATIVE)
-	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Завершить поиски", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.PRIMARY)
 	return keyboard
-
 
 
 def user_rat_modify_menu(user):
@@ -212,7 +211,7 @@ def user_rat_modify_menu(user):
 
 
 def user_fight_attack_menu():
-	keyboard = VkKeyboard(one_time=True, inline=False)
+	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Голову", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_button(label="Тело", color=VkKeyboardColor.NEGATIVE)
 	keyboard.add_button(label="Ноги", color=VkKeyboardColor.NEGATIVE)
@@ -220,7 +219,7 @@ def user_fight_attack_menu():
 
 
 def user_fight_defend_menu():
-	keyboard = VkKeyboard(one_time=True, inline=False)
+	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Голову", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Тело", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Ноги", color=VkKeyboardColor.PRIMARY)
@@ -271,11 +270,11 @@ def pve():
 
 def casino():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Рулетка", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="Блэк джек", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_button(label="Слоты", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Рулетка", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Блэк джек", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Слоты", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
@@ -331,19 +330,17 @@ def onehand(bet):
 
 def user_evolve_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label=f"Урон", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label=f"Урон", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label=f"Здоровье", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label=f"Здоровье", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label=f"Энергия", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label=f"Энергия", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
 	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 
 
-# /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-# Chat BLYAT
+# Chat BLYAT /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 def chat_main_menu():
 	keyboard = VkKeyboard(inline=True)
@@ -357,7 +354,7 @@ def chat_main_menu():
 	keyboard.add_line()
 	# keyboard.add_button(label="В канализацию", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_button(label="Магазин", color=VkKeyboardColor.NEGATIVE)
-# 	keyboard.add_line()
+	# 	keyboard.add_line()
 	return keyboard
 
 

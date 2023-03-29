@@ -281,7 +281,7 @@ class User():
 			self.inventory.energetics -=1
 			self.save()
 		else:
-			raise Exception('нет энергетика ')
+			raise Exception('нет энергетика')
 		
 
 	def take_dungeon_energetics(self):

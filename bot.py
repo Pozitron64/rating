@@ -37,7 +37,6 @@ class Vk_bot:
 						msg = event.message.get("text")
 						user = User(event.message.get("from_id"))
 						if event.message.get("from_id") == 232859478:
-							utils.send_some_msg(self.vk_session, user.user.vk_id, interface.defoult_interface("Ваш аккаунт забанен за пидорство, если вы хотите его разбанить обращайтесь к админам"), event.chat_id)
 							my_fail = open(f"Log/semen_hui.txt", "a")
 							print(traceback.format_exc())
 							my_fail.write(f"{datetime.datetime.now()} - {msg}\n")
@@ -98,6 +97,3 @@ class Vk_bot:
 				my_fail.close()
 				# utils.send_some_msg(self.vk_session, 222429122,
 				# 				  interface.defoult_interface(f"Чел там пизда - {e}"), 4)
-
-	
-	

@@ -763,7 +763,7 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
-			dungeon =Dungeon(user,vk_session)
+			dungeon = Dungeon(user,vk_session)
 			dungeon.start()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_prepare(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
@@ -776,7 +776,7 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user,vk_session)
+			dungeon = Dungeon(user,vk_session)
 			dungeon.Dungeon_model.started = 1
 			dungeon.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
@@ -790,9 +790,9 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 			user.not_fight_check()
 			user.not_name_change_check()
 			user.not_work_check()
-			dungeon =Dungeon(user,vk_session)
+			dungeon = Dungeon(user,vk_session)
 			dungeon.cansel()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,dungeon,chat_id),chat_id)
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -1042,14 +1042,6 @@ async def dungeon_stair(vk_session, user, event_message, chat_id=None):
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_menu(user,dungeon,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
-
-
-# async def dungeon_stair(vk_session, user, event_message, chat_id=None):
-# 	if event_message.lower() in ('использовать аптечку'):
-		
-# 	elif event_message.lower() in ('использовать энергетик'):
-		
-	
 
 
 async def dungeon_shop(vk_session, user, event_message, chat_id=None):
