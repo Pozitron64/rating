@@ -44,7 +44,7 @@ class Vk_bot:
 						if "[club217584897|@public217584897] " in msg:
 							msg = msg[33:]
 						# if "[club216937413|@theratbot] " in msg:
-						# 	msg = msg[27:]
+						#  	msg = msg[27:]
 						user = User(event.message.get("from_id"))
 						await handler.registration(self.vk_session,user,msg,event.chat_id)
 						await handler.my_rat(self.vk_session,user,msg,event.chat_id)

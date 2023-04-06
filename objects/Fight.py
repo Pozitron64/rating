@@ -125,7 +125,7 @@ class Fight():
 					user2 = User(self.fight.vk_id2)
 					user1.user.status = "wait"
 					user2.user.status = "wait"
-					user1.user.money += config.price_fight * 1.7
+					user2.user.money += config.price_fight * 1.7
 					user1.user.number_lose += 1
 					user2.user.number_win += 1
 					user1.save()
@@ -142,7 +142,7 @@ class Fight():
 					user2 = User(self.fight.vk_id2)
 					user1.user.status = "wait"
 					user2.user.status = "wait"
-					user2.user.money += config.price_fight * 1.7
+					user1.user.money += config.price_fight * 1.7
 					user1.user.number_win += 1
 					user2.user.number_lose += 1
 					user1.save()

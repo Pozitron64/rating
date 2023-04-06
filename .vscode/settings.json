@@ -26,5 +26,7 @@
 			"username": "u1853281_default",
 			"password": "12345678q"
 		}
-	]
+	],
+	"CodeGPT.query.language": "Russian",
+	"CodeGPT.maxTokens": 800
 }

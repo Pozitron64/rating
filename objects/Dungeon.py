@@ -140,7 +140,7 @@ class Dungeon():
 		if self.room.status_room == 'treasure':
 			items =['энергетик','аптечка']
 			items += [''] * 10
-			money = randint(10,30) * self.user.changable_values.dungeon_lvl_now
+			money = min(randint(10,30) * self.user.changable_values.dungeon_lvl_now,450)
 			item = random.choice(items)
 			count = 1
 
@@ -211,6 +211,11 @@ class Dungeon():
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now > 1:
 				self.user.changable_values.dungeon_lvl_now -=1
+				self.room .id_message_now = random.choice(list(messages.keys()))
+				self.room.id_message_left = random.choice(list(messages.keys()))
+				self.room.id_message_right =random.choice(list(messages.keys()))
+				self.room.checked = 0
+				self.room.save()
 				self.user.save()
 			else:
 				raise Exception('Вы не можете подняться выше')
@@ -224,6 +229,11 @@ class Dungeon():
 			if self.user.changable_values.dungeon_lvl_now < 999:
 				self.user.changable_values.dungeon_lvl_now +=1
 				self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
+				self.room .id_message_now = random.choice(list(messages.keys()))
+				self.room.id_message_left = random.choice(list(messages.keys()))
+				self.room.id_message_right =random.choice(list(messages.keys()))
+				self.room.checked = 0
+				self.room.save()
 				self.user.save()
 			else:
 				raise Exception('Вы не можете подняться ниже')

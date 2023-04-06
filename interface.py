@@ -180,7 +180,7 @@ def dungeon_treasure(user,dungeon, chat_id,money,item,count):
 				msg += f'Вы получили {count} {item}\n'
 		if money :
 				msg += f'На дне сундука вы обнаружили {money}🧀\n'
-		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
+		key = keyboard.user_dungeon_continue() if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
 		photo = None
 
@@ -195,7 +195,7 @@ def dungeon_treasure(user,dungeon, chat_id,money,item,count):
 def dungeon_regeneration(user,dungeon, chat_id):
 		msg = 'Вы замечаете, что вода, текущая в трубах, обладает целебными свойствами. Возможно, это источник регенерации, который может восстановить ваше здоровье. Попробуйте окунуться в воду и почувствуйте разницу\n Здоровье восполнено\n Энергия восполнена\n'
 		msg += interface_health(user) + interface_energy(user)
-		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
+		key = keyboard.user_dungeon_continue() if (
 						chat_id == None) else keyboard.chat_dungeon_continue()
 		photo = None
 
@@ -257,7 +257,7 @@ def dungeon_end_fight(mob,result):
 		if result == 'loss':
 			msg = f'Вы погибли😢 \n'
 		if result == 'draw':
-			msg = f'Схватка была равной, но вы погибли'
+			msg = f'Схватка была равной, но вы погибли\n Получено: \n 🧀 Хавчик: {mob["loot_money"]} \n 🧀 Опыт: {mob["xp"]}'
 		
  
 		key = keyboard.user_dungeon_continue()
@@ -307,7 +307,7 @@ def dungeon_exit(user, dungeon, money, chat_id):
 def dungeon_trap(user,dungeon, chat_id):
 		msg = 'Внезапно вода из труб начинает быстро подниматься, вы замечаете, что ловушка была спроектирована таким образом, чтобы утопить тех, кто попадает в нее.\n'
 		msg += interface_health(user) + interface_energy(user)
-		key = keyboard.user_dungeon_menu(dungeon.room.checked,user.changable_values.health_now) if (
+		key = keyboard.user_dungeon_continue() if (
 						chat_id == None) else keyboard.chat_dungeon_mob()
 		photo = None
 
