@@ -210,7 +210,8 @@ class Dungeon():
 		self.started_check()
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now > 1:
-				self.user.changable_values.dungeon_lvl_now -=1
+				self.user.changable_values.dungeon_lvl_now -= 1
+				self.room.status_room = self.find_status_room(self.message)
 				self.user.save()
 			else:
 				raise Exception('Вы не можете подняться выше')
@@ -222,7 +223,8 @@ class Dungeon():
 		self.started_check()
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now < 999:
-				self.user.changable_values.dungeon_lvl_now +=1
+				self.user.changable_values.dungeon_lvl_now += 1
+				self.room.status_room = self.find_status_room(self.message)
 				self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
 				self.user.save()
 			else:

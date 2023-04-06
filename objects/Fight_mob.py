@@ -184,7 +184,7 @@ class Fight_mob():
 				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface_with_key(
-					f"{user.user.name} выиграл {mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
+					f"{user.user.name} выйграл {mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
 
 		if user.changable_values.health_now <= 0 and self.fight_mob.hp > 0:
 			user.changable_values.health_now = 0
