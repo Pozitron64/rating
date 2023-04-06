@@ -134,9 +134,9 @@ class Fight():
 					utils.send_some_msg(vk_session, user1.user.vk_id,
 										interface.defoult_interface_with_key("Твой крысюк просрочил время и проиграл бой"))
 					utils.send_some_msg(vk_session, user2.user.vk_id,
-										interface.defoult_interface_with_key(f"{user1.user.name} просрочил время, ты выйграл бой"))
+										interface.defoult_interface_with_key(f"{user1.user.name} просрочил время, ты выиграл бой"))
 					utils.send_some_msg(vk_session, user1.user.vk_id, interface.defoult_interface_with_key(
-						f"{user2.user.name} выйграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
+						f"{user2.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 				elif who2:
 					user1 = User(self.fight.vk_id1)
 					user2 = User(self.fight.vk_id2)
@@ -151,9 +151,9 @@ class Fight():
 					utils.send_some_msg(vk_session, user2.user.vk_id,
 										interface.defoult_interface_with_key("Твой крысюк просрочил время и проиграл бой"))
 					utils.send_some_msg(vk_session, user1.user.vk_id,
-										interface.defoult_interface_with_key(f"{user2.user.name} просрочил время, ты выйграл бой"))
+										interface.defoult_interface_with_key(f"{user2.user.name} просрочил время, ты выиграл бой"))
 					utils.send_some_msg(vk_session, user2.user.vk_id, interface.defoult_interface_with_key(
-						f"{user1.user.name} выйграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
+						f"{user1.user.name} выиграл {int(config.price_fight * 1.7)} 🧀 хавчика"))
 				else:
 					utils.send_some_msg(vk_session, user.user.vk_id,
 										interface.defoult_interface("Не бугурти, у соперника ещё есть время"))
@@ -398,7 +398,7 @@ class Fight():
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.defoult_interface_with_key(
-					f"{user1.user.name} выйграл {config.price_fight} 🧀 хавчика"))
+					f"{user1.user.name} выиграл {config.price_fight} 🧀 хавчика"))
 
 			if user1.changable_values.health_now <= 0 and user2.changable_values.health_now > 0:
 				user1.changable_values.health_now = 0
@@ -414,7 +414,7 @@ class Fight():
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.defoult_interface_with_key(
-					f"{user2.user.name} выйграл {config.price_fight} 🧀 хавчика"))
+					f"{user2.user.name} выиграл {config.price_fight} 🧀 хавчика"))
 
 		if self.fight.status_fight == "friendly":
 			damage1 = self.fight.damage_friendly1
