@@ -46,7 +46,7 @@ class Fight():
 					except Exception as e:
 						if e.code == 901:
 							user.user.status = "wait"
-							user.user.money += config.price_fight
+							user.give_money(config.price_fight)
 							user.save()
 							self.delete_model()
 							utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты не можешь сражаться пока не напишешь боту - https://vk.com/theratbot"), chat_id)
@@ -107,8 +107,8 @@ class Fight():
 					user2 = User(self.fight.vk_id2)
 					user1.user.status = "wait"
 					user2.user.status = "wait"
-					user1.user.money += config.price_fight
-					user2.user.money += config.price_fight
+					user1.give_money(config.price_fight)
+					user2.give_money( config.price_fight)
 					user1.user.number_lose += 1
 					user2.user.number_lose += 1
 					user1.save()
@@ -125,7 +125,7 @@ class Fight():
 					user2 = User(self.fight.vk_id2)
 					user1.user.status = "wait"
 					user2.user.status = "wait"
-					user2.user.money += config.price_fight * 1.7
+					user2.give_money(config.price_fight * 1.7)
 					user1.user.number_lose += 1
 					user2.user.number_win += 1
 					user1.save()
@@ -142,7 +142,7 @@ class Fight():
 					user2 = User(self.fight.vk_id2)
 					user1.user.status = "wait"
 					user2.user.status = "wait"
-					user1.user.money += config.price_fight * 1.7
+					user1.give_money(config.price_fight * 1.7)
 					user1.user.number_win += 1
 					user2.user.number_lose += 1
 					user1.save()
@@ -373,8 +373,8 @@ class Fight():
 				user2.changable_values.health_now = 0
 				user1.user.status = "wait"
 				user2.user.status = "wait"
-				user1.user.money += config.price_fight
-				user2.user.money += config.price_fight
+				user1.give_money( config.price_fight)
+				user2.give_money( config.price_fight)
 				user1.save()
 				user2.save()
 				self.delete_model()
@@ -390,7 +390,7 @@ class Fight():
 				user2.user.number_lose += 1
 				user1.user.status = "wait"
 				user2.user.status = "wait"
-				user1.user.money += config.price_fight
+				user1.give_money( config.price_fight * 1.7)
 				user1.save()
 				user2.save()
 				self.delete_model()
@@ -398,7 +398,7 @@ class Fight():
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.defoult_interface_with_key(
-					f"{user1.user.name} выиграл {config.price_fight} 🧀 хавчика"))
+					f"{user1.user.name} выиграл {math.ceil(config.price_fight*1.7 *1.25) if user1.user.premium in ('prime','admin') else config.price_fight*1.7} 🧀 хавчика"))
 
 			if user1.changable_values.health_now <= 0 and user2.changable_values.health_now > 0:
 				user1.changable_values.health_now = 0
@@ -406,7 +406,7 @@ class Fight():
 				user1.user.number_lose += 1
 				user2.user.status = "wait"
 				user1.user.status = "wait"
-				user2.user.money += config.price_fight
+				user2.give_money(config.price_fight *1.7)
 				user2.save()
 				user1.save()
 				self.delete_model()
@@ -414,7 +414,7 @@ class Fight():
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user1.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user2.user.vk_id, interface.defoult_interface_with_key(
-					f"{user2.user.name} выиграл {config.price_fight} 🧀 хавчика"))
+					f"{user2.user.name} выиграл {math.ceil(config.price_fight*1.7 *1.25) if user2.user.premium in ('prime','admin') else config.price_fight*1.7} 🧀 хавчика"))
 
 		if self.fight.status_fight == "friendly":
 			damage1 = self.fight.damage_friendly1

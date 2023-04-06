@@ -251,9 +251,9 @@ def dungeon_shop(user,dungeon,shop, chat_id,):
 		return out
 
 
-def dungeon_end_fight(mob,result):
+def dungeon_end_fight(user,mob,result):
 		if result == 'win':
-			msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {mob["loot_money"]} \n 🧀 Опыт: {mob["xp"]}'
+			msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {math.ceil(mob["loot_money"]*1.25) if user.user.premium in("prime","admin") else mob["loot_money"]} \n 🧀 Опыт:  {math.ceil(mob["xp"]*1.25) if user.user.premium in("prime","admin") else mob["xp"]}'
 		if result == 'loss':
 			msg = f'Вы погибли😢 \n'
 		if result == 'draw':

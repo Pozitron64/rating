@@ -80,7 +80,7 @@ class Dungeon():
 		self.started_check()
 		if self.user.changable_values.health_now > 0:
 			mob = randint(1,10)
-			if self.room.status_room == "mob" and mob in (1,10):
+			if self.room.status_room == "mob" and mob in (1,10) and self.room.checked == 0:
 				return self.search()
 
 			self.room.checked = 0
@@ -144,12 +144,13 @@ class Dungeon():
 			item = random.choice(items)
 			count = 1
 
-			self.Dungeon_model.money+=money
+			self.Dungeon_model = self.user.give_dungeon_money(money)
 			if item == 'аптечка':
 				self.Dungeon_model.count_kit+=1
 			if item == 'энергетик':
 				self.Dungeon_model.count_energetik+=1
 
+			money = self.Dungeon_model.money
 			self.Dungeon_model.save()
 
 			return ['treasure',money,item,count]
@@ -214,6 +215,7 @@ class Dungeon():
 				self.room .id_message_now = random.choice(list(messages.keys()))
 				self.room.id_message_left = random.choice(list(messages.keys()))
 				self.room.id_message_right =random.choice(list(messages.keys()))
+				elf.room.status_room = self.find_status_room(self.message)
 				self.room.checked = 0
 				self.room.save()
 				self.user.save()
@@ -232,6 +234,7 @@ class Dungeon():
 				self.room .id_message_now = random.choice(list(messages.keys()))
 				self.room.id_message_left = random.choice(list(messages.keys()))
 				self.room.id_message_right =random.choice(list(messages.keys()))
+				elf.room.status_room = self.find_status_room(self.message)
 				self.room.checked = 0
 				self.room.save()
 				self.user.save()
@@ -303,10 +306,10 @@ class Dungeon():
 			self.Dungeon_model.delete_instance()
 			self.room.delete_instance()
 
-		if self.room.status_room =='stairs':
+		elif self.room.status_room =='stairs' or self.user.user.premium in ('prime','admin'):
 			money =self.Dungeon_model.money
 			# money += self.Dungeon_model.count_kit * 150
-			# money += self.Dungeon_model.count_energetik *150
+			# money += self.Dungeon_model.count_energetik * 150
 
 			self.user.inventory.kit+= self.Dungeon_model.count_kit
 			self.user.inventory.energetics += self.Dungeon_model.count_energetik

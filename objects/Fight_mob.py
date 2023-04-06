@@ -152,7 +152,7 @@ class Fight_mob():
 				user.save()
 				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
-				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"draw"))
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(user,mobs[self.fight_mob.name],"draw"))
 			except :
 				user.changable_values.health_now = 0
 				user.user.status = "wait"
@@ -167,24 +167,24 @@ class Fight_mob():
 				user.rat_in_dungeon()
 				user.user.status = "wait"
 				dungeon = Dungeon(user, vk_session)
-				dungeon.Dungeon_model.money += mobs[self.fight_mob.name]['loot_money']
-				user.user.xp += mobs[self.fight_mob.name]['xp']
+				user.give_dungeon_money(mobs[self.fight_mob.name]['loot_money'])
+				user.give_xp(mobs[self.fight_mob.name]['xp'])
 				user.lvl_check()
 				dungeon.save()
 				user.save()
 				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
-				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"win"))
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(user,mobs[self.fight_mob.name],"win"))
 			except :
 				user.user.status = "wait"
-				user.user.money += mobs[self.fight_mob.name]['loot_money']
-				user.user.xp += mobs[self.fight_mob.name]['xp']
+				user.give_money(mobs[self.fight_mob.name]['loot_money'])
+				user.give_xp(mobs[self.fight_mob.name]['xp'])
 				user.lvl_check()
 				user.save()
 				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface_with_key(
-					f"{user.user.name} выиграл {mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
+					f"{user.user.name} выиграл {math.ceil(mobs[self.fight_mob.name]['loot_money']*1.25) if self.user.user.premium in('prime', 'admin') else mobs[self.fight_mob.name]['loot_money']} 🧀 хавчика"))
 
 		if user.changable_values.health_now <= 0 and self.fight_mob.hp > 0:
 			user.changable_values.health_now = 0
@@ -194,7 +194,7 @@ class Fight_mob():
 			try:
 				user.rat_in_dungeon()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
-				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(mobs[self.fight_mob.name],"loss"))
+				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(user,mobs[self.fight_mob.name],"loss"))
 			except :
 				message += f"\n{mobs[self.fight_mob.name]['name']} победил!!!"
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.end_fight(message))

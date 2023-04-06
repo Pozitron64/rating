@@ -58,20 +58,20 @@ class Work():
 			raise Exception('попытка вернуть крысу с работы, когда она не на работе')
 		self.time_check()
 		if self.work.status_work in ('work1'):
-			self.user.user.money += self.work1_payment
-			self.user.user.xp += self.work1_xp
+			money = self.user.give_money(self.work1_payment)
+			self.user.give_xp(self.work1_xp) 
 			self.user.save()	
-			return self.work1_payment
+			return money
 		if self.work.status_work in ('work2'):
-			self.user.user.money += self.work2_payment
-			self.user.user.xp += self.work2_xp
+			money =self.user.give_money(self.work2_payment)
+			self.user.give_xp(self.work2_xp) 
 			self.user.save()	
-			return self.work2_payment
+			return money
 		if self.work.status_work in ('work3'):
-			self.user.user.xp += self.work3_xp
-			self.user.user.money += self.work3_payment
+			self.user.give_xp(self.work3_xp) 
+			money = self.user.give_money(self.work3_payment)
 			self.user.save()	
-			return self.work3_payment		
+			return money	
 
 
 	def time_check(self):
