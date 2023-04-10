@@ -289,15 +289,15 @@ def dungeon_mob(user, dungeon, chat_id):
 
 
 def dungeon_exit(user, dungeon, money, chat_id):
-        if user.changable_values.health_now > 0:
-            msg = 'О, наш маленький боец! Ты великолепно справился с заданием и вернулся с богатой добычей! Пусть этот успех будет только началом твоих великих подвигов!\n'
-            msg+= f'Добыча: \n +{money}🧀'
-        if user.changable_values.health_now <= 0:
-            msg = 'Слава богу, ты вернулся! Жаль, что добыча не полная, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
-            msg+= f'Добыча: \n +{money}🧀'
-        key = keyboard.user_main_menu() if (
-                        chat_id == None) else keyboard.chat_dungeon_mob()
-        photo = None
+		if user.changable_values.health_now > 0:
+			msg = 'О, наш маленький боец! Ты великолепно справился с заданием и вернулся с богатой добычей! Пусть этот успех будет только началом твоих великих подвигов!\n'
+			msg+= f'Добыча: \n +{money}🧀'
+		if user.changable_values.health_now <= 0:
+			msg = 'Слава богу, ты вернулся! Жаль, что добыча не полная, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
+			msg+= f'Добыча: \n +{money}🧀'
+		key = keyboard.user_main_menu() if (
+						chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
 
         out = {
                         'msg': msg,

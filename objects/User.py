@@ -343,7 +343,7 @@ class User():
 	def take_dungeon_money(self, money):
 			dungeon = self.rat_in_dungeon()
 			if dungeon.money >= money:
-					dungeon.money = dungeon.money + money
+					dungeon.money = dungeon.money - money
 					dungeon.save()
 					return dungeon
 			else:
