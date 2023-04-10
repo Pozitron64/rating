@@ -329,12 +329,12 @@ class User():
 		multiply = 1.25
 		if self.user.premium in ("prime","admin"):
 			xp = ceil(xp*multiply)
-			self.user.money = self.user.xp + xp
+			self.user.xp = self.user.xp + xp
 			self.save() 
 			self.lvl_check()
 			return xp
 		else:
-			self.user.money = self.user.xp +xp
+			self.user.xp = self.user.xp +xp
 			self.save()
 			self.lvl_check()
 			return xp

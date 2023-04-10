@@ -215,7 +215,7 @@ class Dungeon():
 				self.room .id_message_now = random.choice(list(messages.keys()))
 				self.room.id_message_left = random.choice(list(messages.keys()))
 				self.room.id_message_right =random.choice(list(messages.keys()))
-				elf.room.status_room = self.find_status_room(self.message)
+				self.room.status_room = self.find_status_room(self.message)
 				self.room.checked = 0
 				self.room.save()
 				self.user.save()
@@ -235,7 +235,7 @@ class Dungeon():
 				self.room .id_message_now = random.choice(list(messages.keys()))
 				self.room.id_message_left = random.choice(list(messages.keys()))
 				self.room.id_message_right =random.choice(list(messages.keys()))
-				elf.room.status_room = self.find_status_room(self.message)
+				self.room.status_room = self.find_status_room(self.message)
 				self.room.checked = 0
 				self.room.save()
 				self.user.save()

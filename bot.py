@@ -1,18 +1,13 @@
 import datetime
-import sys
 import traceback
 
 from vk_api import VkApi
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 
 import handler
-import utils
 import config
 
 from objects.User import User
-import interface
-
-import asyncio
 
 class Vk_bot:
 
@@ -43,8 +38,8 @@ class Vk_bot:
 							my_fail.close()
 						if "[club217584897|@public217584897] " in msg:
 							msg = msg[33:]
-						# if "[club216937413|@theratbot] " in msg:
-						#  	msg = msg[27:]
+				# 		if "[club216937413|@theratbot] " in msg:
+				# 		 	msg = msg[27:]
 						user = User(event.message.get("from_id"))
 						await handler.registration(self.vk_session,user,msg,event.chat_id)
 						await handler.my_rat(self.vk_session,user,msg,event.chat_id)
@@ -60,7 +55,7 @@ class Vk_bot:
 						await handler.inventory(self.vk_session,user,msg,event.chat_id)
 						await handler.go_fight_with_random(self.vk_session,user,msg,event.chat_id)
 						await handler.go_fight_with_friend(self.vk_session,user,msg,event.chat_id)
-						await handler.go_fight_with_mob(self.vk_session, user, msg, event.chat_id)
+				# 		await handler.go_fight_with_mob(self.vk_session, user, msg, event.chat_id)
 						await handler.roulette(self.vk_session,user,msg,event.chat_id)
 						await handler.onehand(self.vk_session,user,msg,event.chat_id)
 						await handler.use(self.vk_session,user,msg,event.chat_id)
@@ -85,7 +80,7 @@ class Vk_bot:
 						await handler.dungeon_bag(self.vk_session,user,msg,event.chat_id)
 						await handler.barber(self.vk_session,user,msg,event.chat_id)
 						await handler.hair_cut(self.vk_session, user, msg, event.chat_id)
-						await handler.pve(self.vk_session, user, msg, event.chat_id)
+				# 		await handler.pve(self.vk_session, user, msg, event.chat_id)
 						# handler.marta(self.vk_session, user, msg, event.chat_id)
 
 			except Exception as e:

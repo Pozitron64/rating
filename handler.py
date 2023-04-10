@@ -454,22 +454,22 @@ async def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
-async def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
-	msg = event_message.lower().split(" ")
-	if len(msg) >= 3:
-		if msg[0] + msg[1] == 'сразитьсяс':
-			try:
-				if msg[2] == 'тараканом':
-					fight = Fight_mob(user)
-					fight.start(user, vk_session, "tarakan")
-				if msg[2] == 'крысой':
-					fight = Fight_mob(user)
-					fight.start(user, vk_session, "rat")
-				if msg[2] == 'зомби':
-					fight = Fight_mob(user)
-					fight.start(user, vk_session, "zombi")
-			except Exception as exception:
-				utils.exceptions(vk_session, user, chat_id, exception)
+# async def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
+# 	msg = event_message.lower().split(" ")
+# 	if len(msg) >= 3:
+# 		if msg[0] + msg[1] == 'сразитьсяс':
+# 			try:
+# 				if msg[2] == 'тараканом':
+# 					fight = Fight_mob(user)
+# 					fight.start(user, vk_session, "tarakan")
+# 				if msg[2] == 'крысой':
+# 					fight = Fight_mob(user)
+# 					fight.start(user, vk_session, "rat")
+# 				if msg[2] == 'зомби':
+# 					fight = Fight_mob(user)
+# 					fight.start(user, vk_session, "zombi")
+# 			except Exception as exception:
+# 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
 async def top(vk_session, char, event_message, chat_id=None):
@@ -568,14 +568,12 @@ async def kick_fight(vk_session, user, event_message, chat_id=None):
 		try:
 			if event_message == 'голова':
 				event_message = 'голову'
-			if user.user.status == "fight" or user.user.status == "fight_mob":
-				duel = Fight(user)
-				fight = Fight_mob(user)
-				if duel.fight is not None:
-					duel.kick_fight(user, vk_session, event_message.lower())
-				elif fight.fight_mob is not None:
-					fight.kick_fight(user, vk_session, event_message.lower())
-
+			duel = Fight(user)
+			fight = Fight_mob(user)
+			if duel.fight is not None:
+				duel.kick_fight(user, vk_session, event_message.lower())
+			elif fight.fight_mob is not None:
+				fight.kick_fight(user, vk_session, event_message.lower())
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 

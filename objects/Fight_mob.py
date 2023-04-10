@@ -167,7 +167,7 @@ class Fight_mob():
 				user.rat_in_dungeon()
 				user.user.status = "wait"
 				dungeon = Dungeon(user, vk_session)
-				user.give_dungeon_money(mobs[self.fight_mob.name]['loot_money'])
+				dungeon.Dungeon_model = user.give_dungeon_money(mobs[self.fight_mob.name]['loot_money'])
 				user.give_xp(mobs[self.fight_mob.name]['xp'])
 				user.lvl_check()
 				dungeon.save()
@@ -177,7 +177,7 @@ class Fight_mob():
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(user,mobs[self.fight_mob.name],"win"))
 			except :
 				user.user.status = "wait"
-				user.give_money(mobs[self.fight_mob.name]['loot_money'])
+				dungeon.Dungeon_model = user.give_money(mobs[self.fight_mob.name]['loot_money'])
 				user.give_xp(mobs[self.fight_mob.name]['xp'])
 				user.lvl_check()
 				user.save()
