@@ -52,6 +52,7 @@ class Fight():
 							utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты не можешь сражаться пока не напишешь боту - https://vk.com/theratbot"), chat_id)
 				else:
 					try:
+						user.take_money(config.price_fight)
 						user.changable_values.damage_now = math.ceil(
 							user.user.damage * user.changable_values.damage_multiplier)
 						user.save()
@@ -59,7 +60,6 @@ class Fight():
 											interface.start_fight(User(self.fight.vk_id1), user))
 						utils.send_some_msg(vk_session, self.fight.vk_id1,
 											interface.start_fight(User(self.fight.vk_id1), user))
-						user.take_money(config.price_fight)
 						self.fight.vk_id2 = user.user.vk_id
 						self.fight.agree2 = 1
 						self.fight.last_ection_time1 = datetime.now()
@@ -73,7 +73,6 @@ class Fight():
 								"Ты не можешь сражаться пока не напишешь боту - https://vk.com/theratbot"), chat_id)
 						else:
 							raise e
-
 			elif status_fight == "friendly":
 				self.status_check_friendly_start(user)
 				if user2.user.status == "wait" or user2.user.status == "work":

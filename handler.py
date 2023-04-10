@@ -454,22 +454,22 @@ async def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
-async def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
-	msg = event_message.lower().split(" ")
-	if len(msg) >= 3:
-		if msg[0] + msg[1] == 'сразитьсяс':
-			try:
-				if msg[2] == 'тараканом':
-					fight = Fight_mob(user)
-					fight.start(user, vk_session, "tarakan")
-				if msg[2] == 'крысой':
-					fight = Fight_mob(user)
-					fight.start(user, vk_session, "rat")
-				if msg[2] == 'зомби':
-					fight = Fight_mob(user)
-					fight.start(user, vk_session, "zombi")
-			except Exception as exception:
-				utils.exceptions(vk_session, user, chat_id, exception)
+# async def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
+# 	msg = event_message.lower().split(" ")
+# 	if len(msg) >= 3:
+# 		if msg[0] + msg[1] == 'сразитьсяс':
+# 			try:
+# 				if msg[2] == 'тараканом':
+# 					fight = Fight_mob(user)
+# 					fight.start(user, vk_session, "tarakan")
+# 				if msg[2] == 'крысой':
+# 					fight = Fight_mob(user)
+# 					fight.start(user, vk_session, "rat")
+# 				if msg[2] == 'зомби':
+# 					fight = Fight_mob(user)
+# 					fight.start(user, vk_session, "zombi")
+# 			except Exception as exception:
+# 				utils.exceptions(vk_session, user, chat_id, exception)
 
 
 async def top(vk_session, char, event_message, chat_id=None):
@@ -486,7 +486,7 @@ async def top(vk_session, char, event_message, chat_id=None):
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] in ("победы", "побед"):
 				otvet = f"Топ по победам:\n"
-				users = Character().select(Character.vk_id, Character.number_win, Character.name).where(Character.vk_id > 0, Character.number_win > 0).order_by(Character.number_win.desc()).limit(16)
+				users = Character().select(Character.vk_id, Character.number_win, Character.name).where(Character.vk_id > 0, Character.number_win > 0, Character.vk_id != 222429122, Character.vk_id != 229165187).order_by(Character.number_win.desc()).limit(16)
 				schet = 1
 				for user in users:
 					if user.vk_id > 0:
