@@ -3,7 +3,7 @@ from random import randint
 from datetime import datetime
 import random
 from math import ceil
-from config_mob import mobs
+from Config.config_mob import mobs
 from Config.Message import messages
 
 from model.Dungeon_model import Dungeon_model
@@ -140,7 +140,7 @@ class Dungeon():
 		if self.room.status_room == 'treasure':
 			items =['энергетик','аптечка']
 			items += [''] * 10
-			money = min(randint(8,20) * self.user.changable_values.dungeon_lvl_now,450)
+			money = min(randint(10,30) * self.user.changable_values.dungeon_lvl_now,450)
 			item = random.choice(items)
 			count = 1
 
@@ -150,7 +150,7 @@ class Dungeon():
 			if item == 'энергетик':
 				self.Dungeon_model.count_energetik+=1
 
-# 			money = self.Dungeon_model.money
+			# money = self.Dungeon_model.money
 			self.Dungeon_model.save()
 
 			return ['treasure',money,item,count]
@@ -305,7 +305,6 @@ class Dungeon():
 			self.user.save()
 			self.Dungeon_model.delete_instance()
 			self.room.delete_instance()
-			
 			money = ceil(money*0.2)
 
 		elif self.room.status_room =='stairs' or self.user.user.premium in ('prime','admin'):

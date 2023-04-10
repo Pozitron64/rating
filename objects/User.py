@@ -331,19 +331,19 @@ class User():
 			xp = ceil(xp*multiply)
 			self.user.xp = self.user.xp + xp
 			self.save() 
-			self.lvl_check()
+			# self.lvl_check()
 			return xp
 		else:
 			self.user.xp = self.user.xp +xp
 			self.save()
-			self.lvl_check()
+			# self.lvl_check()
 			return xp
 	
 
 	def take_dungeon_money(self, money):
 			dungeon = self.rat_in_dungeon()
 			if dungeon.money >= money:
-					dungeon.money = dungeon.money - money
+					dungeon.money = dungeon.money + money
 					dungeon.save()
 					return dungeon
 			else:

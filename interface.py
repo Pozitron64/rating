@@ -6,7 +6,7 @@ from model.Const_model import Const
 from objects.Work import Work
 import utils
 from vk_api.upload import VkUpload
-from config_mob import mobs
+from Config.config_mob import mobs
 
 def rat(user, chat_id, vk_session):
 	msg = interface_name(user) + interface_lvl(user) + interface_points(user) + interface_clan_user(

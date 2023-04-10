@@ -2,7 +2,7 @@ import random
 import interface
 import utils
 from model.Fight_mob_model import Fight_mob_model
-from config_mob import mobs
+from Config.config_mob import mobs
 from objects.User import User
 from objects.Dungeon import Dungeon
 import math

@@ -1,1 +1,0 @@
-SELECT * FROM `BJ_model` 520293403
