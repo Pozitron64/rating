@@ -13,8 +13,8 @@ class Vk_bot:
 
 
 	def __init__(self):
-		GROUP_ID = config.group_id
-		GROUP_TOKEN = config.vkToken
+		GROUP_ID = config.group_id_test
+		GROUP_TOKEN = config.vkToken_test
 		API_VERSION = config.api_version
 
 		self.vk_session = VkApi(token=GROUP_TOKEN, api_version=API_VERSION)
@@ -36,10 +36,10 @@ class Vk_bot:
 							print(traceback.format_exc())
 							my_fail.write(f"{datetime.datetime.now()} - {msg}\n")
 							my_fail.close()
-				# 		if "[club217584897|@public217584897] " in msg:
-				# 			msg = msg[33:]
-						if "[club216937413|@theratbot] " in msg:
-						 	msg = msg[27:]
+						if "[club217584897|@public217584897] " in msg:
+							msg = msg[33:]
+						# if "[club216937413|@theratbot] " in msg:
+						#  	msg = msg[27:]
 						user = User(event.message.get("from_id"))
 						await handler.registration(self.vk_session,user,msg,event.chat_id)
 						await handler.my_rat(self.vk_session,user,msg,event.chat_id)

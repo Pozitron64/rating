@@ -447,6 +447,9 @@ async def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 	if len(msg) == 2:
 		if msg[0].lower() == 'бой':
 			try:
+				if user.user.name == msg[1]:
+					utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Нельзя драться с самим собой)"), chat_id)
+					return
 				duel = Fight(user)
 				user2 = user.get_character_by_name(msg[1])
 				duel.start(user, "friendly", vk_session, user2, chat_id)

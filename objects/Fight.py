@@ -41,15 +41,17 @@ class Fight():
 							status_fight=status_fight,
 							agree1=1,
 							agree2=0,
+
+						)
+					else:
+						Fight_model().create(
+							vk_id1=user.user.vk_id,
+							number_round=1,
+							status_fight=status_fight,
+							agree1=1,
+							agree2=0,
 							chat_id=chat_id
 						)
-					Fight_model().create(
-						vk_id1=user.user.vk_id,
-						number_round=1,
-						status_fight=status_fight,
-						agree1=1,
-						agree2=0
-					)
 					self.fight = self.get_fight_for_random_id()
 					try:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_fight(user))
@@ -453,7 +455,8 @@ class Fight():
 				user1.save()
 				user2.save()
 				message += f"\nМежду {user1.user.name} и {user2.user.name} случилась ничья"
-				utils.edit_some_msg(vk_session, self.fight.chat_id,
+				if self.fight.chat_id is not None:
+					utils.edit_some_msg(vk_session, self.fight.chat_id,
 									message,
 									self.fight.message_id, True)
 				self.delete_model()
@@ -474,7 +477,8 @@ class Fight():
 				user1.save()
 				user2.save()
 				message += f"\n{user1.user.name} победил!!!"
-				utils.edit_some_msg(vk_session, self.fight.chat_id,
+				if self.fight.chat_id is not None:
+					utils.edit_some_msg(vk_session, self.fight.chat_id,
 									message,
 									self.fight.message_id, True)
 				self.delete_model()
@@ -493,7 +497,8 @@ class Fight():
 				user2.save()
 				user1.save()
 				message += f"\n{user2.user.name} победил!!!"
-				utils.edit_some_msg(vk_session, self.fight.chat_id,
+				if self.fight.chat_id is not None:
+					utils.edit_some_msg(vk_session, self.fight.chat_id,
 									message,
 									self.fight.message_id, True)
 				self.delete_model()
@@ -556,11 +561,11 @@ class Fight():
 				self.fight.energy_friendly1 = 0
 			if self.fight.energy_friendly2 < 0:
 				self.fight.energy_friendly2 = 0
-			message += f'Характеристики {user1.user.name}\n' \
+			message += f'\nХарактеристики {user1.user.name}\n' \
 					   f'&#128298; Урон: {self.fight.damage_friendly1} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
 					   f'&#10084; Здоровье: {self.fight.health_friendly1} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
 					   f'&#9889; Энергия: {self.fight.energy_friendly1} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
-					   f'Характеристики {user2.user.name}\n' \
+					   f'\nХарактеристики {user2.user.name}\n' \
 					   f'&#128298; Урон: {self.fight.damage_friendly2} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
 					   f'&#10084; Здоровье: {self.fight.health_friendly2} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
 					   f'&#9889; Энергия: {self.fight.energy_friendly2} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
@@ -609,7 +614,7 @@ class Fight():
 				user1.save()
 				user2.save()
 
-				message += f"\n{user1.user.name} победил!!!"
+				message += f"\n{user2.user.name} победил!!!"
 				if self.fight.chat_id is not None:
 					utils.edit_some_msg(vk_session, self.fight.chat_id,
 										message,
