@@ -303,7 +303,18 @@ class User():
 
 
 	def take_money(self,money):
+		if self.user.money >= money:
+			self.user.money = self.user.money - money
+			self.save()
+			return money
+		else:
+			raise Exception('у крысы недостаточно денег')
 
+
+	def buy(self,money):
+		response = requests.post(f'https://api.vk.com/method/groups.isMember?access_token={config.vkToken}&group_id={config.group_id}&user_id={user.user.vk_id}&v=5.131&extended=0')
+		if response.text == '{"response":1}':
+			money *= 0.9
 		if self.user.money >= money:
 			self.user.money = self.user.money - money
 			self.save()

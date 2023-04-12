@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="5254aaa9-4e15-4c24-8d87-a4b5276731fe" name="Changes" comment="Синхронизирование">
+    <list default="true" id="5254aaa9-4e15-4c24-8d87-a4b5276731fe" name="Changes" comment="save_result">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Log/2023-04-10.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Log/2023-04-10.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bot.py" beforeDir="false" afterPath="$PROJECT_DIR$/bot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/handler.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/interface.py" beforeDir="false" afterPath="$PROJECT_DIR$/interface.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/BaseModel.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/BaseModel.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/objects/Fight.py" beforeDir="false" afterPath="$PROJECT_DIR$/objects/Fight.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/res.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/res.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/objects/User.py" beforeDir="false" afterPath="$PROJECT_DIR$/objects/User.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,7 +84,14 @@
       <option name="project" value="LOCAL" />
       <updated>1681099253879</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="save_result">
+      <created>1681204970061</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1681204970061</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -114,7 +119,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Синхронизирование" />
-    <option name="LAST_COMMIT_MESSAGE" value="Синхронизирование" />
+    <MESSAGE value="save_result" />
+    <option name="LAST_COMMIT_MESSAGE" value="save_result" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -141,7 +147,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/handler.py</url>
-          <line>546</line>
+          <line>554</line>
           <option name="timeStamp" value="18" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
@@ -155,14 +161,14 @@
           <option name="timeStamp" value="20" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/handler.py</url>
-          <line>437</line>
-          <option name="timeStamp" value="22" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/objects/Fight.py</url>
           <line>36</line>
           <option name="timeStamp" value="23" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/handler.py</url>
+          <line>463</line>
+          <option name="timeStamp" value="27" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

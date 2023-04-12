@@ -13,8 +13,8 @@ class Vk_bot:
 
 
 	def __init__(self):
-		GROUP_ID = config.group_id_test
-		GROUP_TOKEN = config.vkToken_test
+		GROUP_ID = config.group_id
+		GROUP_TOKEN = config.vkToken
 		API_VERSION = config.api_version
 
 		self.vk_session = VkApi(token=GROUP_TOKEN, api_version=API_VERSION)
@@ -80,6 +80,7 @@ class Vk_bot:
 						await handler.dungeon_bag(self.vk_session,user,msg,event.chat_id)
 						await handler.barber(self.vk_session,user,msg,event.chat_id)
 						await handler.hair_cut(self.vk_session, user, msg, event.chat_id)
+						await handler.isGroup(self.vk_session, user, msg, event.chat_id)
 				# 		await handler.pve(self.vk_session, user, msg, event.chat_id)
 						# handler.marta(self.vk_session, user, msg, event.chat_id)
 

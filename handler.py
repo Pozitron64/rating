@@ -14,6 +14,7 @@ from objects.Check_rose import Check_rose
 from objects.Fight_mob import Fight_mob
 from objects.Shop import Shop
 import asyncio
+import requests
 
 
 async def my_rat(vk_session, user, event_message, chat_id=None):
@@ -455,6 +456,13 @@ async def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 				duel.start(user, "friendly", vk_session, user2, chat_id)
 			except Exception as exception:
 				utils.exceptions(vk_session, user, chat_id, exception)
+
+
+async def isGroup(vk_session, user, event_message, chat_id=None):
+	response = requests.post(f'https://api.vk.com/method/groups.isMember?access_token={config.vkToken}&group_id={config.group_id}&user_id={user.user.vk_id}&v=5.131&extended=0')
+	otvet = response.text
+	prom = otvet.response
+	utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface({prom}), chat_id)
 
 
 # async def go_fight_with_mob(vk_session, user, event_message, chat_id=None):
