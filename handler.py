@@ -447,6 +447,9 @@ async def go_fight_with_friend(vk_session, user, event_message, chat_id=None):
 	if len(msg) == 2:
 		if msg[0].lower() == 'бой':
 			try:
+				if user.user.name == msg[1]:
+					utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Нельзя драться с самим собой)"), chat_id)
+					return
 				duel = Fight(user)
 				user2 = user.get_character_by_name(msg[1])
 				duel.start(user, "friendly", vk_session, user2, chat_id)
@@ -489,9 +492,8 @@ async def top(vk_session, char, event_message, chat_id=None):
 				users = Character().select(Character.vk_id, Character.number_win, Character.name).where(Character.vk_id > 0, Character.number_win > 0).order_by(Character.number_win.desc()).limit(16)
 				schet = 1
 				for user in users:
-					if user.vk_id > 0:
-						otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"
-						schet += 1
+					otvet += f"{schet}. [id{user.vk_id}|{user.name}], {user.number_win} &#9996;\n"
+					schet += 1
 				utils.send_some_msg(vk_session, char.user.vk_id, interface.defoult_interface(otvet), chat_id)
 			elif msg[1] == ("уровень"):
 				otvet = f"Топ по уровню:\n"
@@ -569,14 +571,12 @@ async def kick_fight(vk_session, user, event_message, chat_id=None):
 		try:
 			if event_message == 'голова':
 				event_message = 'голову'
-			if user.user.status == "fight" or user.user.status == "fight_mob":
-				duel = Fight(user)
-				fight = Fight_mob(user)
-				if duel.fight is not None:
-					duel.kick_fight(user, vk_session, event_message.lower())
-				elif fight.fight_mob is not None:
-					fight.kick_fight(user, vk_session, event_message.lower())
-
+			duel = Fight(user)
+			fight = Fight_mob(user)
+			if duel.fight is not None:
+				duel.kick_fight(user, vk_session, event_message.lower())
+			elif fight.fight_mob is not None:
+				fight.kick_fight(user, vk_session, event_message.lower())
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 

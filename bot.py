@@ -1,18 +1,13 @@
 import datetime
-import sys
 import traceback
 
 from vk_api import VkApi
 from vk_api.bot_longpoll import VkBotLongPoll, VkBotEventType
 
 import handler
-import utils
 import config
 
 from objects.User import User
-import interface
-
-import asyncio
 
 class Vk_bot:
 

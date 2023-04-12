@@ -24,6 +24,25 @@ def send_some_msg(vk_session, user_id, inter, chat_id=None):
 	return vk_session.method("messages.send", post)
 
 
+def edit_some_msg(vk_session, id, some_text, message_id, is_chat, keyboard=None):
+	if (is_chat):
+		post = {"peer_id": id + 2000000000}
+	else:
+		post = {"peer_id": id}
+
+	if some_text:
+		post["message"] = some_text
+	else:
+		post["message"] = ""
+
+	if keyboard:
+		post["keyboard"] = keyboard
+
+	post["conversation_message_id"] = message_id
+
+	return vk_session.method("messages.edit", post)
+
+
 def doing_foto(user):
 	fon = Image.open(f"foto/фон/1.png")
 	body = Image.open(f"foto/корпус/{user.appearance.body}.png")
