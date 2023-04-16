@@ -1,15 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="5254aaa9-4e15-4c24-8d87-a4b5276731fe" name="Changes" comment="Синхронизирование">
+    <list default="true" id="5254aaa9-4e15-4c24-8d87-a4b5276731fe" name="Changes" comment="save_result">
+      <change afterPath="$PROJECT_DIR$/foto/Глаза/без глаза.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Глаза/обычные глаза.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Глаза/хитрые глаза.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Рот/длинные зубы.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Рот/короткие зубы.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Рот/обычный рот.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Тело/коричневый.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Тело/серый.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Тело/черный.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Усы/длинные усы.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Усы/короткие усы.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Усы/средние усы.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Уши/обычные уши.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Уши/порезанные уши.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Уши/с кольцом.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Фон/1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Хвост/длинный хвост.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Хвост/обычный хвост.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/foto/Хвост/с бантиком.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Log/2023-04-10.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Log/2023-04-10.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bot.py" beforeDir="false" afterPath="$PROJECT_DIR$/bot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/config_foto.py" beforeDir="false" afterPath="$PROJECT_DIR$/foto/config_foto.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/глаза/без глаза.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/глаза/красные глаза.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/глаза/обычные глаза.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/глаза/шрам над глазом.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/корпус/белый.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/корпус/розовый.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/корпус/серый.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/корпус/темно-серый.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/медали/первопроходец.png" beforeDir="false" afterPath="$PROJECT_DIR$/foto/Медали/первопроходец.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/мордочка/обычная мордочка.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/мордочка/порезанная мордочка.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/мордочка/укороченная мордочка.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/мордочка/улыбка.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/ноги/без пальцев.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/ноги/накрашенные ногти.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/ноги/обычные ноги.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/ноги/татуировки.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/оружие/иголка.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/оружие/меч.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/оружие/моргенштерн.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/оружие/роза.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/оружие/топор.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/усы/длинные усы.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/усы/обычные усы.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/усы/усы бородой.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/усы/усы узлом.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/уши/обычные уши.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/уши/подкрашенные уши.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/уши/с кольцом.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/уши/с раной на ухе.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/фон/1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/хвост/длинный хвост.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/хвост/обычный хвост.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/хвост/оторванный хвост.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/foto/хвост/хвост с бантиком.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/handler.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/interface.py" beforeDir="false" afterPath="$PROJECT_DIR$/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/keyboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/keyboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/BaseModel.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/BaseModel.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/objects/Fight.py" beforeDir="false" afterPath="$PROJECT_DIR$/objects/Fight.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/objects/Fight_mob.py" beforeDir="false" afterPath="$PROJECT_DIR$/objects/Fight_mob.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/res.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/res.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script_for_foto.py" beforeDir="false" afterPath="$PROJECT_DIR$/script_for_foto.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,10 +97,17 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../версии rats/Rats 1.0.0" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/foto/Фон" />
     <property name="settings.editor.selected.configurable" value="project.propVCSSupport.Mappings" />
   </component>
-  <component name="RunManager">
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Vladimir\Desktop\текст игра\Рефакторинг\Rat_bot\foto\Фон" />
+      <recent name="C:\Users\Vladimir\Desktop\текст игра\Рефакторинг\Rat_bot\foto" />
+      <recent name="C:\Users\Vladimir\Desktop\текст игра\Рефакторинг\Rat_bot\foto\хвост" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.main">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -64,8 +129,34 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="script_for_foto" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="C:\Users\Vladimir\AppData\Local\Programs\Python\Python310\python.exe" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/script_for_foto.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Python.main" />
+      <item itemvalue="Python.script_for_foto" />
+    </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.script_for_foto" />
         <item itemvalue="Python.main" />
       </list>
     </recent_temporary>
@@ -86,7 +177,14 @@
       <option name="project" value="LOCAL" />
       <updated>1681099253879</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="save_result">
+      <created>1681204970061</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1681204970061</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -114,7 +212,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Синхронизирование" />
-    <option name="LAST_COMMIT_MESSAGE" value="Синхронизирование" />
+    <MESSAGE value="save_result" />
+    <option name="LAST_COMMIT_MESSAGE" value="save_result" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -131,38 +230,48 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/objects/Fight.py</url>
-          <line>364</line>
+          <line>361</line>
           <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/objects/Fight.py</url>
-          <line>572</line>
+          <line>569</line>
           <option name="timeStamp" value="13" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/handler.py</url>
-          <line>546</line>
+          <line>545</line>
           <option name="timeStamp" value="18" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/objects/Fight.py</url>
-          <line>296</line>
+          <line>293</line>
           <option name="timeStamp" value="19" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/objects/Fight.py</url>
-          <line>431</line>
+          <line>428</line>
           <option name="timeStamp" value="20" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/handler.py</url>
-          <line>437</line>
-          <option name="timeStamp" value="22" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/objects/Fight.py</url>
           <line>36</line>
           <option name="timeStamp" value="23" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/objects/Fight_mob.py</url>
+          <line>86</line>
+          <option name="timeStamp" value="29" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/handler.py</url>
+          <line>78</line>
+          <option name="timeStamp" value="33" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/utils.py</url>
+          <line>46</line>
+          <option name="timeStamp" value="34" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

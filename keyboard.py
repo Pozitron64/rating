@@ -108,18 +108,13 @@ def user_dungeon_mob():
 
 def barber_menu():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Подстричь усы", color=VkKeyboardColor.SECONDARY)
-	keyboard.add_button(label="Отрастить усы", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Длинные усы", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Завязать усы", color=VkKeyboardColor.SECONDARY)
-	keyboard.add_button(label="Подвязать усы бородой", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Короткие усы", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Накрасить ногти", color=VkKeyboardColor.SECONDARY)
-	keyboard.add_button(label="Татуировать пальцы", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Средние усы", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Оттереть все изменения", color=VkKeyboardColor.SECONDARY)
-	keyboard.add_line()
-	keyboard.add_button(label="Изменить внешность полностью", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Изменить внешность полностью", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_line()
 	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
 	return keyboard

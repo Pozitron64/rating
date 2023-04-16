@@ -60,6 +60,9 @@ class Fight_mob():
 			self.fight_mob.defend_player = msg
 			self.fight_mob.save()
 			self.check_round(vk_session)
+		else:
+			self.check_round(vk_session)
+
 
 
 	def check_round(self, vk_session):
