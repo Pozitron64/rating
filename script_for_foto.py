@@ -12,12 +12,9 @@ def main():
 			body=f"{choice(config_foto.list_body)}",
 			ears=f"{choice(config_foto.list_ears)}",
 			mouth=f"{choice(config_foto.list_mouth)}",
-			legs=f"{choice(config_foto.list_legs)}",
-			weapons=f"{choice(config_foto.list_weapons)}",
 			musket=f"{choice(config_foto.list_musket)}",
 			tale=f"{choice(config_foto.list_tale)}",
-			eyes=f"{choice(config_foto.list_eyes)}",
-			medal=f"None"
+			eyes=f"{choice(config_foto.list_eyes)}"
 		)
 
 main()

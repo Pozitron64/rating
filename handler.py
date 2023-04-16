@@ -76,31 +76,22 @@ async def barber(vk_session, user, event_message, chat_id=None):
 
 
 async def hair_cut(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ("подстричь усы","отрастить усы","завязать усы","подвязать усы бородой","накрасить ногти","татуировать пальцы","оттереть все изменения","изменить внешность полностью"):
+	if event_message.lower() in ("короткие усы","длинные усы","средние усы","изменить внешность полностью"):
 		try:
 			user.not_dungeon_check()
 			user.not_registration_check()
 			user.not_fight_check()
 			user.not_name_change_check()
-			if (event_message.lower() == "подстричь усы"):
-				user.appearance.musket = "обычные усы"
-			if (event_message.lower() == "отрастить усы"):
+			if (event_message.lower() == "короткие усы"):
+				user.appearance.musket = "короткие усы"
+			if (event_message.lower() == "длинные усы"):
 				user.appearance.musket = "длинные усы"
-			if (event_message.lower() == "завязать усы"):
-				user.appearance.musket = "усы узлом"
-			if (event_message.lower() == "подвязать усы бородой"):
-				user.appearance.musket = "усы бородой"
-			if (event_message.lower() == "накрасить ногти"):
-				user.appearance.legs = "накрашенные ногти"
-			if (event_message.lower() == "татуировать пальцы"):
-				user.appearance.legs = "татуировки"
-			if (event_message.lower() == "оттереть все изменения"):
-				user.appearance.legs = "обычные ноги"
+			if (event_message.lower() == "средние усы"):
+				user.appearance.musket = "средние усы"
 			if (event_message.lower() == "изменить внешность полностью"):
+				user.appearance.body = f"{choice(config_foto.list_body)}"
 				user.appearance.ears = f"{choice(config_foto.list_ears)}"
 				user.appearance.mouth = f"{choice(config_foto.list_mouth)}"
-				user.appearance.legs = f"{choice(config_foto.list_legs)}"
-				user.appearance.weapons = f"{choice(config_foto.list_weapons)}"
 				user.appearance.musket = f"{choice(config_foto.list_musket)}"
 				user.appearance.tale = f"{choice(config_foto.list_tale)}"
 				user.appearance.eyes = f"{choice(config_foto.list_eyes)}"

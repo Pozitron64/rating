@@ -256,14 +256,11 @@ class Fight():
 			if self.fight.agree2 == "0":
 				user1 = User(self.fight.vk_id1)
 				user1.user.status = "wait"
+				user1.user.money += config.price_fight
 				user1.save()
-				if self.fight.chat_id is not None:
-					utils.edit_some_msg(vk_session, self.fight.chat_id,
-										f"{user.user.name} отменил вызов",
-										self.fight.message_id, True)
-				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id,
 									interface.cancel_fight())
+				self.delete_model()
 				if self.fight.vk_id2 is not None:
 					utils.send_some_msg(vk_session, self.fight.vk_id2,
 										interface.desagree_fight(user))

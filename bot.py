@@ -80,7 +80,7 @@ class Vk_bot:
 						await handler.dungeon_bag(self.vk_session,user,msg,event.chat_id)
 						await handler.barber(self.vk_session,user,msg,event.chat_id)
 						await handler.hair_cut(self.vk_session, user, msg, event.chat_id)
-						await handler.isGroup(self.vk_session, user, msg, event.chat_id)
+						# await handler.isGroup(self.vk_session, user, msg, event.chat_id)
 				# 		await handler.pve(self.vk_session, user, msg, event.chat_id)
 						# handler.marta(self.vk_session, user, msg, event.chat_id)
 

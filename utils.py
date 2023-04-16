@@ -44,25 +44,23 @@ def edit_some_msg(vk_session, id, some_text, message_id, is_chat, keyboard=None)
 
 
 def doing_foto(user):
-	fon = Image.open(f"foto/фон/1.png")
-	body = Image.open(f"foto/корпус/{user.appearance.body}.png")
-	ears = Image.open(f"foto/уши/{user.appearance.ears}.png")
-	mouth = Image.open(f"foto/мордочка/{user.appearance.mouth}.png")
-	legs = Image.open(f"foto/ноги/{user.appearance.legs}.png")
-	weapons = Image.open(f"foto/оружие/{user.appearance.weapons}.png")
-	musket = Image.open(f"foto/усы/{user.appearance.musket}.png")
-	tale = Image.open(f"foto/хвост/{user.appearance.tale}.png")
-	eyes = Image.open(f"foto/глаза/{user.appearance.eyes}.png")
-	if user.appearance.medal != "None":
-		medal = Image.open(f"foto/медали/{user.appearance.medal}.png")
+	fon = Image.open(f"foto/Фон/1.png")
+	s = f"foto/Тело/{user.appearance.body}.png"
+	body = Image.open(s)
+	ears = Image.open(f"foto/Уши/{user.appearance.ears}.png")
+	mouth = Image.open(f"foto/Рот/{user.appearance.mouth}.png")
+	musket = Image.open(f"foto/Усы/{user.appearance.musket}.png")
+	tale = Image.open(f"foto/Хвост/{user.appearance.tale}.png")
+	eyes = Image.open(f"foto/Глаза/{user.appearance.eyes}.png")
+	# if user.appearance.medal != "None":
+	# 	medal = Image.open(f"foto/Медали/{user.appearance.medal}.png")
 
 	res = fon.copy()
-	if user.appearance.medal != "None":
-		res.paste(medal, mask=medal)
-	res.paste(weapons, mask=weapons)
+	# if user.appearance.medal != "None":
+	# 	res.paste(medal, mask=medal)
+	# res.paste(weapons, mask=weapons)
 	res.paste(tale, mask=tale)
 	res.paste(body, mask=body)
-	res.paste(legs, mask=legs)
 	res.paste(ears, mask=ears)
 	res.paste(mouth, mask=mouth)
 	res.paste(musket, mask=musket)
