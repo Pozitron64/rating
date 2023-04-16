@@ -345,7 +345,9 @@ def help(user, chat_id):
 
 
 def evolve_menu(user, chat_id):
-	msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе."'
+	cost = 3000 + (user.user.evolve_damage + user.user.evolve_health + user.user.evolve_energy) * 500
+
+	msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170;({user.user.evolve_damage}) \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084;({user.user.evolve_health}) \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889;({user.user.evolve_energy}) \n "Он был полон энергии, видимо, вставил себе клизму из кофе." \n\n Стоимость эволюции - {cost}'
 	key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
 	photo = None
 
@@ -689,7 +691,7 @@ def buy(user, chat_id):
 
 
 def shop(user, chat_id):
-	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n 🗿Камни эволюции -3000 \n'
+	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n 🗿Камни эволюции -{3000+(500*user.checks.count_evolve_stone) } \n 🍺Пиво - {500+(100 * user.user.lvl-1)} \n 🍼Зелье очищения - {200*user.checks.count_evolve_stone}\n'
 	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
 	photo = None
 

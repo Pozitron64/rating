@@ -87,11 +87,12 @@ class Casino():
 			return [res, bet*10]
 		if res == "&#128001;&#128001;&#128001;\n":
 			win =  Const().get(name='jackpot')
+			prize = win.values
 			self.user.user.money+= win.values
 			self.user.save()
 			win.values = 500
 			win.save()
-			return [res, win.values]
+			return [res, prize]
 		else:
 			win =  Const().get(name='jackpot')
 			win.values += bet//5

@@ -149,10 +149,10 @@ mobs = {
 		"hp": 80,
 		"energy": 40,
 		"behaviour": "default",
-		"loot_money": 1000,
-		"xp": 500,
+		"loot_money": 145,
+		"xp": 72,
 		"min_appearance_level": 9,
-		"max_appearance_level": 15,
+		"max_appearance_level": 999,
 		"foto_id": 457240808,
 	}
 }

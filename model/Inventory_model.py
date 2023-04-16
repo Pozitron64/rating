@@ -8,5 +8,6 @@ class Inventory_model(BaseModel):
 	energetics = IntegerField(column_name='energetics')
 	evolve_stone = IntegerField(column_name='evolve_stone')
 	beer = IntegerField(column_name='beer')
+	purification_potion = IntegerField(column_name='purification_potion')
 	class Meta:
 		table_name = "Inventory_model"

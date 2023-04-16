@@ -185,4 +185,8 @@ def exceptions(vk_session, user, chat_id, exception):
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("В сумке больше нет хавчика"), chat_id)
 	if ('товара нет в наличии') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Вы уже преобрели этот товар"), chat_id)
+	if ('слишком много аптечек') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Вы можете взять с собой только 5 аптечек"), chat_id)
+	if ('слишком много энергетиков') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Вы можете взять с собой только 5 энергетиков"), chat_id)
 

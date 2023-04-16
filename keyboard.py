@@ -336,7 +336,7 @@ def user_evolve_menu():
 	keyboard.add_line()
 	keyboard.add_button(label=f"Энергия", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 

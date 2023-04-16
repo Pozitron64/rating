@@ -189,8 +189,8 @@ class Dungeon():
 
 	def trap(self):
 		if self.room.status_room == 'trap':
-			health_damage=ceil(ceil(self.user.user.health_max * self.user.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.5), 2))
-			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.5), 2))
+			health_damage=ceil(ceil(self.user.user.health_max * self.user.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.7), 2))
+			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.7), 2))
 			self.user.changable_values.health_now = max(self.user.changable_values.health_now - health_damage,0)
 			self.user.changable_values.energy_now = max(self.user.changable_values.energy_now - energy_damage,0)
 			self.user.save()
@@ -246,9 +246,12 @@ class Dungeon():
 		
 
 	def kit_in_bag(self,user):
-		user.take_kit()
-		self.Dungeon_model.count_kit+=1
-		self.Dungeon_model.save()
+		if self.Dungeon_model.count_kit<5:
+			user.take_kit()
+			self.Dungeon_model.count_kit+=1
+			self.Dungeon_model.save()
+		else:
+			raise Exception('слишком много аптечек')
 	
 	
 	def kit_out_bag(self,user):
@@ -258,9 +261,12 @@ class Dungeon():
 
 
 	def energetik_in_bag(self,user):
-		user.take_energetics()
-		self.Dungeon_model.count_energetik+=1
-		self.Dungeon_model.save()
+		if self.Dungeon_model.count_energetik<5:
+			user.take_energetics()
+			self.Dungeon_model.count_energetik+=1
+			self.Dungeon_model.save()
+		else:
+			raise Exception('слишком много энергетиков')
 
 
 	def energetik_out_bag(self,user):

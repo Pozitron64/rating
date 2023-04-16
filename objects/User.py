@@ -1,5 +1,6 @@
 from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
+from model.Checks import Checks
 from model.Inventory_model import Inventory_model
 from model.Appearance_model import Appearance_model
 from model.Dungeon_model import Dungeon_model
@@ -17,6 +18,7 @@ class User():
 		self.changable_values = ChangableValues_model().get(vk_id=user_id)
 		self.inventory = Inventory_model().get(vk_id=user_id)
 		self.appearance = Appearance_model().get(vk_id=user_id)
+		self.checks = Checks().get(vk_id=user_id)
 
 
 	def get_character_by_id(self,user_id):
@@ -66,6 +68,7 @@ class User():
 				energetics = 1,
 				evolve_stone = 0,
 				beer = 1,
+				purification_potion = 1,
 			)
 
 			Appearance_model().create(
@@ -81,6 +84,12 @@ class User():
 				eyes=f"{choice(config_foto.list_eyes)}",
 				medal=f"None"
 			)
+			
+			Checks().create(
+				vk_id=user_id,
+				count_evolve_stone = 0,
+			)
+
 			return Character().get(vk_id=user_id)
 
 
@@ -197,24 +206,18 @@ class User():
 		self.save()
 
 
-	def damage_evolve(self):
-		self.take_evolve_stone()
-		self.user.evolve_damage +=1
-		self.changable_values.damage_multiplier += 0.1
-		self.save()
-
-
-	def health_evolve(self):
-		self.take_evolve_stone()
-		self.user.evolve_health +=1
-		self.changable_values.hp_multiplier += 0.1
-		self.save()
-
-
-	def energy_evolve(self):
-		self.take_evolve_stone()
-		self.user.evolve_energy +=1
-		self.changable_values.energy_multiplier += 0.1
+	def evolve(self,evolve_params):
+		cost = 3000 + (self.user.evolve_damage + self.user.evolve_health + self.user.evolve_energy) * 500
+		self.take_money(cost)
+		if evolve_params == 'energy':
+			self.user.evolve_energy +=1
+			self.changable_values.energy_multiplier += 0.1	
+		if evolve_params == 'health':
+			self.user.evolve_health +=1
+			self.changable_values.hp_multiplier += 0.1
+		if evolve_params == 'damage':
+			self.user.evolve_damage +=1
+			self.changable_values.damage_multiplier += 0.1
 		self.save()
 
 
@@ -276,6 +279,14 @@ class User():
 			raise Exception('нет пива')
 
 
+	def take_purification_potion(self):
+		if self.inventory.purification_potion > 0:
+			self.inventory.purification_potion -=1
+			self.save()
+		else:
+			raise Exception('нет зелья очищения')
+
+
 	def take_energetics(self):
 		if self.inventory.energetics > 0:
 			self.inventory.energetics -=1
@@ -303,7 +314,6 @@ class User():
 
 
 	def take_money(self,money):
-
 		if self.user.money >= money:
 			self.user.money = self.user.money - money
 			self.save()
@@ -312,33 +322,26 @@ class User():
 			raise Exception('у крысы недостаточно денег')
 		
 
-	def give_money(self,money):
+	def give_money(self,money,prime_check=False):
 		multiply = 1.25
-		if self.user.premium in ("prime","admin"):
-			money = ceil(money * multiply)
-			self.user.money = self.user.money + money
-			self.save()
-			return money
-		else:
-			self.user.money = self.user.money + money
-			self.save()
-			return money
-	
+		if prime_check:
+			if self.prime_check():
+				money = ceil(money * multiply)
 
-	def give_xp(self,xp):
+		self.user.money = self.user.money + money
+		self.save()
+		return money
+		
+
+	def give_xp(self,xp,prime_check = False):
 		multiply = 1.25
-		if self.user.premium in ("prime","admin"):
-			xp = ceil(xp*multiply)
-			self.user.xp = self.user.xp + xp
-			self.save() 
-			# self.lvl_check()
-			return xp
-		else:
-			self.user.xp = self.user.xp +xp
-			self.save()
-			# self.lvl_check()
-			return xp
-	
+		if prime_check:
+			if self.prime_check():
+				xp = ceil(xp*multiply)
+		self.user.xp = self.user.xp + xp
+		self.save() 
+		return xp
+
 
 	def take_dungeon_money(self, money):
 			dungeon = self.rat_in_dungeon()
@@ -349,17 +352,16 @@ class User():
 			else:
 				raise Exception('у крысы недостаточно денег')
 			
-	def give_dungeon_money(self, money):
+
+	def give_dungeon_money(self, money, prime_check = False):
 		dungeon = self.rat_in_dungeon()
 		multiply = 1.25
-		if self.user.premium in ("prime","admin"):
-			dungeon.money = dungeon.money + ceil(money * multiply)
-			dungeon.save()
-			return dungeon
-		else:
-			dungeon.money = dungeon.money + money
-			dungeon.save()
-			return dungeon
+		if prime_check:
+			if self.prime_check():
+				money =dungeon.money + ceil(money * multiply)
+		dungeon.money = dungeon.money + money
+		dungeon.save()
+		return dungeon
 
 
 	def take_energy(self,energy):
@@ -377,6 +379,25 @@ class User():
 		else:
 			raise Exception('нет очков улучшений')
 
+
+	def reset_points(self):
+		self.take_beer()
+		self.user.points = (self.user.lvl-1)*2 +5
+		self.user.health_max = 5,
+		self.user.damage = 2,
+		self.user.energy_max = 5,
+		self.changable_values.health_now = 5,
+		self.changable_values.energy_now = 5,
+		self.changable_values.damage_now = 2,
+	
+
+	def reset_evolve(self):
+		self.take_purification_potion()
+		self.inventory.evolve_stone = self.user.evolve_damage + self.user.evolve_health + self.user.evolve_energy 
+		self.changable_values.health_now = self.user.health_max,
+		self.changable_values.energy_now = self.user.energy_max,
+		self.changable_values.damage_now = self.user.damage,
+	
 
 	def not_fight_check(self):
 		if self.user.status in ('fight','fight_mob'):
@@ -414,3 +435,38 @@ class User():
 	def not_registration_check(self):
 		if self.user.status in 'registration':
 			raise Exception('крыса еще не зарегистрирована')
+		
+	def prime_check(self):
+		if self.user.premium in ('prime', 'admin'):
+			return True
+		else:
+			return False
+		
+
+	def not_in_check(self,*args):
+		if 'registration' in args:
+			if self.user.status == 'registration':
+				raise Exception('крыса еще не зарегистрирована')
+			
+		if 'dungeon' in args:
+			try:
+				dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
+				raise Exception('крыса в подземелье')
+			except Exception as e:
+				if 'крыса в подземелье' in e.args:
+					raise Exception('крыса в подземелье')
+		if 'work' in args:
+			work = Work(self)
+			if work.work != 0:
+				raise Exception('крыса работает')
+			
+		if 'name_setup' in args:
+			if self.user.status == 'name_setup':
+				raise Exception('крыса меняет имя')
+			
+		if 'fight' in args:
+			if self.user.status in ('fight','fight_mob'):
+				raise Exception('крыса дерется')
+			
+
+	

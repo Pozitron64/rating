@@ -1,0 +1,5 @@
+2023-04-15 17:11:38.623383 - (1054, "Unknown column 't1.id' in 'field list'")
+2023-04-15 17:13:45.955930 - <Model: Checks> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`count_evolve_stone` FROM `Checks` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-15 20:12:23.527532 - HTTPSConnectionPool(host='lp.vk.com', port=443): Read timed out. (read timeout=35)

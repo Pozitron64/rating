@@ -184,7 +184,7 @@ async def buy(vk_session, user, event_message, chat_id=None):
 		if len(msg) == 2:
 			if msg[1] in ('аптечку',):
 				try:
-					cost = 100
+					cost = 200
 					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_name_change_check()
@@ -210,7 +210,7 @@ async def buy(vk_session, user, event_message, chat_id=None):
 					utils.exceptions(vk_session,user,chat_id,exception)
 			elif msg[1] in ('пиво',):
 				try:
-					cost = 200
+					cost = 500 + (100 * user.user.lvl-1)
 					user.not_dungeon_check()
 					user.not_registration_check()
 					user.not_name_change_check()
@@ -231,6 +231,19 @@ async def buy(vk_session, user, event_message, chat_id=None):
 					user.not_fight_check()
 					user.take_money(cost)
 					user.inventory.evolve_stone+=1
+					user.save()
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
+				except Exception as exception:
+					utils.exceptions(vk_session,user,chat_id,exception)
+			if msg[1]+msg[2] in ('зельеочищения',):
+				try:
+					cost = 200 * user.checks.count_evolve_stone
+					user.not_dungeon_check()
+					user.not_registration_check()
+					user.not_name_change_check()
+					user.not_fight_check()
+					user.take_money(cost)
+					user.inventory.purification_potion+=1
 					user.save()
 					utils.send_some_msg(vk_session,user.user.vk_id,interface.buy(user,chat_id),chat_id)
 				except Exception as exception:
@@ -324,9 +337,20 @@ async def use_points(vk_session, user, event_message, chat_id=None):
 			user.not_name_change_check()
 			user.not_fight_check()
 			user.take_points()
-			user.user.health_max +=2
+			user.user.health_max +=3
 			user.save()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.increace_complite(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+	if msg in ('сбросить характеристики',):
+		try:
+			user.not_dungeon_check()
+			user.not_registration_check()
+			user.not_name_change_check()
+			user.not_fight_check()
+			user.reset_points()
+			user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
@@ -360,7 +384,7 @@ async def use(vk_session, user, event_message, chat_id=None):
 							utils.exceptions(vk_session,user,chat_id,exception)
 					else:
 						utils.exceptions(vk_session,user,chat_id,exception)
-			if msg[1] in ('энергетик',):
+			elif msg[1] in ('энергетик',):
 				try:
 					user.not_dungeon_check()
 					user.not_registration_check()
@@ -385,7 +409,29 @@ async def use(vk_session, user, event_message, chat_id=None):
 						utils.exceptions(vk_session,user,chat_id,exception)
 					else:
 						utils.exceptions(vk_session,user,chat_id,exception)
-
+			elif msg[1] in ('пиво',):
+				try:
+					user.not_dungeon_check()
+					user.not_registration_check()
+					user.not_fight_check()
+					user.not_name_change_check()
+					user.take_beer()
+					user.reset_points()
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.reset_points(user,chat_id),chat_id)
+				except Exception as exception:
+					utils.exceptions(vk_session,user,chat_id,exception)
+		elif len(msg)==3:
+			if msg[1]+msg[2] in ('зельеочищения',):
+				try:
+					user.not_dungeon_check()
+					user.not_registration_check()
+					user.not_fight_check()
+					user.not_name_change_check()
+					user.take_purification_potion()
+					user.reset_evolve()
+					utils.send_some_msg(vk_session,user.user.vk_id,interface.reset_evolve(user,chat_id),chat_id)
+				except Exception as exception:
+					utils.exceptions(vk_session,user,chat_id,exception)
 
 
 async def evolve_menu(vk_session, user, event_message, chat_id=None):
@@ -403,31 +449,34 @@ async def evolve_menu(vk_session, user, event_message, chat_id=None):
 async def evolve(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('урон',):
 		try:
-			user.not_dungeon_check()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.damage_evolve()
+			user.not_in_check('registration','dungeon','fight','name_change')
+			# user.not_dungeon_check()
+			# user.not_registration_check()
+			# user.not_fight_check()
+			# user.not_name_change_check()
+			user.evolve('damage')
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat_evolve(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('здоровье',):
 		try:
-			user.not_dungeon_check()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.health_evolve()
+			user.not_in_check('registration','dungeon','fight','name_change')
+			# user.not_dungeon_check()
+			# user.not_registration_check()
+			# user.not_fight_check()
+			# user.not_name_change_check()
+			user.evolve('health')
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat_evolve(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 	if event_message.lower() in ('энергия',):
 		try:
-			user.not_dungeon_check()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			user.energy_evolve()
+			user.not_in_check('registration','dungeon','fight','name_change')
+			# user.not_dungeon_check()
+			# user.not_registration_check()
+			# user.not_fight_check()
+			# user.not_name_change_check()
+			user.evolve('energy')
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.rat_evolve(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
