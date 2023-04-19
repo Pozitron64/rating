@@ -2,7 +2,7 @@ import requests
 from model.Bag import Bag
 from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
-from model.Checks import Checks
+# from model.Checks import Checks
 from model.Inventory_model import Inventory_model
 from model.Appearance_model import Appearance_model
 from model.Dungeon_model import Dungeon_model
@@ -22,7 +22,7 @@ class User():
 		self.changable_values = ChangableValues_model().get(vk_id=user_id)
 		self.inventory = Inventory_model().get(vk_id=user_id)
 		self.appearance = Appearance_model().get(vk_id=user_id)
-		self.checks = Checks().get(vk_id=user_id)
+		# self.checks = Checks().get(vk_id=user_id)
 		self.bag = Bag().get(vk_id=user_id)
 
 
@@ -95,13 +95,13 @@ class User():
 				energetik =0,
 				money = 0,
 			)   
-			self.shop = self.get_shop_by_id(self.dungeon.id_shop)
+			# self.shop = self.get_shop_by_id(self.dungeon.id_shop)
 
-			Checks().create(
-				vk_id=user_id,
-				count_evolve_stone = 0,
-			)
-			return Character().get(vk_id=user_id)
+			# Checks().create(
+			# 	vk_id=user_id,
+			# 	count_evolve_stone = 0,
+			# )
+			# return Character().get(vk_id=user_id)
 
 
 	def get_character_by_name(self, name):
@@ -229,6 +229,7 @@ class User():
 			self.changable_values.hp_multiplier += 0.1
 		if evolve_params == 'damage':
 			self.user.evolve_damage +=1
+			self.changable_values.damage_now = self.user.damage
 			self.changable_values.damage_multiplier += 0.1
 		self.save()
 
@@ -373,7 +374,7 @@ class User():
 		multiply = 1.25
 		if prime_check:
 			if self.prime_check():
-				money =self.bag.money + ceil(money * multiply)
+				money =ceil(money * multiply)
 		self.bag.money = self.bag.money + money
 		self.bag.save()
 
@@ -402,6 +403,9 @@ class User():
 		self.changable_values.health_now = 5
 		self.changable_values.energy_now = 5
 		self.changable_values.damage_now = 2
+		self.save()
+
+
 	
 
 	def reset_evolve(self):

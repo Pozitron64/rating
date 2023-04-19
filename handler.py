@@ -943,7 +943,7 @@ async def dungeon_bag(vk_session, user, event_message, chat_id=None):
 
 	
 async def dungeon(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('налево','напрво','прямо'):
+	if event_message.lower() in ('налево','направо','прямо'):
 		msg = event_message.lower()
 		try:
 			user.rat_in_dungeon()

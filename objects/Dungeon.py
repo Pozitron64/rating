@@ -129,11 +129,11 @@ class Dungeon():
 		if self.room.status_room == 'treasure':
 			items =['энергетик','аптечка']
 			items += [''] * 10
-			money = min(randint(10,30) * self.user.changable_values.dungeon_lvl_now,450)
+			money = min(randint(10,30) * self.user.changable_values.dungeon_lvl_now//2,450)
 			item = random.choice(items)
 			count = 1
 
-			self.Dungeon_model = self.user.give_dungeon_money(money)
+			self.user.give_bag_money(money)
 			if item == 'аптечка':
 				self.Dungeon_model.count_kit+=1
 			if item == 'энергетик':

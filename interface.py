@@ -377,7 +377,7 @@ def dungeon_trap(user, dungeon, chat_id):
 
 def dungeon_neitral(user, dungeon, chat_id):
 	msg = 'Вы оказались в комнате, которая не содержит ничего, кроме пыли и труб. Возможно, она была использована каким-то образом в прошлом, но сейчас здесь нет ничего полезного\n'
-	key = keyboard.user_dungeon_continue(dungeon.room.checked, user.changable_values.health_now) if (
+	key = keyboard.user_dungeon_continue() if (
 			chat_id == None) else keyboard.chat_dungeon_mob()
 	photo = None
 
@@ -749,7 +749,7 @@ def buy(user, chat_id):
 
 
 def shop(user, chat_id):
-	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n 🗿Камни эволюции -{3000+(500*user.checks.count_evolve_stone) } \n 🍺Пиво - {500+(100 * user.user.lvl-1)} \n 🍼Зелье очищения - {200*user.checks.count_evolve_stone}\n'
+	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n \n'
 	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
 	photo = None
 

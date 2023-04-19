@@ -46,7 +46,7 @@ class Shop():
 			self.user.bag.kit+=1
 			self.user.bag.save()
 		elif product == 'энергетик':
-			self.user.take_bagn_money(120)
+			self.user.take_bag_money(120)
 			self.user.bag.energetik+=1
 			self.user.bag.save()
 
