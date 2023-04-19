@@ -7,6 +7,7 @@ from objects.Work import Work
 import utils
 from vk_api.upload import VkUpload
 from Config.config_mob import mobs
+from Config.Message import messages
 
 
 def rat(user, chat_id, vk_session):
@@ -100,9 +101,8 @@ def food_search(user, chat_id):
 
 def dungeon_menu(user, dungeon, chat_id):
 	msg = f'Канализация({user.changable_values.dungeon_lvl_now} лвл): \n'
-	msg += message_now(dungeon)
-	msg += messasge_left(dungeon) + messasge_right(dungeon)
-	msg += '\n' + balnce_dungeon(dungeon) + '\n' + interface_health(user) + interface_energy(user)
+	msg += messasge_left(dungeon) +message_now(dungeon)+ messasge_right(dungeon)
+	msg += '\n' + balnce_dungeon(user) + '\n' + interface_health(user) + interface_energy(user)
 	key = keyboard.user_dungeon_menu(dungeon.room.checked, user.changable_values.health_now) if (
 			chat_id == None) else keyboard.chat_dungeon_menu()
 	photo = None
@@ -115,10 +115,9 @@ def dungeon_menu(user, dungeon, chat_id):
 	return out
 
 
-def wrong_msg(message, chat_id=None):
+def wrong_msg(message, key =None, chat_id=None):
 	msg = message
 
-	key = None
 	photo = None
 
 	out = {
@@ -129,8 +128,9 @@ def wrong_msg(message, chat_id=None):
 	return out
 
 
-def dungeon_prepare(user, dungeon, chat_id):
+def dungeon_prepare(user, chat_id):
 	msg = f'Привет, приятель! Перед тем, как кинуться в подземелье, убедись, что у тебя всё есть для выживания. Не забудь взять с собой нормальный запас еды, медикаментов и прочих штук, которые могут понадобиться в бою. И помни, не делай глупостей и не иди на поводу у своей жадности! Удачи и не смей вернуться без добычи!\n'
+	msg += f'\nТекущий уровень подземелья {user.changable_values.dungeon_lvl_now}'
 	# msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energy(dungeon)
 	key = keyboard.user_dungeon_enter() if (
 			chat_id == None) else keyboard.chat_dungeon_menu()
@@ -144,9 +144,9 @@ def dungeon_prepare(user, dungeon, chat_id):
 	return out
 
 
-def dungeon_bag(user, dungeon, chat_id):
+def dungeon_bag(user,  chat_id):
 	msg = f'В сумке:\n'
-	msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energetics_dungeon(dungeon)
+	msg += balnce_dungeon(user) + kit_dungeon(user) + energetics_dungeon(user)
 	key = keyboard.user_dungeon_bag() if (
 			chat_id == None) else keyboard.chat_dungeon_menu()
 	photo = None
@@ -159,9 +159,9 @@ def dungeon_bag(user, dungeon, chat_id):
 	return out
 
 
-def dungeon_bag2(user, dungeon, chat_id):
+def dungeon_bag2(user, chat_id):
 	msg = f'В сумке:\n'
-	msg += balnce_dungeon(dungeon) + kit_dungeon(dungeon) + energetics_dungeon(dungeon)
+	msg += balnce_dungeon(user) + kit_dungeon(user) + energetics_dungeon(user)
 	key = keyboard.user_dungeon_bag2() if (
 			chat_id == None) else keyboard.chat_dungeon_menu()
 	photo = None
@@ -284,6 +284,64 @@ def dungeon_mob(user, dungeon, chat_id):
 	return out
 
 
+def dungeon_room(user,dungeon,room,chat_id, item =0, count = 0, money = 0):
+	if dungeon.room.status_room =='mob'	:
+		msg = messages[room]['mob'] + '\n'
+		key = None
+		photo = None
+
+	elif dungeon.room.status_room =='trap':
+		msg = messages[room]['trap'] + '\n'
+		msg += interface_health(user) + interface_energy(user)
+		key = keyboard.user_dungeon_continue() if (
+			chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
+
+	elif dungeon.room.status_room =='neitral':
+		msg = messages[room]['neitral'] + '\n'
+		msg += interface_health(user) + interface_energy(user)
+		key = keyboard.user_dungeon_menu(dungeon.room.checked, user.changable_values.health_now) if (
+			chat_id == None) else keyboard.chat_dungeon_mob()
+		photo = None
+
+	elif dungeon.room.status_room =='shop':
+		msg = messages[room]['shop'] + '\n'
+		msg += f'Доступно для покупки: \nТовар 1 - {dungeon.shop.product1} : {dungeon.shop.count_product1} \nТовар 2 - {dungeon.shop.product2} : {dungeon.shop.count_product2}\nТовар 3 - {dungeon.shop.product3} : {dungeon.shop.count_product3}\n'
+		key = keyboard.user_dungeon_shop() if (
+			chat_id == None) else keyboard.chat_dungeon_shop()
+		photo = None
+
+	elif dungeon.room.status_room =='stair':
+		msg = messages[room]['stair'] + '\n'
+		key = keyboard.user_dungeon_stairs(user) if (
+			chat_id == None) else keyboard.chat_dungeon_continue()
+		photo = None
+
+	elif dungeon.room.status_room =='regeneration':
+		msg = messages[room]['regeneration'] + '\n'
+		msg += interface_health(user) + interface_energy(user)
+		key = keyboard.user_dungeon_continue() if (
+			chat_id == None) else keyboard.chat_dungeon_continue()
+		photo = None
+	
+	elif dungeon.room.status_room =='treasure':
+		msg = messages[room]['treasure'] + '\n'
+		if item:
+			msg += f'Вы получили {count} {item}\n'
+		if money:
+			msg += f'На дне сундука вы обнаружили {money}🧀\n'
+		key = keyboard.user_dungeon_continue() if (
+				chat_id == None) else keyboard.chat_dungeon_continue()
+		photo = None
+
+	
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+
+
 def dungeon_exit(user, dungeon, money, chat_id):
 	if user.changable_values.health_now > 0:
 		msg = 'О, наш маленький боец! Ты великолепно справился с заданием и вернулся с богатой добычей! Пусть этот успех будет только началом твоих великих подвигов!\n'
@@ -319,7 +377,7 @@ def dungeon_trap(user, dungeon, chat_id):
 
 def dungeon_neitral(user, dungeon, chat_id):
 	msg = 'Вы оказались в комнате, которая не содержит ничего, кроме пыли и труб. Возможно, она была использована каким-то образом в прошлом, но сейчас здесь нет ничего полезного\n'
-	key = keyboard.user_dungeon_menu(dungeon.room.checked, user.changable_values.health_now) if (
+	key = keyboard.user_dungeon_continue(dungeon.room.checked, user.changable_values.health_now) if (
 			chat_id == None) else keyboard.chat_dungeon_mob()
 	photo = None
 
@@ -347,7 +405,7 @@ def help(user, chat_id):
 def evolve_menu(user, chat_id):
 	cost = 3000 + (user.user.evolve_damage + user.user.evolve_health + user.user.evolve_energy) * 500
 
-	msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона&#128170;({user.user.evolve_damage}) \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья&#10084;({user.user.evolve_health}) \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии&#9889;({user.user.evolve_energy}) \n "Он был полон энергии, видимо, вставил себе клизму из кофе." \n\n Стоимость эволюции - {cost}'
+	msg = f'Выбирите вид эволюции: \n \n &#128170;Путь урона ({user.user.evolve_damage})&#128170; \n"Я не боюсь того, кто изучает 10 000 различных ударов. Я боюсь того, кто изучает один удар 10 000 раз." \n \n &#10084;Путь здоровья ({user.user.evolve_health})&#10084; \n "Здоровье — не всё, но всё без здоровья ничто."\n \n &#9889;Путь энергии ({user.user.evolve_energy})&#9889; \n "Он был полон энергии, видимо, вставил себе клизму из кофе." \n\n Стоимость эволюции - {cost}🧀'
 	key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
 	photo = None
 
@@ -758,6 +816,18 @@ def energy_restored(user, chat_id):
 def name_setup_wrong(user, chat_id):
 	msg = 'Для начала заверши смену имени 😕\n'
 	key = None
+	photo = None
+
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+	return out
+
+def no_hp_to_continue_wrong(user, dungeon, chat_id):
+	msg = 'У тебя не осталось здоровья воспользуйся аптечкой или покинь канализацию\n'
+	key =  keyboard.user_dungeon_menu(dungeon.room.checked, user.changable_values.health_now) 
 	photo = None
 
 	out = {
@@ -1384,24 +1454,24 @@ def balnce(user):
 	return f"💳Баланс: {user.user.money}\n"
 
 
-def balnce_dungeon(dungeon):
-	return f"🧀 Хавчик: {dungeon.Dungeon_model.money}\n"
+def balnce_dungeon(user):
+	return f"🧀 Хавчик: {user.bag.money}\n"
 
 
 def kit(user):
 	return f"💊Аптечки: {user.inventory.kit}\n"
 
 
-def kit_dungeon(dungeon):
-	return f"💊Аптечки: {dungeon.Dungeon_model.count_kit}\n"
+def kit_dungeon(user):
+	return f"💊Аптечки: {user.bag.kit}\n"
 
 
 def energetics(user):
 	return f"⛽Энергетики: {user.inventory.energetics}\n"
 
 
-def energetics_dungeon(dungeon):
-	return f"⛽Энергетики: {dungeon.Dungeon_model.count_energetik}\n"
+def energetics_dungeon(user):
+	return f"⛽Энергетики: {user.bag.energetik}\n"
 
 
 def evolve_stone(user):
@@ -1413,12 +1483,12 @@ def beer(user):
 
 
 def messasge_left(dungeon):
-	return f"&#128682;Левая дверь: {dungeon.get_message_text(dungeon.room.id_message_left)}\n"
+	return f"&#128682;Дверь слева: {dungeon.get_message_text(dungeon.room.id_message_left)}\n"
 
 
 def messasge_right(dungeon):
-	return f"&#128682;Правая дверь: {dungeon.get_message_text(dungeon.room.id_message_right)}\n"
+	return f"&#128682;Дверь справа: {dungeon.get_message_text(dungeon.room.id_message_right)}\n"
 
 
 def message_now(dungeon):
-	return f"🚩Сейчас: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"
+	return f"&#128682;Дверь спереди: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"

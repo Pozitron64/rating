@@ -1,0 +1,7 @@
+2023-04-17 01:18:43.599482 - module 'foto.config_foto' has no attribute 'list_legs'
+2023-04-17 01:19:55.346211 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-17 01:30:46.135486 - <Model: Checks> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`count_evolve_stone` FROM `Checks` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]

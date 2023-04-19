@@ -118,7 +118,7 @@ def msg_len_check(msg, len):
 		raise Exception('неверная длина сообщения')
 
 
-def exceptions(vk_session, user, chat_id, exception):
+def exceptions(vk_session, user, chat_id, exception, dungeon =0):
 	if ('мало здоровья') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("У тебя мало здоровья, чтобы начать бой нужно иметь больше половины"), chat_id)
 	if ('крыса дерется') in exception.args:
@@ -168,7 +168,7 @@ def exceptions(vk_session, user, chat_id, exception):
 	if ('Крыса не в подземелье') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты не в канализации"), chat_id)
 	if ('Нет хп для продолжения') in exception.args:
-		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("У тебя не осталось здоровья воспользуйся аптечкой или покинь канализацию"), chat_id)
+		send_some_msg(vk_session, user.user.vk_id, interface.no_hp_to_continue_wrong(user,dungeon,chat_id), chat_id)
 	if ('Комната уже исследована') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты уже исследовал эту комнату"), chat_id)
 	if ('Нет лестницы') in exception.args:
@@ -187,4 +187,6 @@ def exceptions(vk_session, user, chat_id, exception):
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Вы можете взять с собой только 5 аптечек"), chat_id)
 	if ('слишком много энергетиков') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Вы можете взять с собой только 5 энергетиков"), chat_id)
+	if ('ты еще не бывал на уровнях ниже') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("Ты еще не бывал на уровнях ниже"), chat_id)
 

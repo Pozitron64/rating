@@ -18,7 +18,8 @@ class Dungeon():
 	def __init__(self,user,vk_session) -> None:
 		self.vk_session = vk_session
 		self.user = user
-		self.message =  messages[random.choice(list(messages.keys()))]
+		# self.message =  messages[random.choice(list(messages.keys()))]
+		self.shop_model = 0
 		self.start()
 
 
@@ -54,42 +55,24 @@ class Dungeon():
 		id_message_left	 = random.choice(list(messages.keys())),
 		id_message_right = random.choice(list(messages.keys())),
 		id_message_now = random.choice(list(messages.keys())),
-		status_room = self.find_status_room(self.message),
+		status_room = 0,
 		checked = 0
 		)
 		
 
-	def go_left(self):
+	def next_room(self):
 		self.started_check()
 		if self.user.changable_values.health_now > 0:
-			mob = randint(1,10)
-			if self.room.status_room == "mob" and mob in (1,10) and self.room.checked == 0:
-				return self.search()
-			
-			self.room.checked = 0
-			self.room.id_message_now= self.room.id_message_left
-			self.room.id_message_left = random.choice(list(messages.keys()))
-			self.room.id_message_right =random.choice(list(messages.keys()))
-			self.message = messages[f'{self.room.id_message_now}']
-			self.room.status_room = self.find_status_room(self.message)
-			self.room.save()
-		else:
-			raise Exception('Нет хп для продолжения')
-
-	def go_right(self):
-		self.started_check()
-		if self.user.changable_values.health_now > 0:
-			mob = randint(1,10)
-			if self.room.status_room == "mob" and mob in (1,10) and self.room.checked == 0:
-				return self.search()
-
-			self.room.checked = 0
-			self.room.id_message_now = self.room.id_message_right
-			self.room.id_message_right = random.choice(list(messages.keys()))
-			self.room.id_message_left = random.choice(list(messages.keys()))
-			self.message = messages[f'{self.room.id_message_now}']
-			self.room.status_room = self.find_status_room(self.message)
-			self.room.save()
+			if self.room.checked == 1:
+				self.room.checked = 0
+				self.room.id_message_now= random.choice(list(messages.keys()))
+				self.room.id_message_left = random.choice(list(messages.keys()))
+				self.room.id_message_right =random.choice(list(messages.keys()))
+				# self.message = messages[f'{self.room.id_message_now}']
+				# self.room.status_room = self.find_status_room(self.message)
+				self.room.save()
+			else:
+				raise Exception('не закончил действие в этой комнате')
 		else:
 			raise Exception('Нет хп для продолжения')
 
@@ -97,13 +80,18 @@ class Dungeon():
 	def find_status_room(self,message):
 		ranadom_list = ['treasure'] * message['treasure_chance'] + ['regeneration'] * message['regeneration_chance'] + ['stairs'] * message['stairs_chance'] + ['shop'] * message['shop_chance'] + ['mob'] * message['mob_chance'] + ['trap'] * message['trap_chance'] + ['neitral'] * message['neitral_chance'] + ['event'] * message['event_chance']
 		status_room = random.choice(ranadom_list)
+		self.room.status_room = status_room
+		self.room.save()
 		return status_room
 	
+
 	def save(self):
 		self.Dungeon_model.save()
 
-	def search(self):
+
+	def search(self,message):
 		self.started_check()
+		self.find_status_room(messages[f'{message}'])
 		if self.user.changable_values.health_now > 0:
 			if self.room.checked == 0:
 				self.room.checked = 1
@@ -135,6 +123,7 @@ class Dungeon():
 				raise Exception('Комната уже исследована')
 		else:
 			raise Exception('Нет хп для продолжения')
+
 
 	def treasure(self):
 		if self.room.status_room == 'treasure':
@@ -171,7 +160,7 @@ class Dungeon():
 
 	def shop(self):
 		if self.room.status_room == 'shop':
-			shop = Shop(self.user,self.Dungeon_model)
+			self.shop_model = Shop(self.user,self.Dungeon_model)
 			return ['shop']
 		
 		
@@ -212,11 +201,12 @@ class Dungeon():
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now > 1:
 				self.user.changable_values.dungeon_lvl_now -=1
-				self.room .id_message_now = random.choice(list(messages.keys()))
-				self.room.id_message_left = random.choice(list(messages.keys()))
-				self.room.id_message_right =random.choice(list(messages.keys()))
-				self.room.status_room = self.find_status_room(self.message)
-				self.room.checked = 0
+				self.next_room()
+				# self.room.id_message_now = random.choice(list(messages.keys()))
+				# self.room.id_message_left = random.choice(list(messages.keys()))
+				# self.room.id_message_right =random.choice(list(messages.keys()))
+				# self.room.status_room = self.find_status_room(self.message)
+				# self.room.checked = 0
 				self.room.save()
 				self.user.save()
 			else:
@@ -230,12 +220,13 @@ class Dungeon():
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now < 999:
 				self.user.changable_values.dungeon_lvl_now += 1
-				self.room.status_room = self.find_status_room(self.message)
-				self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
-				self.room .id_message_now = random.choice(list(messages.keys()))
-				self.room.id_message_left = random.choice(list(messages.keys()))
-				self.room.id_message_right =random.choice(list(messages.keys()))
-				self.room.status_room = self.find_status_room(self.message)
+				self.next_room()
+				# self.room.status_room = self.find_status_room(self.message)
+				# self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
+				# self.room .id_message_now = random.choice(list(messages.keys()))
+				# self.room.id_message_left = random.choice(list(messages.keys()))
+				# self.room.id_message_right =random.choice(list(messages.keys()))
+				# self.room.status_room = self.find_status_room(self.message)
 				self.room.checked = 0
 				self.room.save()
 				self.user.save()
@@ -245,98 +236,55 @@ class Dungeon():
 			raise Exception('Нет лестницы')
 		
 
-	def kit_in_bag(self,user):
-		if self.Dungeon_model.count_kit<5:
-			user.take_kit()
-			self.Dungeon_model.count_kit+=1
-			self.Dungeon_model.save()
-		else:
-			raise Exception('слишком много аптечек')
-	
-	
-	def kit_out_bag(self,user):
-		user.take_dungeon_kit()
-		user.inventory.kit+=1
-		user.save()
+	# def cansel(self):
+	# 		if self.Dungeon_model.started == 0:
+	# 			money =self.Dungeon_model.money
+	# 			# money += self.Dungeon_model.count_kit * 150
+	# 			# money += self.Dungeon_model.count_energetik *150
 
+	# 			self.user.inventory.kit+= self.Dungeon_model.count_kit
+	# 			self.user.inventory.energetics += self.Dungeon_model.count_energetik
 
-	def energetik_in_bag(self,user):
-		if self.Dungeon_model.count_energetik<5:
-			user.take_energetics()
-			self.Dungeon_model.count_energetik+=1
-			self.Dungeon_model.save()
-		else:
-			raise Exception('слишком много энергетиков')
+	# 			self.user.user.money += money
+	# 			self.user.save()
+	# 			self.Dungeon_model.delete_instance()
+	# 			self.room.delete_instance()
+	# 		else:
+	# 			raise Exception('Нельзя отменить уже начатый поход')
 
-
-	def energetik_out_bag(self,user):
-		user.take_dungeon_energetics()
-		user.inventory.energetics+=1
-		user.save()
-
-
-	def money_in_bag(self,user):
-		user.take_money(100)
-		self.Dungeon_model.money+=100
-		self.Dungeon_model.save()
-	
-	
-	def money_out_bag(self,user):
-		user.take_dungeon_money(100)
-		user.user.money+=100
-		user.save()
-
-
-	def cansel(self):
-			if self.Dungeon_model.started == 0:
-				money =self.Dungeon_model.money
-				# money += self.Dungeon_model.count_kit * 150
-				# money += self.Dungeon_model.count_energetik *150
-
-				self.user.inventory.kit+= self.Dungeon_model.count_kit
-				self.user.inventory.energetics += self.Dungeon_model.count_energetik
-
-				self.user.user.money += money
-				self.user.save()
-				self.Dungeon_model.delete_instance()
-				self.room.delete_instance()
-			else:
-				raise Exception('Нельзя отменить уже начатый поход')
 
 	def exit(self):
 		self.started_check()
+		money =self.user.bag.money
 		if self.user.changable_values.health_now <=0:
-			money =self.Dungeon_model.money
+			multiply =0.2
+			if self.user.prime_check():
+				multiply = 0.4
+			self.user.user.money += ceil(money*multiply)
+			money = ceil(money*multiply)
 
-			self.user.user.money += ceil(money*0.2)
-			self.user.save()
-			self.Dungeon_model.delete_instance()
-			self.room.delete_instance()
-			money = ceil(money*0.2)
-
-		elif self.room.status_room =='stairs' or self.user.user.premium in ('prime','admin'):
-			money =self.Dungeon_model.money
-			# money += self.Dungeon_model.count_kit * 150
-			# money += self.Dungeon_model.count_energetik * 150
-
-			self.user.inventory.kit+= self.Dungeon_model.count_kit
-			self.user.inventory.energetics += self.Dungeon_model.count_energetik
-
+		elif self.room.status_room =='stairs':
+			self.user.inventory.kit+= self.user.bag.kit
+			self.user.inventory.energetics += self.user.bag.energetik
 			self.user.user.money += money
-			self.user.save()
-			self.Dungeon_model.delete_instance()
-			self.room.delete_instance()
+	
 		else: 
-			money = self.Dungeon_model.money
-			# self.user += self.Dungeon_model.count_kit * 150
-			# money += self.Dungeon_model.count_energetik *150
-			money = ceil(money*0.8)
-			self.user.user.money += ceil(self.Dungeon_model.money*0.8)
-			self.user.save()
-			self.Dungeon_model.delete_instance()
-			self.room.delete_instance()
-			money = ceil(money*0.8)
-			
+			multiply = 0.7
+			if self.user.prime_check():
+				multiply = 0.85
+			money = ceil(money*multiply)
+			self.user.user.money += ceil(money*multiply)
+			self.user.inventory.kit+= self.user.bag.kit
+			self.user.inventory.energetics += self.user.bag.energetik
+		
+		self.user.bag.kit=0
+		self.user.bag.energetik=0
+		self.user.bag.money=0
+		self.user.bag.save()
+		self.user.save()
+		self.Dungeon_model.delete_instance()
+		self.room.delete_instance()
+		
 		return money
 
 	def started_check(self):

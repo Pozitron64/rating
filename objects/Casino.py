@@ -10,6 +10,9 @@ class Casino():
 		
 
 	def roulette(self,bet,ishod):
+		if  ishod not in ('четное','чётное','нечетное','нечётное','красное','черное', 'чёрное','зеленое'):
+			raise Exception('Неверный исход')
+		ishod = ishod.replace('ё','е')
 		self.user.user.bet =bet
 		self.user.save()
 		if bet <10 or bet> 1000:

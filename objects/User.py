@@ -1,3 +1,5 @@
+import requests
+from model.Bag import Bag
 from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
 from model.Checks import Checks
@@ -11,6 +13,8 @@ from random import choice
 from foto import config_foto
 from objects.Work import Work
 from model.Dungeon_model import Dungeon_model
+
+import config
 class User():
 	# user = Character()
 	def __init__(self,user_id) -> None:
@@ -19,6 +23,7 @@ class User():
 		self.inventory = Inventory_model().get(vk_id=user_id)
 		self.appearance = Appearance_model().get(vk_id=user_id)
 		self.checks = Checks().get(vk_id=user_id)
+		self.bag = Bag().get(vk_id=user_id)
 
 
 	def get_character_by_id(self,user_id):
@@ -77,19 +82,25 @@ class User():
 				body=f"{choice(config_foto.list_body)}",
 				ears=f"{choice(config_foto.list_ears)}",
 				mouth=f"{choice(config_foto.list_mouth)}",
-				legs=f"{choice(config_foto.list_legs)}",
+				# legs=f"{choice(config_foto.list_legs)}",
 				weapons=f"{choice(config_foto.list_weapons)}",
 				musket=f"{choice(config_foto.list_musket)}",
 				tale=f"{choice(config_foto.list_tale)}",
 				eyes=f"{choice(config_foto.list_eyes)}",
 				medal=f"None"
 			)
-			
+	
+			Bag().create(
+				kit = 0,
+				energetik =0,
+				money = 0,
+			)   
+			self.shop = self.get_shop_by_id(self.dungeon.id_shop)
+
 			Checks().create(
 				vk_id=user_id,
 				count_evolve_stone = 0,
 			)
-
 			return Character().get(vk_id=user_id)
 
 
@@ -105,6 +116,7 @@ class User():
 		self.user.save()
 		self.inventory.save()
 		self.changable_values.save()
+		self.bag.save()
 
 	def registration(self):
 		if self.user.status == 'registration':
@@ -260,13 +272,10 @@ class User():
 			raise Exception('нет аптечки')
 		
 
-	def take_dungeon_kit(self):
-		dungeon = self.rat_in_dungeon()
-		if dungeon.count_kit >= 1:
-				dungeon.count_kit -=1
-				dungeon.save()
-				return dungeon
-
+	def take_bag_kit(self):
+		if self.bag.kit >= 1:
+			self.bag.kit -=1
+			self.bag.save()
 		else:
 			raise Exception('нет аптечки данж')
 
@@ -295,12 +304,10 @@ class User():
 			raise Exception('нет энергетика')
 		
 
-	def take_dungeon_energetics(self):
-		dungeon = self.rat_in_dungeon()
-		if dungeon.count_energetik >= 1:
-				dungeon.count_energetik -=1
-				dungeon.save()
-				return dungeon
+	def take_bag_energetik(self):
+		if self.bag.energetik >= 1:
+				self.bag.energetik -=1
+				self.bag.save()
 		else:
 			raise Exception('нет энергетика данж')
 
@@ -323,7 +330,7 @@ class User():
 
 
 	def buy(self,money):
-		response = requests.post(f'https://api.vk.com/method/groups.isMember?access_token={config.vkToken}&group_id={config.group_id}&user_id={user.user.vk_id}&v=5.131&extended=0')
+		response = requests.post(f'https://api.vk.com/method/groups.isMember?access_token={config.vkToken}&group_id={config.group_id}&user_id={self.user.vk_id}&v=5.131&extended=0')
 		if response.text == '{"response":1}':
 			money *= 0.9
 		if self.user.money >= money:
@@ -339,7 +346,6 @@ class User():
 		if prime_check:
 			if self.prime_check():
 				money = ceil(money * multiply)
-
 		self.user.money = self.user.money + money
 		self.save()
 		return money
@@ -355,25 +361,21 @@ class User():
 		return xp
 
 
-	def take_dungeon_money(self, money):
-			dungeon = self.rat_in_dungeon()
-			if dungeon.money >= money:
-					dungeon.money = dungeon.money + money
-					dungeon.save()
-					return dungeon
+	def take_bag_money(self, money):
+			if self.bag.money >= money:
+					self.bag.money -= money
+					self.bag.save()
 			else:
 				raise Exception('у крысы недостаточно денег')
 			
 
-	def give_dungeon_money(self, money, prime_check = False):
-		dungeon = self.rat_in_dungeon()
+	def give_bag_money(self, money, prime_check = False):
 		multiply = 1.25
 		if prime_check:
 			if self.prime_check():
-				money =dungeon.money + ceil(money * multiply)
-		dungeon.money = dungeon.money + money
-		dungeon.save()
-		return dungeon
+				money =self.bag.money + ceil(money * multiply)
+		self.bag.money = self.bag.money + money
+		self.bag.save()
 
 
 	def take_energy(self,energy):
@@ -393,22 +395,89 @@ class User():
 
 
 	def reset_points(self):
-		self.take_beer()
 		self.user.points = (self.user.lvl-1)*2 +5
-		self.user.health_max = 5,
-		self.user.damage = 2,
-		self.user.energy_max = 5,
-		self.changable_values.health_now = 5,
-		self.changable_values.energy_now = 5,
-		self.changable_values.damage_now = 2,
+		self.user.health_max = 5
+		self.user.damage = 2
+		self.user.energy_max = 5
+		self.changable_values.health_now = 5
+		self.changable_values.energy_now = 5
+		self.changable_values.damage_now = 2
 	
 
 	def reset_evolve(self):
-		self.take_purification_potion()
 		self.inventory.evolve_stone = self.user.evolve_damage + self.user.evolve_health + self.user.evolve_energy 
-		self.changable_values.health_now = self.user.health_max,
-		self.changable_values.energy_now = self.user.energy_max,
-		self.changable_values.damage_now = self.user.damage,
+		self.user.money = self.inventory.evolve_stone * 3000
+		self.inventory.evolve_stone = 0
+		self.user.evolve_damage =0
+		self.user.evolve_health =0
+		self.user.evolve_energy =0
+		self.changable_values.health_now = self.user.health_max
+		self.changable_values.energy_now = self.user.energy_max
+		self.changable_values.damage_now = self.user.damage
+		self.changable_values.damage_multiplier = 1
+		self.changable_values.hp_multiplier= 1
+		self.changable_values.energy_multiplier =1
+		self.save()
+	
+
+	def dungeon_lvl_change(self,arg):
+		if arg == "up":
+			if self.changable_values.dungeon_lvl_now == 1:
+				self.changable_values.dungeon_lvl_now = 5
+			if self.changable_values.dungeon_lvl_now < self.user.dungeon_lvl_max:
+				self.changable_values.dungeon_lvl_now += 5
+			else:
+				raise Exception('ты еще не бывал на уровнях ниже')
+
+		elif arg == "down":
+			if self.changable_values.dungeon_lvl_now > 5:
+				self.changable_values.dungeon_lvl_now -= 5
+			if self.changable_values.dungeon_lvl_now <= 5:
+				self.changable_values.dungeon_lvl_now = 1
+			else:
+				raise Exception('Вы не можете подняться выше')
+		self.save()
+
+
+
+	def add_item_to_bag(self, item_type):
+		if item_type == 'kit':
+			if self.bag.kit < 5:
+				self.take_kit()
+				self.bag.kit += 1
+				self.bag.save()
+			else:
+				raise Exception('слишком много аптечек')
+		elif item_type == 'energetik':
+			if self.bag.energetik < 5:
+				self.take_energetics()
+				self.bag.energetik += 1
+				self.bag.save()
+			else:
+				raise Exception('слишком много энергетиков')
+		elif item_type == 'money':
+			self.take_money(100)
+			self.bag.money += 100
+			self.bag.save()
+		else:
+			raise Exception('нет такого типа предметов')
+
+
+	def remove_item_from_bag(self, item_type):
+		if item_type == 'kit':
+			self.take_bag_kit()
+			self.inventory.kit += 1
+			self.user.save()
+		elif item_type == 'energetik':
+			self.take_bag_energetik()
+			self.inventory.energetics += 1
+			self.user.save()
+		elif item_type == 'money':
+			self.take_bag_money(100)
+			self.user.money += 100
+			self.user.save()
+		else:
+			raise Exception('нет такого типа предметов')
 	
 
 	def not_fight_check(self):

@@ -23,11 +23,9 @@ def user_main_menu():
 def user_dungeon_menu(checked, hp):
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	if hp > 0:
-		if checked == 0:
-			keyboard.add_button(label="исследовать", color=VkKeyboardColor.POSITIVE)
-			keyboard.add_line()
-		keyboard.add_button(label="<", color=VkKeyboardColor.POSITIVE)
-		keyboard.add_button(label=">", color=VkKeyboardColor.POSITIVE)
+		keyboard.add_button(label="Налево", color=VkKeyboardColor.POSITIVE)
+		keyboard.add_button(label="Прямо", color=VkKeyboardColor.POSITIVE)
+		keyboard.add_button(label="Направо", color=VkKeyboardColor.POSITIVE)
 		keyboard.add_line()
 	keyboard.add_button(label="Выход", color=VkKeyboardColor.POSITIVE)
 	keyboard.add_button(label="Сумка", color=VkKeyboardColor.POSITIVE)
@@ -36,11 +34,15 @@ def user_dungeon_menu(checked, hp):
 
 def user_dungeon_enter():
 	keyboard = VkKeyboard(one_time=False, inline=False)
-	keyboard.add_button(label="Собрать сумку", color=VkKeyboardColor.PRIMARY)
+	keyboard.add_button(label="В путь", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="В путь", color=VkKeyboardColor.POSITIVE)
+	keyboard.add_button(label="Выше", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_button(label="Ниже", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Отменить поход", color=VkKeyboardColor.NEGATIVE)
+	keyboard.add_button(label="Собрать сумку", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="На улицу", color=VkKeyboardColor.PRIMARY)
+	
 	return keyboard
 
 

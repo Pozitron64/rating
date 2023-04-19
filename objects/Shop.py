@@ -42,13 +42,13 @@ class Shop():
 
 	def buy(self, product):
 		if product == 'аптечка':
-			self.dungeon.Dungeon_model = self.user.take_dungeon_money(180)
-			self.dungeon.Dungeon_model.count_kit+=1
-			self.dungeon.Dungeon_model.save()
+			self.user.take_bag_money(180)
+			self.user.bag.kit+=1
+			self.user.bag.save()
 		elif product == 'энергетик':
-			self.dungeon.Dungeon_model = self.user.take_dungeon_money(120)
-			self.dungeon.Dungeon_model.count_energetik+=1
-			self.dungeon.Dungeon_model.save()
+			self.user.take_bagn_money(120)
+			self.user.bag.energetik+=1
+			self.user.bag.save()
 
 
 	def check_product(self, product):
