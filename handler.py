@@ -18,7 +18,7 @@ import requests
 
 
 async def my_rat(vk_session, user, event_message, chat_id=None):
-	if event_message.lower() in ('мой крысюк', "моя крыса"):
+	if event_message.lower() in ('мой крысюк', "моя крыса", 'мой крыс'):
 		try:
 			user.not_dungeon_check()
 			user.not_registration_check()
@@ -733,8 +733,8 @@ async def work(vk_session, user, event_message, chat_id=None):
 	elif msg in ('завершить поиски',):
 		try:
 			work = Work(user)
-			payment = work.end()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.work_end(user,work,payment,chat_id,),chat_id)
+			payment,exp = work.end()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.work_end(user,work,payment,exp,chat_id,),chat_id)
 			if user.lvl_check()[0] == True:
 				utils.send_some_msg(vk_session,user.user.vk_id,interface.lvl_up(user,chat_id,),chat_id)
 			work.delete_model()

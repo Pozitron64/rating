@@ -1,0 +1,14 @@
+2023-04-20 20:27:31.516128 - (1062, "Duplicate entry '0' for key 'PRIMARY'")
+2023-04-20 20:35:42.141315 - <Model: Bag> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`money`, `t1`.`energetik`, `t1`.`kit` FROM `Bag` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-20 20:37:06.824677 - <Model: Bag> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`money`, `t1`.`energetik`, `t1`.`kit` FROM `Bag` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-20 20:37:26.125152 - <Model: Bag> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`money`, `t1`.`energetik`, `t1`.`kit` FROM `Bag` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-20 20:37:50.806629 - <Model: Bag> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`money`, `t1`.`energetik`, `t1`.`kit` FROM `Bag` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-20 20:53:01.561400 - (1062, "Duplicate entry '0' for key 'PRIMARY'")

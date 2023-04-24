@@ -254,11 +254,11 @@ def dungeon_shop(user, dungeon, shop, chat_id, ):
 
 def dungeon_end_fight(user, mob, result):
 	if result == 'win':
-		msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {math.ceil(mob["loot_money"] * 1.25) if user.user.premium in ("prime", "admin") else mob["loot_money"]} \n 🧀 Опыт:  {math.ceil(mob["xp"] * 1.25) if user.user.premium in ("prime", "admin") else mob["xp"]}'
+		msg = f'Вы повергли противника {mob["name"]} \n Получено: \n 🧀 Хавчик: {math.ceil(mob["loot_money"] * 1.25) if user.user.premium in ("prime", "admin") else mob["loot_money"]} \n ✨ Опыт:  {math.ceil(mob["xp"] * 1.25) if user.user.premium in ("prime", "admin") else mob["xp"]}'
 	if result == 'loss':
 		msg = f'Вы погибли😢 \n'
 	if result == 'draw':
-		msg = f'Схватка была равной, но вы погибли\n Получено: \n 🧀 Хавчик: {mob["loot_money"]} \n 🧀 Опыт: {mob["xp"]}'
+		msg = f'Схватка была равной, но вы погибли\n Получено: \n 🧀 Хавчик: {math.ceil(mob["loot_money"] * 1.25) if user.user.premium in ("prime", "admin") else mob["loot_money"]} \n ✨ Опыт:  {math.ceil(mob["xp"] * 1.25) if user.user.premium in ("prime", "admin") else mob["xp"]}'
 
 	key = keyboard.user_dungeon_continue()
 	photo = None
@@ -418,7 +418,8 @@ def evolve_menu(user, chat_id):
 
 
 def rat_evolve(user, chat_id):
-	msg = f'Ваш крыс эволюционировал'
+	cost = 3000 + (user.user.evolve_damage + user.user.evolve_health + user.user.evolve_energy) * 500
+	msg = f'Ваш крыс эволюционировал\n Стоимость эволюции - {cost}🧀'
 	key = keyboard.user_evolve_menu() if not chat_id else keyboard.chat_evolve_menu()
 	photo = None
 
@@ -521,8 +522,8 @@ def work3_start(user, work, chat_id):
 	return out
 
 
-def work_end(user, work, payment, chat_id):
-	msg = f'Поздравляю, вы успешно справились \n + {payment}🧀 \n'
+def work_end(user, work, payment, exp, chat_id):
+	msg = f'Поздравляю, вы успешно справились \n + {payment}🧀   + {exp}✨ \n'
 	key = keyboard.user_main_menu() if not chat_id else keyboard.chat_main_menu()
 	photo = None
 
@@ -723,7 +724,7 @@ def blackjeck_menu(user, chat_id):
 
 
 def inventory(user, chat_id):
-	msg = f'Ваш инвентарь: \n' + kit(user) + energetics(user) + evolve_stone(user) + beer(user)
+	msg = f'Ваш инвентарь: \n' + kit(user) + energetics(user) + beer(user) + interface_money(user)
 	key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
 	photo = None
 
@@ -749,7 +750,7 @@ def buy(user, chat_id):
 
 
 def shop(user, chat_id):
-	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 100 \n ⛽Энергетики - 150 \n \n'
+	msg = f'А я всё думал, когда же ты появишься!\n Продаем: \n 💊Аптечки - 200 \n ⛽Энергетики - 150 \n \n'
 	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
 	photo = None
 
@@ -903,6 +904,20 @@ def wrong_not_register(user, chat_id):
 	return out
 
 
+def wrong_already_register(user, chat_id):
+	msg = 'У тебя уже есть крыса\n'
+	key = keyboard.user_main_menu() if (
+			chat_id == None) else keyboard.chat_main_menu()
+	photo = None
+
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+	return out
+
+
 def wrong_name_with_spase(user, chat_id):
 	msg = 'Имя не должно содержать пробелов.\n Введите имя:\n'
 	key = None
@@ -995,7 +1010,7 @@ def wrong_no_evolve_stone(user, chat_id):
 
 
 def wrong_no_kit(user, chat_id):
-	msg = 'У вас нет аптечки, вы можете приобрести ее в магазине за 100🧀\n'
+	msg = 'У вас нет аптечки, вы можете приобрести ее в магазине за 200🧀\n'
 	key = None
 	photo = None
 
@@ -1196,7 +1211,7 @@ def start_friendly_fight(user1, user2, fight):
 
 
 def arena():
-	msg = f'Стоймость боя со слуйчайным противником 50 хавчика🧀,\n при победе ты получишь 85 хавчика🧀.\nПравила боя - https://vk.com/@theratbot-gaid'
+	msg = f'Стоимость боя со случайным противником 50 хавчика🧀,при победе ты получишь 85 хавчика🧀.\nПравила боя - https://vk.com/@theratbot-gaid'
 	key = keyboard.arena()
 	photo = None
 

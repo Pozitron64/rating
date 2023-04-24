@@ -73,21 +73,21 @@ class Casino():
 			self.user.save()
 			return [res, bet*3]
 		if res == "&#127826;&#127826;&#127826;\n":
-			self.user.user.money+=bet*3
+			self.user.user.money+=bet
 			self.user.save()
 			return [res, bet]
 		if res == "&#127819;&#127819;&#127819;\n":
-			self.user.user.money+=bet
+			self.user.user.money+=bet*5
 			self.user.save()
 			return [res, bet*5]
 		if res == "&#128142;&#128142;&#128142;\n":
-			self.user.user.money+=bet*5
-			self.user.save()
-			return [res, "бриллианты"]
-		if res == "&#128176;&#128176;&#128176;\n":
 			self.user.user.money+=bet*10
 			self.user.save()
 			return [res, bet*10]
+		if res == "&#128176;&#128176;&#128176;\n":
+			self.user.user.money+=bet*100
+			self.user.save()
+			return [res, bet*100]
 		if res == "&#128001;&#128001;&#128001;\n":
 			win =  Const().get(name='jackpot')
 			prize = win.values

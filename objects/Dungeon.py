@@ -40,9 +40,6 @@ class Dungeon():
 			Dungeon_model().create(
 			vk_id = self.user.user.vk_id,
 			date_start = datetime.now(),
-			money = 0,
-			count_energetik = 0,
-			count_kit = 0,
 			id_room = self.room,
 			id_shop = 0,
 			)
@@ -62,19 +59,19 @@ class Dungeon():
 
 	def next_room(self):
 		self.started_check()
-		if self.user.changable_values.health_now > 0:
-			if self.room.checked == 1:
-				self.room.checked = 0
-				self.room.id_message_now= random.choice(list(messages.keys()))
-				self.room.id_message_left = random.choice(list(messages.keys()))
-				self.room.id_message_right =random.choice(list(messages.keys()))
-				# self.message = messages[f'{self.room.id_message_now}']
-				# self.room.status_room = self.find_status_room(self.message)
-				self.room.save()
-			else:
-				raise Exception('не закончил действие в этой комнате')
+		# if self.user.changable_values.health_now > 0:
+		if self.room.checked == 1:
+			self.room.checked = 0
+			self.room.id_message_now= random.choice(list(messages.keys()))
+			self.room.id_message_left = random.choice(list(messages.keys()))
+			self.room.id_message_right =random.choice(list(messages.keys()))
+			# self.message = messages[f'{self.room.id_message_now}']
+			# self.room.status_room = self.find_status_room(self.message)
+			self.room.save()
 		else:
-			raise Exception('Нет хп для продолжения')
+			raise Exception('не закончил действие в этой комнате')
+		# else:
+		# 	raise Exception('Нет хп для продолжения')
 
 
 	def find_status_room(self,message):
@@ -135,10 +132,10 @@ class Dungeon():
 
 			self.user.give_bag_money(money)
 			if item == 'аптечка':
-				self.Dungeon_model.count_kit+=1
+				self.user.bag.kit+=1
 			if item == 'энергетик':
-				self.Dungeon_model.count_energetik+=1
-
+				self.user.bag.energetik+=1
+			self.user.save()
 			# money = self.Dungeon_model.money
 			self.Dungeon_model.save()
 

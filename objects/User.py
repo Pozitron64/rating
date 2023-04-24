@@ -91,6 +91,7 @@ class User():
 			)
 	
 			Bag().create(
+				vk_id=user_id,
 				kit = 0,
 				energetik =0,
 				money = 0,
@@ -101,7 +102,7 @@ class User():
 			# 	vk_id=user_id,
 			# 	count_evolve_stone = 0,
 			# )
-			# return Character().get(vk_id=user_id)
+			return Character().get(vk_id=user_id)
 
 
 	def get_character_by_name(self, name):
@@ -552,6 +553,30 @@ class User():
 		if 'fight' in args:
 			if self.user.status in ('fight','fight_mob'):
 				raise Exception('крыса дерется')
+			
+	def delete(self):
+		try:
+			self.user.delete_instance()
+		except:
+			pass
+		try:
+			self.changable_values.delete_instance()
+		except:
+			pass
+		try:
+			self.appearance.delete_instance()
+		except:
+			pass
+		try:
+			self.bag.delete_instance()
+		except:
+			pass
+		try:
+			self.inventory.delete_instance()
+		except:
+			pass
+
+
 			
 
 	

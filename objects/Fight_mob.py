@@ -152,6 +152,9 @@ class Fight_mob():
 				user.rat_in_dungeon()
 				user.changable_values.health_now = 0
 				user.user.status = "wait"
+				user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
+				user.give_xp(mobs[self.fight_mob.name]['xp'],True)
+				user.lvl_check()
 				user.save()
 				self.delete_model()
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface(message))
@@ -159,6 +162,9 @@ class Fight_mob():
 			except :
 				user.changable_values.health_now = 0
 				user.user.status = "wait"
+				user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
+				user.give_xp(mobs[self.fight_mob.name]['xp'],True)
+				user.lvl_check()
 				user.save()
 				self.delete_model()
 				message += f"\nМежду {user.user.name} и {mobs[self.fight_mob.name]['name']} случилась ничья"
@@ -170,8 +176,8 @@ class Fight_mob():
 				user.rat_in_dungeon()
 				user.user.status = "wait"
 				dungeon = Dungeon(user, vk_session)
-				dungeon.Dungeon_model = user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
-				user.give_xp(mobs[self.fight_mob.name]['xp'])
+				user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
+				user.give_xp(mobs[self.fight_mob.name]['xp'],True)
 				user.lvl_check()
 				dungeon.save()
 				user.save()
@@ -180,8 +186,8 @@ class Fight_mob():
 				utils.send_some_msg(vk_session, user.user.vk_id, interface.dungeon_end_fight(user,mobs[self.fight_mob.name],"win"))
 			except :
 				user.user.status = "wait"
-				dungeon.Dungeon_model = user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
-				user.give_xp(mobs[self.fight_mob.name]['xp'])
+				user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
+				user.give_xp(mobs[self.fight_mob.name]['xp'],True)
 				user.lvl_check()
 				user.save()
 				self.delete_model()

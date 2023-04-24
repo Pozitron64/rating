@@ -10,7 +10,7 @@ from model.Fight_mob_model import Fight_mob_model
 
 
 def main():
-	regen_value=10
+
 
 
 	user = Character().select(Character.vk_id, Character.premium, Character.health_max, Character.energy_max)
@@ -49,7 +49,7 @@ def main():
 			pass
 
 
-
+		regen_value=10
 		# проверка на премиум
 		if i.premium in ("prime","admin"):
 			regen_value=5

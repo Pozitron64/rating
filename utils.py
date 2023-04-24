@@ -153,6 +153,8 @@ def exceptions(vk_session, user, chat_id, exception, dungeon =0):
 		send_some_msg(vk_session, user.user.vk_id, interface.wrong_long_name(user, chat_id), chat_id)
 	if ('крыса еще не зарегистрирована') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.wrong_not_register(user, chat_id), chat_id)
+	if ('крыса уже заригестрирована') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.wrong_already_register(user, chat_id), chat_id)
 	if ('такая крыса уже есть') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.wrong_name_already_exists(user, chat_id), chat_id)
 	if ('неверная ставка') in exception.args:
