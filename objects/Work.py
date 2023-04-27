@@ -59,22 +59,19 @@ class Work():
 		self.time_check()
 		if self.work.status_work in ('work1'):
 			money = self.user.give_money(self.work1_payment,True)
+			xp = self.user.give_xp(self.work1_xp,True)
 			self.user.save()	
-			self.user.give_xp(self.work1_xp,True) 
-			self.user.save()	
-			return money,self.work1_xp
+			return money,xp
 		if self.work.status_work in ('work2'):
 			money =self.user.give_money(self.work2_payment,True)
+			xp = self.user.give_xp(self.work2_xp,True) 
 			self.user.save()	
-			self.user.give_xp(self.work2_xp,True) 
-			self.user.save()	
-			return money,self.work2_xp
+			return money,xp
 		if self.work.status_work in ('work3'):
-			self.user.give_xp(self.work3_xp,True) 
-			self.user.save()	
+			xp = self.user.give_xp(self.work3_xp,True) 
 			money = self.user.give_money(self.work3_payment,True)
 			self.user.save()	
-			return money,self.work3_xp
+			return money, xp
 
 
 	def time_check(self):

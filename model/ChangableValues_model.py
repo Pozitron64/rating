@@ -11,5 +11,6 @@ class ChangableValues_model(BaseModel):
 	hp_multiplier = FloatField(column_name='hp_multiplier')
 	energy_multiplier = FloatField(column_name='energy_multiplier')
 	dungeon_lvl_now = IntegerField( column_name='dungeon_lvl_now')
+	injury = IntegerField( column_name='injury')
 	class Meta:
 		table_name = "ChangableValues_model"

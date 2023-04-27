@@ -209,6 +209,13 @@ class User():
 				self.save()
 				return [True,22000]
 			return [False,22000]
+		elif self.user.lvl == 10:
+			if self.user.xp >= 40000:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,40000]
+			return [False,40000]
 		else:
 			return False
 
@@ -224,14 +231,14 @@ class User():
 		self.take_money(cost)
 		if evolve_params == 'energy':
 			self.user.evolve_energy +=1
-			self.changable_values.energy_multiplier += 0.1	
+			self.changable_values.energy_multiplier = round(self.changable_values.energy_multiplier+0.1,2)
 		if evolve_params == 'health':
 			self.user.evolve_health +=1
-			self.changable_values.hp_multiplier += 0.1
+			self.changable_values.hp_multiplier = round(self.changable_values.hp_multiplier+0.1,2)
 		if evolve_params == 'damage':
 			self.user.evolve_damage +=1
 			self.changable_values.damage_now = self.user.damage
-			self.changable_values.damage_multiplier += 0.1
+			self.changable_values.damage_multiplier = round(self.changable_values.damage_multiplier+0.1,2)
 		self.save()
 
 
@@ -254,12 +261,12 @@ class User():
 
 
 	def hp_regen(self):
-		self.changable_values.health_now =ceil(self.user.health_max * self.changable_values.hp_multiplier)
+		self.changable_values.health_now =ceil(self.user.health_max * self.changable_values.hp_multiplier * (10-self.changable_values.injury) / 10)
 		self.save()
 
 
 	def energy_regen(self):
-		self.changable_values.energy_now =ceil(self.user.energy_max * self.changable_values.energy_multiplier)
+		self.changable_values.energy_now =ceil(self.user.energy_max * self.changable_values.energy_multiplier * (10-self.changable_values.injury) / 10)
 		self.save()
 
 

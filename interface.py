@@ -1150,13 +1150,13 @@ def waiting_fight(user):
 def start_fight(user1, user2):
 	msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
 		  f'Характеристики {user1.user.name}\n' \
-		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
-		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n' \
+		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier * (10 - user1.changable_values.injury) / 10)} \n ' \
+		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
+		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
 		  f'Характеристики {user2.user.name}\n' \
-		  f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
-		  f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
-		  f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
+		  f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
+		  f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
+		  f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier * (10 - user2.changable_values.injury) / 10)} \n'
 	key = keyboard.user_fight_attack_menu()
 	photo = None
 
@@ -1171,9 +1171,9 @@ def start_fight(user1, user2):
 def start_fight_with_mob(user1, mob):
 	msg = f'Бой между {user1.user.name} и {mobs[mob]["name"]} начался\n\n' \
 		  f'-----Характеристики {user1.user.name}\n' \
-		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
-		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n\n' \
+		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier * (10 - user1.changable_values.injury) / 10)} \n ' \
+		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
+		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier * (10 - user1.changable_values.injury) / 10)} \n\n' \
 		  f'-----Характеристики {mobs[mob]["name"]}\n' \
 		  f'&#128298; Урон: {mobs[mob]["damage"]} / {mobs[mob]["damage"]} \n' \
 		  f'&#10084; Здоровье: {mobs[mob]["hp"]} / {mobs[mob]["hp"]} \n' \
@@ -1192,13 +1192,13 @@ def start_fight_with_mob(user1, mob):
 def start_friendly_fight(user1, user2, fight):
 	msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n\n' \
 		  f'-----Характеристики {user1.user.name}\n' \
-		  f'&#128298; Урон: {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} \n ' \
-		  f'&#10084; Здоровье: {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} \n' \
-		  f'&#9889; Энергия: {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} \n\n' \
+		  f'&#128298; Урон: {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier * (10 - user1.changable_values.injury)/ 10)} \n ' \
+		  f'&#10084; Здоровье: {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
+		  f'&#9889; Энергия: {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier * (10 - user1.changable_values.injury) / 10)} \n\n' \
 		  f'-----Характеристики {user2.user.name}\n' \
-		  f'&#128298; Урон: {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} \n' \
-		  f'&#10084; Здоровье: {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} \n' \
-		  f'&#9889; Энергия: {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} \n'
+		  f'&#128298; Урон: {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
+		  f'&#10084; Здоровье: {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
+		  f'&#9889; Энергия: {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier * (10 - user2.changable_values.injury) / 10)} \n'
 	key = keyboard.user_fight_attack_menu()
 	photo = None
 
@@ -1455,13 +1455,13 @@ def interface_damage(user):
 
 
 def interface_health(user):
-	msg = f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max * user.changable_values.hp_multiplier)}\n" + utils.indecators_view(
+	msg = f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max * user.changable_values.hp_multiplier * (10-user.changable_values.injury) / 10)}\n" + utils.indecators_view(
 		user.changable_values.health_now, math.ceil(user.user.health_max * user.changable_values.hp_multiplier))
 	return msg
 
 
 def interface_energy(user):
-	return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max * user.changable_values.energy_multiplier)}\n" + utils.indecators_view(
+	return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max * user.changable_values.energy_multiplier * (10-user.changable_values.injury) / 10)}\n" + utils.indecators_view(
 		user.changable_values.energy_now, math.ceil(user.user.energy_max * user.changable_values.energy_multiplier))
 
 
@@ -1506,4 +1506,4 @@ def messasge_right(dungeon):
 
 
 def message_now(dungeon):
-	return f"&#128682;Дверь спереди: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"
+	return f"&#128682;Дверь напротив: {dungeon.get_message_text(dungeon.room.id_message_now)}\n"

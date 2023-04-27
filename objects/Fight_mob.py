@@ -25,7 +25,7 @@ class Fight_mob():
 			self.status_check_mob_start(user)
 			if self.fight_mob is None:
 				user.user.status = "fight_mob"
-				user.changable_values.damage_now = math.ceil(user.user.damage * user.changable_values.damage_multiplier)
+				user.changable_values.damage_now = math.ceil(user.user.damage * user.changable_values.damage_multiplier * (10 - user.changable_values.injury) / 10)
 				user.save()
 				Fight_mob_model().create(
 					vk_id=user.user.vk_id,
@@ -131,9 +131,9 @@ class Fight_mob():
 		user.save()
 		self.fight_mob.save()
 		message += f'Характеристики {user.user.name}\n' \
-				   f'&#128298; Урон: {user.changable_values.damage_now} / {math.ceil(user.user.damage * user.changable_values.damage_multiplier)} \n ' \
-				   f'&#10084; Здоровье: {user.changable_values.health_now} / {math.ceil(user.user.health_max * user.changable_values.hp_multiplier)} \n' \
-				   f'&#9889; Энергия: {user.changable_values.energy_now} / {math.ceil(user.user.energy_max * user.changable_values.energy_multiplier)} \n' \
+				   f'&#128298; Урон: {user.changable_values.damage_now} / {math.ceil(user.user.damage * user.changable_values.damage_multiplier * (10 - user.changable_values.injury) / 10)} \n ' \
+				   f'&#10084; Здоровье: {user.changable_values.health_now} / {math.ceil(user.user.health_max * user.changable_values.hp_multiplier * (10 - user.changable_values.injury) / 10)} \n' \
+				   f'&#9889; Энергия: {user.changable_values.energy_now} / {math.ceil(user.user.energy_max * user.changable_values.energy_multiplier * (10 - user.changable_values.injury )/ 10)} \n' \
 				   f'Характеристики {mobs[self.fight_mob.name]["name"]}\n' \
 				   f'&#128298; Урон: {self.fight_mob.damage} / {mobs[self.fight_mob.name]["damage"]} \n' \
 				   f'&#10084; Здоровье: {self.fight_mob.hp} / {mobs[self.fight_mob.name]["hp"]} \n' \
@@ -154,6 +154,8 @@ class Fight_mob():
 				user.user.status = "wait"
 				user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
 				user.give_xp(mobs[self.fight_mob.name]['xp'],True)
+				if user.changable_values.injury < 9:
+					user.changable_values.injury +=1
 				user.lvl_check()
 				user.save()
 				self.delete_model()
@@ -164,6 +166,8 @@ class Fight_mob():
 				user.user.status = "wait"
 				user.give_bag_money(mobs[self.fight_mob.name]['loot_money'],True)
 				user.give_xp(mobs[self.fight_mob.name]['xp'],True)
+				if user.changable_values.injury < 9:
+					user.changable_values.injury +=1
 				user.lvl_check()
 				user.save()
 				self.delete_model()
@@ -196,6 +200,8 @@ class Fight_mob():
 
 		if user.changable_values.health_now <= 0 and self.fight_mob.hp > 0:
 			user.changable_values.health_now = 0
+			if user.changable_values.injury < 9:
+				user.changable_values.injury +=1
 			user.user.status = "wait"
 			user.save()
 			self.delete_model()
@@ -256,10 +262,10 @@ class Fight_mob():
 				attack = [5, "голову"]
 			if self.fight_mob.energy <= user.changable_values.damage_now:
 				attack.append(7)
-				attack.append("голову")
+				attack.append("ноги")
 			else:
 				attack.append(5)
-				attack.append("голову")
+				attack.append("ноги")
 			attack.append(math.ceil((user.changable_values.damage_now - 1) / 5))
 			attack.append("тело")
 			return self.random_kick(attack)

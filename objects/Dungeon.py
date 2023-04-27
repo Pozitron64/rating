@@ -179,6 +179,9 @@ class Dungeon():
 			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.7), 2))
 			self.user.changable_values.health_now = max(self.user.changable_values.health_now - health_damage,0)
 			self.user.changable_values.energy_now = max(self.user.changable_values.energy_now - energy_damage,0)
+			if self.user.changable_values.health_now == 0 and self.user.changable_values.injury < 9:
+				self.user.changable_values.injury +=1
+
 			self.user.save()
 			return ['trap',health_damage,energy_damage]
 
@@ -217,6 +220,8 @@ class Dungeon():
 		if self.room.status_room == 'stairs':
 			if self.user.changable_values.dungeon_lvl_now < 999:
 				self.user.changable_values.dungeon_lvl_now += 1
+				if self.user.user.dungeon_lvl_max < self.user.changable_values.dungeon_lvl_now:
+					self.user.user.dungeon_lvl_max = self.user.changable_values.dungeon_lvl_now
 				self.next_room()
 				# self.room.status_room = self.find_status_room(self.message)
 				# self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
@@ -253,27 +258,28 @@ class Dungeon():
 	def exit(self):
 		self.started_check()
 		money =self.user.bag.money
-		if self.user.changable_values.health_now <=0:
-			multiply =0.2
-			if self.user.prime_check():
-				multiply = 0.4
-			self.user.user.money += ceil(money*multiply)
-			money = ceil(money*multiply)
+		# if self.user.changable_values.health_now <=0:
+		# 	multiply =0.2
+		# 	if self.user.prime_check():
+		# 		multiply = 0.4
+		# 	self.user.user.money += ceil(money*multiply)
+		# 	money = ceil(money*multiply)
 
-		elif self.room.status_room =='stairs':
+		if self.room.status_room =='stairs':
 			self.user.inventory.kit+= self.user.bag.kit
 			self.user.inventory.energetics += self.user.bag.energetik
 			self.user.user.money += money
-	
 		else: 
-			multiply = 0.7
-			if self.user.prime_check():
-				multiply = 0.85
-			money = ceil(money*multiply)
-			self.user.user.money += ceil(money*multiply)
-			self.user.inventory.kit+= self.user.bag.kit
-			self.user.inventory.energetics += self.user.bag.energetik
-		
+			money = 0
+		# else: 
+		# 	multiply = 0.7
+		# 	if self.user.prime_check():
+		# 		multiply = 0.85
+		# 	money = ceil(money*multiply)
+		# 	self.user.user.money += money
+		# 	self.user.inventory.kit+= self.user.bag.kit
+		# 	self.user.inventory.energetics += self.user.bag.energetik
+		self.user.changable_values.injury = 0
 		self.user.bag.kit=0
 		self.user.bag.energetik=0
 		self.user.bag.money=0
