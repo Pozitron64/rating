@@ -248,6 +248,28 @@ class Fight_mob():
 					attack.append(math.ceil((user.changable_values.damage_now - 1) / 6))
 					attack.append("тело")
 			return self.random_kick(attack)
+		if style == "chiter":
+			if user.changable_values.energy_now > 0:
+				if self.fight_mob.damage >= user.changable_values.energy_now:
+					attack = [5, "ноги"]
+				else:
+					attack = [3, "ноги"]
+				if self.fight_mob.damage >= user.changable_values.health_now:
+					attack.append(7)
+					attack.append("голову")
+				else:
+					attack.append(3)
+					attack.append("голову")
+				attack.append(math.ceil((user.changable_values.damage_now - 1) / 3))
+				attack.append("тело")
+			else:
+				if self.fight_mob.damage >= user.changable_values.health_now:
+					attack = [1, "голову"]
+				else:
+					attack = [8, "голову"]
+					attack.append(math.ceil((user.changable_values.damage_now - 1) / 6))
+					attack.append("тело")
+			return self.random_kick(attack)
 
 	def behaviour_defend(self, style):
 		user = User(self.fight_mob.vk_id)
@@ -257,17 +279,29 @@ class Fight_mob():
 
 		if style == "default":
 			if self.fight_mob.hp <= user.changable_values.damage_now:
-				attack = [9, "голову"]
+				attack = [1, "голову"]
 			else:
-				attack = [5, "голову"]
-			if self.fight_mob.energy <= user.changable_values.damage_now:
-				attack.append(7)
-				attack.append("ноги")
+				attack = [1, "ноги"]
+			# attack.append(math.ceil((user.changable_values.damage_now - 1) / 5))
+			# attack.append("тело")
+			return self.random_kick(attack)
+
+		if style == "chiter":
+			if 6 > random.randrange(1, 10):
+				attack = [1, self.fight_mob.attack_player]
 			else:
-				attack.append(5)
-				attack.append("ноги")
-			attack.append(math.ceil((user.changable_values.damage_now - 1) / 5))
-			attack.append("тело")
+				if self.fight_mob.hp <= user.changable_values.damage_now:
+					attack = [9, "голову"]
+				else:
+					attack = [5, "голову"]
+					if self.fight_mob.energy <= user.changable_values.damage_now:
+						attack.append(7)
+						attack.append("ноги")
+					else:
+						attack.append(5)
+						attack.append("ноги")
+				attack.append(math.ceil((user.changable_values.damage_now - 1) / 5))
+				attack.append("тело")
 			return self.random_kick(attack)
 
 	def random_kick(self, data):
