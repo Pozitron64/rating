@@ -11,6 +11,7 @@ from math import ceil
 from random import randint
 from random import choice
 from foto import config_foto
+from model.Fight_model import Fight_model
 from objects.Work import Work
 from model.Dungeon_model import Dungeon_model
 
@@ -210,12 +211,19 @@ class User():
 				return [True,22000]
 			return [False,22000]
 		elif self.user.lvl == 10:
-			if self.user.xp >= 40000:
+			if self.user.xp >= 48400:
 				self.user.lvl+=1
 				self.user.points+=2
 				self.save()
-				return [True,40000]
-			return [False,40000]
+				return [True,48400]
+			return [False,48400]
+		elif self.user.lvl == 11:
+			if self.user.xp >= 106480:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,106480]
+			return [False,106480]
 		else:
 			return False
 
@@ -493,8 +501,12 @@ class User():
 	
 
 	def not_fight_check(self):
-		if self.user.status in ('fight','fight_mob'):
+		try:
+			Fight_model().get(vk_id = self.user.vk_id)
 			raise Exception('крыса дерется')
+		except Exception as e:
+			if 'крыса дерется' in e.args:
+				raise Exception('крыса дерется')
 
 
 	def not_name_change_check(self):
@@ -510,7 +522,13 @@ class User():
 
 	def not_dungeon_check(self):
 		try:
-			dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
+			dungeon_model = Dungeon_model().get(vk_id1 = self.user.vk_id)
+			raise Exception('крыса в подземелье')
+		except Exception as e:
+			if 'крыса в подземелье' in e.args:
+				raise Exception('крыса в подземелье')
+		try:
+			dungeon_model = Dungeon_model().get(vk_id2 = self.user.vk_id)
 			raise Exception('крыса в подземелье')
 		except Exception as e:
 			if 'крыса в подземелье' in e.args:
@@ -558,8 +576,18 @@ class User():
 				raise Exception('крыса меняет имя')
 			
 		if 'fight' in args:
-			if self.user.status in ('fight','fight_mob'):
+			try:
+				Fight_model().get(vk_id1 = self.user.vk_id)
 				raise Exception('крыса дерется')
+			except Exception as e:
+				if 'крыса дерется' in e.args:
+					raise Exception('крыса дерется')
+			try:
+				Fight_model().get(vk_id2 = self.user.vk_id)
+				raise Exception('крыса дерется')
+			except Exception as e:
+				if 'крыса дерется' in e.args:
+					raise Exception('крыса дерется')
 			
 	def delete(self):
 		try:

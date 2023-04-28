@@ -131,9 +131,9 @@ class Fight_mob():
 		user.save()
 		self.fight_mob.save()
 		message += f'Характеристики {user.user.name}\n' \
-				   f'&#128298; Урон: {user.changable_values.damage_now} / {math.ceil(user.user.damage * user.changable_values.damage_multiplier * (10 - user.changable_values.injury) / 10)} \n ' \
-				   f'&#10084; Здоровье: {user.changable_values.health_now} / {math.ceil(user.user.health_max * user.changable_values.hp_multiplier * (10 - user.changable_values.injury) / 10)} \n' \
-				   f'&#9889; Энергия: {user.changable_values.energy_now} / {math.ceil(user.user.energy_max * user.changable_values.energy_multiplier * (10 - user.changable_values.injury )/ 10)} \n' \
+				   f'&#128298; Урон: {user.changable_values.damage_now} / {math.ceil(user.user.damage * user.changable_values.damage_multiplier) } \n ' \
+				   f'&#10084; Здоровье: {user.changable_values.health_now} / {math.ceil(user.user.health_max * user.changable_values.hp_multiplier)} \n' \
+				   f'&#9889; Энергия: {user.changable_values.energy_now} / {math.ceil(user.user.energy_max * user.changable_values.energy_multiplier )} \n' \
 				   f'Характеристики {mobs[self.fight_mob.name]["name"]}\n' \
 				   f'&#128298; Урон: {self.fight_mob.damage} / {mobs[self.fight_mob.name]["damage"]} \n' \
 				   f'&#10084; Здоровье: {self.fight_mob.hp} / {mobs[self.fight_mob.name]["hp"]} \n' \

@@ -103,6 +103,7 @@ class BlackJack:
 			return "draw"
 		elif self.win_chek() == "loss":
 			return "loss"
+		else: return "loss"
 
 
 	def bust_check(self):
