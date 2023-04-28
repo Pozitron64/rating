@@ -71,6 +71,12 @@ def user_dungeon_bag2():
 	return keyboard
 
 
+def opponent_out():
+	keyboard = VkKeyboard(inline=False)
+	keyboard.add_button(label="Соперник вышел", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
 def user_dungeon_continue():
 	keyboard = VkKeyboard(one_time=False, inline=False)
 	keyboard.add_button(label="Продолжить", color=VkKeyboardColor.POSITIVE)

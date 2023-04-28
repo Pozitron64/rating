@@ -306,12 +306,16 @@ class Fight():
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
 						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 							self.check_round(vk_session)
+						else:
+							utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move())
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
 				elif self.fight.defend1 not in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 					self.fight.defend1 = msg
 					if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 						self.check_round(vk_session)
+					else:
+						utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move())
 			elif self.fight.vk_id2 == user.user.vk_id:
 				self.fight.last_ection_time2 = datetime.now()
 				if self.fight.attack2 not in ('голову', 'тело', 'ноги', 'голова'):
@@ -321,12 +325,16 @@ class Fight():
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
 						if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 							self.check_round(vk_session)
+						else:
+							utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move())
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
 				elif self.fight.defend2 not in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 					self.fight.defend2 = msg
 					if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 						self.check_round(vk_session)
+					else:
+						utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move())
 		if self.fight.status_fight == "friendly":
 			if self.fight.vk_id1 == user.user.vk_id:
 				if self.fight.attack1 not in ('голову', 'тело', 'ноги', 'голова'):
@@ -336,27 +344,34 @@ class Fight():
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
 						if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 							self.check_round(vk_session)
+						else:
+							utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move_friendly_fight())
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
 				elif self.fight.defend1 not in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 					self.fight.defend1 = msg
 					if self.fight.defend2 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 						self.check_round(vk_session)
+					else:
+						utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move_friendly_fight())
 			elif self.fight.vk_id2 == user.user.vk_id:
 				if self.fight.attack2 not in ('голову', 'тело', 'ноги', 'голова'):
 					self.fight.attack2 = msg
 					if self.fight.energy_friendly2 <= 0:
 						self.fight.defend2 = "ничего"
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.none_defend_fight())
-
 						if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 							self.check_round(vk_session)
+						else:
+							utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move_friendly_fight())
 					else:
 						utils.send_some_msg(vk_session, user.user.vk_id, interface.defend_fight())
 				elif self.fight.defend2 not in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 					self.fight.defend2 = msg
 					if self.fight.defend1 in ('голову', 'тело', 'ноги', 'ничего', 'голова'):
 						self.check_round(vk_session)
+					else:
+						utils.send_some_msg(vk_session, user.user.vk_id, interface.waiting_move_friendly_fight())
 		self.save()
 
 	def check_round(self, vk_session):

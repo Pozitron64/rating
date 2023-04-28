@@ -618,10 +618,11 @@ async def kick_fight(vk_session, user, event_message, chat_id=None):
 				event_message = 'голову'
 			duel = Fight(user)
 			fight = Fight_mob(user)
-			if duel.fight is not None:
-				duel.kick_fight(user, vk_session, event_message.lower())
-			elif fight.fight_mob is not None:
+			if fight.fight_mob is not None:
 				fight.kick_fight(user, vk_session, event_message.lower())
+			elif duel.fight is not None:
+				duel.kick_fight(user, vk_session, event_message.lower())
+
 		except Exception as exception:
 			utils.exceptions(vk_session, user, chat_id, exception)
 

@@ -71,6 +71,19 @@ def res_after_barber(user, chat_id, vk_session):
 	return out
 
 
+def waiting_move():
+	msg = 'Подожди хода соперника\n'
+	key = keyboard.opponent_out()
+	photo = None
+
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+	return out
+
+
 def street(user, chat_id):
 	msg = 'Куда пойдем?\n'
 	key = keyboard.user_main_menu() if (
@@ -1136,6 +1149,19 @@ def wrong_rat_evolve(user, chat_id):
 
 def waiting_fight(user):
 	msg = f'Ожидание соперника...'
+	key = keyboard.cancel_fight()
+	photo = None
+
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+	return out
+
+
+def waiting_move_friendly_fight():
+	msg = f'Ожидание хода соперника'
 	key = keyboard.cancel_fight()
 	photo = None
 
