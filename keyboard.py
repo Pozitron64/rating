@@ -140,8 +140,6 @@ def user_shop_menu():
 	keyboard.add_line()
 	keyboard.add_button(label="Купить энергетик", color=VkKeyboardColor.PRIMARY)
 	keyboard.add_line()
-	keyboard.add_button(label="Купить камень эволюции", color=VkKeyboardColor.POSITIVE)
-	keyboard.add_line()
 	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
 	return keyboard
 

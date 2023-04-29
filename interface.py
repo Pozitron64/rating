@@ -751,7 +751,7 @@ def inventory(user, chat_id):
 
 def buy(user, chat_id):
 	msg = f'Товар добавлен в ваш инвентарь\n'
-	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
+	key = None
 	photo = None
 
 	out = {
