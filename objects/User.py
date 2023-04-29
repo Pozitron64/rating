@@ -141,7 +141,7 @@ class User():
 				else:
 					raise Exception('имя с пробелами')
 			else:
-				raise Exception('слишком длинное имя')
+				raise Exception('слишком длиное имя')
 		else:
 			raise Exception('крыса не меняет имя')
 
@@ -211,19 +211,12 @@ class User():
 				return [True,22000]
 			return [False,22000]
 		elif self.user.lvl == 10:
-			if self.user.xp >= 48400:
+			if self.user.xp >= 40000:
 				self.user.lvl+=1
 				self.user.points+=2
 				self.save()
-				return [True,48400]
-			return [False,48400]
-		elif self.user.lvl == 11:
-			if self.user.xp >= 106480:
-				self.user.lvl+=1
-				self.user.points+=2
-				self.save()
-				return [True,106480]
-			return [False,106480]
+				return [True,40000]
+			return [False,40000]
 		else:
 			return False
 
@@ -444,7 +437,7 @@ class User():
 		if arg == "up":
 			if self.changable_values.dungeon_lvl_now == 1:
 				self.changable_values.dungeon_lvl_now = 5
-			if self.changable_values.dungeon_lvl_now < self.user.dungeon_lvl_max:
+			elif self.changable_values.dungeon_lvl_now < self.user.dungeon_lvl_max:
 				self.changable_values.dungeon_lvl_now += 5
 			else:
 				raise Exception('ты еще не бывал на уровнях ниже')
@@ -452,7 +445,7 @@ class User():
 		elif arg == "down":
 			if self.changable_values.dungeon_lvl_now > 5:
 				self.changable_values.dungeon_lvl_now -= 5
-			if self.changable_values.dungeon_lvl_now <= 5:
+			elif self.changable_values.dungeon_lvl_now <= 5:
 				self.changable_values.dungeon_lvl_now = 1
 			else:
 				raise Exception('Вы не можете подняться выше')
@@ -502,7 +495,13 @@ class User():
 
 	def not_fight_check(self):
 		try:
-			Fight_model().get(vk_id = self.user.vk_id)
+			Fight_model().get(vk_id1=self.user.vk_id)
+			raise Exception('крыса дерется')
+		except Exception as e:
+			if 'крыса дерется' in e.args:
+				raise Exception('крыса дерется')
+		try:
+			Fight_model().get(vk_id2=self.user.vk_id)
 			raise Exception('крыса дерется')
 		except Exception as e:
 			if 'крыса дерется' in e.args:
@@ -522,13 +521,7 @@ class User():
 
 	def not_dungeon_check(self):
 		try:
-			dungeon_model = Dungeon_model().get(vk_id1 = self.user.vk_id)
-			raise Exception('крыса в подземелье')
-		except Exception as e:
-			if 'крыса в подземелье' in e.args:
-				raise Exception('крыса в подземелье')
-		try:
-			dungeon_model = Dungeon_model().get(vk_id2 = self.user.vk_id)
+			dungeon_model = Dungeon_model().get(vk_id = self.user.vk_id)
 			raise Exception('крыса в подземелье')
 		except Exception as e:
 			if 'крыса в подземелье' in e.args:
@@ -577,13 +570,13 @@ class User():
 			
 		if 'fight' in args:
 			try:
-				Fight_model().get(vk_id1 = self.user.vk_id)
+				Fight_model().get(vk_id1=self.user.vk_id)
 				raise Exception('крыса дерется')
 			except Exception as e:
 				if 'крыса дерется' in e.args:
 					raise Exception('крыса дерется')
 			try:
-				Fight_model().get(vk_id2 = self.user.vk_id)
+				Fight_model().get(vk_id2=self.user.vk_id)
 				raise Exception('крыса дерется')
 			except Exception as e:
 				if 'крыса дерется' in e.args:
