@@ -201,7 +201,7 @@ mobs = {
 		"loot_money": 70,
 		"xp": 35,
 		"min_appearance_level": 90,
-		"max_appearance_level": 150,
+		"max_appearance_level": 180,
 		"foto_id": 457240808,
 	},
 	"hydrolodon": {

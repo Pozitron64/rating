@@ -141,7 +141,7 @@ class User():
 				else:
 					raise Exception('имя с пробелами')
 			else:
-				raise Exception('слишком длиное имя')
+				raise Exception('слишком длинное имя')
 		else:
 			raise Exception('крыса не меняет имя')
 
