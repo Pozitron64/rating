@@ -2,6 +2,7 @@ import requests
 from model.Bag import Bag
 from model.Character import Character
 from model.ChangableValues_model import ChangableValues_model
+from model.Fight_mob_model import Fight_mob_model
 # from model.Checks import Checks
 from model.Inventory_model import Inventory_model
 from model.Appearance_model import Appearance_model
@@ -506,6 +507,12 @@ class User():
 		except Exception as e:
 			if 'крыса дерется' in e.args:
 				raise Exception('крыса дерется')
+		try:
+			Fight_mob_model().get(vk_id=self.user.vk_id)
+			raise Exception('крыса дерется')
+		except Exception as e:
+			if 'крыса дерется' in e.args:
+				raise Exception('крыса дерется')
 
 
 	def not_name_change_check(self):
@@ -577,6 +584,12 @@ class User():
 					raise Exception('крыса дерется')
 			try:
 				Fight_model().get(vk_id2=self.user.vk_id)
+				raise Exception('крыса дерется')
+			except Exception as e:
+				if 'крыса дерется' in e.args:
+					raise Exception('крыса дерется')
+			try:
+				Fight_mob_model().get(vk_id=self.user.vk_id)
 				raise Exception('крыса дерется')
 			except Exception as e:
 				if 'крыса дерется' in e.args:
