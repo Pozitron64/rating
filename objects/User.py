@@ -11,9 +11,9 @@ from math import ceil
 from random import randint
 from random import choice
 from foto import config_foto
-from model.Fight_model import Fight_model
 from objects.Work import Work
 from model.Dungeon_model import Dungeon_model
+from model.Fight_model import Fight_model
 
 import config
 class User():
