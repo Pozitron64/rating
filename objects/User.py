@@ -13,6 +13,7 @@ from random import choice
 from foto import config_foto
 from objects.Work import Work
 from model.Dungeon_model import Dungeon_model
+from model.Fight_model import Fight_model
 
 import config
 class User():
@@ -436,7 +437,7 @@ class User():
 		if arg == "up":
 			if self.changable_values.dungeon_lvl_now == 1:
 				self.changable_values.dungeon_lvl_now = 5
-			if self.changable_values.dungeon_lvl_now < self.user.dungeon_lvl_max:
+			elif self.changable_values.dungeon_lvl_now < self.user.dungeon_lvl_max:
 				self.changable_values.dungeon_lvl_now += 5
 			else:
 				raise Exception('ты еще не бывал на уровнях ниже')
@@ -444,7 +445,7 @@ class User():
 		elif arg == "down":
 			if self.changable_values.dungeon_lvl_now > 5:
 				self.changable_values.dungeon_lvl_now -= 5
-			if self.changable_values.dungeon_lvl_now <= 5:
+			elif self.changable_values.dungeon_lvl_now <= 5:
 				self.changable_values.dungeon_lvl_now = 1
 			else:
 				raise Exception('Вы не можете подняться выше')
@@ -493,8 +494,18 @@ class User():
 	
 
 	def not_fight_check(self):
-		if self.user.status in ('fight','fight_mob'):
+		try:
+			Fight_model().get(vk_id1=self.user.vk_id)
 			raise Exception('крыса дерется')
+		except Exception as e:
+			if 'крыса дерется' in e.args:
+				raise Exception('крыса дерется')
+		try:
+			Fight_model().get(vk_id2=self.user.vk_id)
+			raise Exception('крыса дерется')
+		except Exception as e:
+			if 'крыса дерется' in e.args:
+				raise Exception('крыса дерется')
 
 
 	def not_name_change_check(self):
@@ -558,8 +569,18 @@ class User():
 				raise Exception('крыса меняет имя')
 			
 		if 'fight' in args:
-			if self.user.status in ('fight','fight_mob'):
+			try:
+				Fight_model().get(vk_id1=self.user.vk_id)
 				raise Exception('крыса дерется')
+			except Exception as e:
+				if 'крыса дерется' in e.args:
+					raise Exception('крыса дерется')
+			try:
+				Fight_model().get(vk_id2=self.user.vk_id)
+				raise Exception('крыса дерется')
+			except Exception as e:
+				if 'крыса дерется' in e.args:
+					raise Exception('крыса дерется')
 			
 	def delete(self):
 		try:

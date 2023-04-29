@@ -11,7 +11,6 @@ from objects.User import User
 
 class Vk_bot:
 
-
 	def __init__(self):
 		GROUP_ID = config.group_id
 		GROUP_TOKEN = config.vkToken
