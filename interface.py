@@ -803,7 +803,7 @@ def lvl_up(user, chat_id):
 
 def health_restored(user, chat_id):
 	msg = 'Здоровье восполнено\n'
-	key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+	key = None
 	photo = None
 
 	out = {
@@ -816,7 +816,7 @@ def health_restored(user, chat_id):
 
 def energy_restored(user, chat_id):
 	msg = 'Энергия восполнена\n'
-	key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+	key = None
 	photo = None
 
 	out = {

@@ -1,10 +1,12 @@
-from random import randint,choice
-from Config.config_mob import mobs
-from Config.Message import messages
-from objects.item import Item
-import math
-a= Item(1)
-print(a)
+import pymysql
+
+# conn = pymysql.connect(
+# 				host="151.248.114.2",
+# 				port=3306,
+# 				user="user",
+# 				password="qwerty123",
+# 				database="main",
+# 		)
 
 
-print(round((1.1+0.1),2))
+

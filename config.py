@@ -3,12 +3,12 @@ user_Token = "vk1.a.qTQXylxU-3InW1LaoRRMNpoXoD3gBFqm7HJGZcQPzN8dbN6jNcmvePLER9EN
 api_version = "5.131"
 
 # Официальная версия
-# vkToken = "vk1.a.HVSHSKN9bez34Ovnxlo_UmybD07TzuhY6JBgWVAiXD79fdKH9ipnF5Ch6-fhGnR4s-L9CxyyCw0wLlh5tug816L29ULIbwXp2z5qkVEQg_aFAp590m4bSG3AuPqnB_G_Zic52-aNksm-7apn3VG2oCGJAuoVPeIkwIkNlpdREVN9Szr1LdyG-R6yikCcnR3vd_6SLIyLI07z-UbxWtelLg"
-# group_id = "216937413"
+vkToken = "vk1.a.HVSHSKN9bez34Ovnxlo_UmybD07TzuhY6JBgWVAiXD79fdKH9ipnF5Ch6-fhGnR4s-L9CxyyCw0wLlh5tug816L29ULIbwXp2z5qkVEQg_aFAp590m4bSG3AuPqnB_G_Zic52-aNksm-7apn3VG2oCGJAuoVPeIkwIkNlpdREVN9Szr1LdyG-R6yikCcnR3vd_6SLIyLI07z-UbxWtelLg"
+group_id = "216937413"
 
 # Для тестов
-vkToken = "vk1.a.J_EYu90y2TGGSdzGqY2UVfdEsjOfUAbM98aHRBLM7-2TiOmQIum6okVKE7FNOgHRpjGTYx3XtvgF8opd_XOUo1lYO-exmjM9sKW1D7CEwMZehd9PNURqKvJbdsfvrP03G_YYeWM1NUN8bF7345RVHk5Hl1wro3uWDto81ajv1iDBI6jfsglAnP_SUyyBYrwXQuXbYyM6kjnbEOppbIc-Yw"
-group_id = "217584897"
+# vkToken = "vk1.a.J_EYu90y2TGGSdzGqY2UVfdEsjOfUAbM98aHRBLM7-2TiOmQIum6okVKE7FNOgHRpjGTYx3XtvgF8opd_XOUo1lYO-exmjM9sKW1D7CEwMZehd9PNURqKvJbdsfvrP03G_YYeWM1NUN8bF7345RVHk5Hl1wro3uWDto81ajv1iDBI6jfsglAnP_SUyyBYrwXQuXbYyM6kjnbEOppbIc-Yw"
+# group_id = "217584897"
 
 album_for_messages = "290686848"
 
