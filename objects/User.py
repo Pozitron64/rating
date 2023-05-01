@@ -212,12 +212,33 @@ class User():
 				return [True,22000]
 			return [False,22000]
 		elif self.user.lvl == 10:
-			if self.user.xp >= 40000:
+			if self.user.xp >= 4880:
 				self.user.lvl+=1
 				self.user.points+=2
 				self.save()
-				return [True,40000]
-			return [False,40000]
+				return [True,48800]
+			return [False,48800]
+		elif self.user.lvl == 11:
+			if self.user.xp >= 106480:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,106480]
+			return [False,106480]
+		elif self.user.lvl == 12:
+			if self.user.xp >= 200000:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,200000]
+			return [False,200000]
+		elif self.user.lvl == 13:
+			if self.user.xp >= 500000:
+				self.user.lvl+=1
+				self.user.points+=2
+				self.save()
+				return [True,500000]
+			return [False,500000]
 		else:
 			return False
 
