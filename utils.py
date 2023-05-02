@@ -121,6 +121,8 @@ def msg_len_check(msg, len):
 def exceptions(vk_session, user, chat_id, exception, dungeon =0):
 	if ('мало здоровья') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("У тебя мало здоровья, чтобы начать бой нужно иметь больше половины"), chat_id)
+	if ('мало здоровья данж') in exception.args:
+		send_some_msg(vk_session, user.user.vk_id, interface.defoult_interface("У тебя мало здоровья, нельзя отправиться в подземелье с 0 хп"), chat_id)
 	if ('крыса дерется') in exception.args:
 		send_some_msg(vk_session, user.user.vk_id, interface.fight_wrong(user, chat_id), chat_id)
 	if ('крыса меняет имя') in exception.args:

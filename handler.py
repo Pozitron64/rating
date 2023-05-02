@@ -801,20 +801,23 @@ async def blackjeck(vk_session, user, event_message, chat_id=None):
 async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('в канализацию',):
 		try:
-			user.not_dungeon_check()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
+			# user.not_
+			# user.not_dungeon_check()
+			# user.not_registration_check()
+			# user.not_fight_check()
+			# user.not_name_change_check()
+			user.not_in_check('registration','dungeon','fight','name_change')
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_prepare(user,chat_id),chat_id)
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 	if event_message.lower() in ('в путь',):
 		try:
-			user.not_dungeon_check()
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
+			# user.not_dungeon_check()
+			# user.not_registration_check()
+			# user.not_fight_check()
+			# user.not_name_change_check()
+			user.not_in_check('registration','dungeon','fight','name_change')
 			dungeon =Dungeon(user,vk_session)
 			dungeon.start()
 			dungeon.Dungeon_model.started = 1
@@ -823,14 +826,14 @@ async def dungeon_menu(vk_session, user, event_message, chat_id=None):
 		except Exception as exception:
 			utils.exceptions(vk_session,user,chat_id,exception)
 
-	if event_message.lower() in ('отменить поход',):
-		try:
-			user.not_registration_check()
-			user.not_fight_check()
-			user.not_name_change_check()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
-		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
+	# if event_message.lower() in ('отменить поход',):
+	# 	try:
+	# 		user.not_registration_check()
+	# 		user.not_fight_check()
+	# 		user.not_name_change_check()
+	# 		utils.send_some_msg(vk_session,user.user.vk_id,interface.street(user,chat_id),chat_id)
+	# 	except Exception as exception:
+	# 		utils.exceptions(vk_session,user,chat_id,exception)
 
 	if event_message.lower() in ('собрать сумку',):
 		try:
@@ -1015,7 +1018,7 @@ async def dungeon(vk_session, user, event_message, chat_id=None):
 			user.not_name_change_check()
 			utils.send_some_msg(vk_session,user.user.vk_id,interface.dungeon_bag2(user,chat_id),chat_id)
 		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception,dungeon)
+			utils.exceptions(vk_session,user,chat_id,exception)
 
 	elif event_message.lower() in ('убрать сумку'):
 		try:

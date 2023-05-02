@@ -20,8 +20,9 @@ class Dungeon():
 		self.user = user
 		# self.message =  messages[random.choice(list(messages.keys()))]
 		self.shop_model = 0
-		self.start()
 
+		self.start()
+		
 
 	def get_dungen_by_id(self,user_id):
 		try:
@@ -35,15 +36,19 @@ class Dungeon():
 			self.Dungeon_model = self.get_dungen_by_id(self.user.user.vk_id)
 			self.room = Room_model().get(id=self.Dungeon_model.id_room)
 		except:
-			self.create_room()
-			
-			Dungeon_model().create(
-			vk_id = self.user.user.vk_id,
-			date_start = datetime.now(),
-			id_room = self.room,
-			id_shop = 0,
-			)
-			self.Dungeon_model = Dungeon_model().get(vk_id = self.user.user.vk_id)
+			if self.user.changable_values.health_now >0:
+				self.create_room()
+				
+				Dungeon_model().create(
+				vk_id = self.user.user.vk_id,
+				date_start = datetime.now(),
+				id_room = self.room,
+				id_shop = 0,
+				started =1,
+				)
+				self.Dungeon_model = Dungeon_model().get(vk_id = self.user.user.vk_id)
+			else:
+				raise Exception('мало здоровья данж')
 
 
 	def create_room(self):
@@ -65,6 +70,7 @@ class Dungeon():
 			self.room.id_message_now= random.choice(list(messages.keys()))
 			self.room.id_message_left = random.choice(list(messages.keys()))
 			self.room.id_message_right =random.choice(list(messages.keys()))
+			self.room.satus_room = 'mob'
 			# self.message = messages[f'{self.room.id_message_now}']
 			# self.room.status_room = self.find_status_room(self.message)
 			self.room.save()
@@ -126,7 +132,7 @@ class Dungeon():
 		if self.room.status_room == 'treasure':
 			items =['энергетик','аптечка']
 			items += [''] * 10
-			money = min(randint(10,30) * self.user.changable_values.dungeon_lvl_now//2,450)
+			money = min(randint(5,20) * self.user.changable_values.dungeon_lvl_now//4,450)
 			item = random.choice(items)
 			count = 1
 
@@ -175,8 +181,8 @@ class Dungeon():
 
 	def trap(self):
 		if self.room.status_room == 'trap':
-			health_damage=ceil(ceil(self.user.user.health_max * self.user.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.7), 2))
-			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.7), 2))
+			health_damage=ceil(ceil(self.user.user.health_max * self.user.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.5), 2))
+			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.5), 2))
 			self.user.changable_values.health_now = max(self.user.changable_values.health_now - health_damage,0)
 			self.user.changable_values.energy_now = max(self.user.changable_values.energy_now - energy_damage,0)
 			if self.user.changable_values.health_now == 0 and self.user.changable_values.injury < 9:
@@ -202,11 +208,6 @@ class Dungeon():
 			if self.user.changable_values.dungeon_lvl_now > 1:
 				self.user.changable_values.dungeon_lvl_now -=1
 				self.next_room()
-				# self.room.id_message_now = random.choice(list(messages.keys()))
-				# self.room.id_message_left = random.choice(list(messages.keys()))
-				# self.room.id_message_right =random.choice(list(messages.keys()))
-				# self.room.status_room = self.find_status_room(self.message)
-				# self.room.checked = 0
 				self.room.save()
 				self.user.save()
 			else:
@@ -223,12 +224,6 @@ class Dungeon():
 				if self.user.user.dungeon_lvl_max < self.user.changable_values.dungeon_lvl_now:
 					self.user.user.dungeon_lvl_max = self.user.changable_values.dungeon_lvl_now
 				self.next_room()
-				# self.room.status_room = self.find_status_room(self.message)
-				# self.user.user.dungeon_lvl_max = max(self.user.user.dungeon_lvl_max,self.user.changable_values.dungeon_lvl_now)
-				# self.room .id_message_now = random.choice(list(messages.keys()))
-				# self.room.id_message_left = random.choice(list(messages.keys()))
-				# self.room.id_message_right =random.choice(list(messages.keys()))
-				# self.room.status_room = self.find_status_room(self.message)
 				self.room.checked = 0
 				self.room.save()
 				self.user.save()
@@ -236,23 +231,7 @@ class Dungeon():
 				raise Exception('Вы не можете подняться ниже')
 		else:
 			raise Exception('Нет лестницы')
-		
 
-	# def cansel(self):
-	# 		if self.Dungeon_model.started == 0:
-	# 			money =self.Dungeon_model.money
-	# 			# money += self.Dungeon_model.count_kit * 150
-	# 			# money += self.Dungeon_model.count_energetik *150
-
-	# 			self.user.inventory.kit+= self.Dungeon_model.count_kit
-	# 			self.user.inventory.energetics += self.Dungeon_model.count_energetik
-
-	# 			self.user.user.money += money
-	# 			self.user.save()
-	# 			self.Dungeon_model.delete_instance()
-	# 			self.room.delete_instance()
-	# 		else:
-	# 			raise Exception('Нельзя отменить уже начатый поход')
 
 
 	def exit(self):
@@ -271,6 +250,11 @@ class Dungeon():
 			self.user.user.money += money
 		else: 
 			money = 0
+			health_damage=ceil(ceil(self.user.user.health_max * self.user.changable_values.hp_multiplier) * round(random.uniform(0.1, 0.5), 2))
+			energy_damage=ceil(ceil(self.user.user.energy_max * self.user.changable_values.energy_multiplier) * round(random.uniform(0.1, 0.5), 2))
+			self.user.changable_values.health_now = max(self.user.changable_values.health_now - health_damage,0)
+			self.user.changable_values.energy_now = max(self.user.changable_values.energy_now - energy_damage,0)
+
 		# else: 
 		# 	multiply = 0.7
 		# 	if self.user.prime_check():

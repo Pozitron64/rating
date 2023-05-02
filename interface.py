@@ -115,7 +115,7 @@ def food_search(user, chat_id):
 def dungeon_menu(user, dungeon, chat_id):
 	msg = f'Канализация({user.changable_values.dungeon_lvl_now} лвл): \n'
 	msg += messasge_left(dungeon) +message_now(dungeon)+ messasge_right(dungeon)
-	msg += '\n' + balnce_dungeon(user) + '\n' + interface_health(user) + interface_energy(user)
+	msg += '\n' + balnce_dungeon(user) + (interface_injury(user) if user.changable_values.injury > 0 else '') + '\n' + interface_health(user) + interface_energy(user)
 	key = keyboard.user_dungeon_menu(dungeon.room.checked, user.changable_values.health_now) if (
 			chat_id == None) else keyboard.chat_dungeon_menu()
 	photo = None
@@ -356,12 +356,12 @@ def dungeon_room(user,dungeon,room,chat_id, item =0, count = 0, money = 0):
 
 
 def dungeon_exit(user, dungeon, money, chat_id):
-	if user.changable_values.health_now > 0:
+	if money > 0:
 		msg = 'О, наш маленький боец! Ты великолепно справился с заданием и вернулся с богатой добычей! Пусть этот успех будет только началом твоих великих подвигов!\n'
 		msg += f'Добыча: \n +{money}🧀'
-	if user.changable_values.health_now <= 0:
-		msg = 'Слава богу, ты вернулся! Жаль, что добыча не полная, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
-		msg += f'Добыча: \n +{money}🧀'
+	if money == 0:
+		msg = 'Слава богу, ты вернулся! Жаль, что без добычи, но ты сделал все, что мог. Отдохни и восстановись, а после можешь попробовать спуститься еще раз. \n'
+		# msg += f'Добыча: \n +{money}🧀'
 	key = keyboard.user_main_menu() if (
 			chat_id == None) else keyboard.chat_dungeon_mob()
 	photo = None
@@ -751,7 +751,7 @@ def inventory(user, chat_id):
 
 def buy(user, chat_id):
 	msg = f'Товар добавлен в ваш инвентарь\n'
-	key = keyboard.user_shop_menu() if not chat_id else keyboard.chat_shop_menu()
+	key = None
 	photo = None
 
 	out = {
@@ -803,7 +803,7 @@ def lvl_up(user, chat_id):
 
 def health_restored(user, chat_id):
 	msg = 'Здоровье восполнено\n'
-	key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+	key = None
 	photo = None
 
 	out = {
@@ -816,7 +816,7 @@ def health_restored(user, chat_id):
 
 def energy_restored(user, chat_id):
 	msg = 'Энергия восполнена\n'
-	key = keyboard.user_inventory_menu() if not chat_id else keyboard.chat_inventory_menu()
+	key = None
 	photo = None
 
 	out = {
@@ -1176,13 +1176,13 @@ def waiting_move_friendly_fight():
 def start_fight(user1, user2):
 	msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n' \
 		  f'Характеристики {user1.user.name}\n' \
-		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier * (10 - user1.changable_values.injury) / 10)} \n ' \
-		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
-		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
+		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier )} \n ' \
+		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier )} \n' \
+		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier )} \n' \
 		  f'Характеристики {user2.user.name}\n' \
-		  f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
-		  f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
-		  f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier * (10 - user2.changable_values.injury) / 10)} \n'
+		  f'&#128298; Урон: {user2.changable_values.damage_now} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier )} \n' \
+		  f'&#10084; Здоровье: {user2.changable_values.health_now} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier )} \n' \
+		  f'&#9889; Энергия: {user2.changable_values.energy_now} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier )} \n'
 	key = keyboard.user_fight_attack_menu()
 	photo = None
 
@@ -1197,9 +1197,9 @@ def start_fight(user1, user2):
 def start_fight_with_mob(user1, mob):
 	msg = f'Бой между {user1.user.name} и {mobs[mob]["name"]} начался\n\n' \
 		  f'-----Характеристики {user1.user.name}\n' \
-		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier * (10 - user1.changable_values.injury) / 10)} \n ' \
-		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
-		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier * (10 - user1.changable_values.injury) / 10)} \n\n' \
+		  f'&#128298; Урон: {user1.changable_values.damage_now} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier )} \n ' \
+		  f'&#10084; Здоровье: {user1.changable_values.health_now} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier )} \n' \
+		  f'&#9889; Энергия: {user1.changable_values.energy_now} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier )} \n\n' \
 		  f'-----Характеристики {mobs[mob]["name"]}\n' \
 		  f'&#128298; Урон: {mobs[mob]["damage"]} / {mobs[mob]["damage"]} \n' \
 		  f'&#10084; Здоровье: {mobs[mob]["hp"]} / {mobs[mob]["hp"]} \n' \
@@ -1218,13 +1218,13 @@ def start_fight_with_mob(user1, mob):
 def start_friendly_fight(user1, user2, fight):
 	msg = f'Бой между {user1.user.name} и {user2.user.name} начался\n\n' \
 		  f'-----Характеристики {user1.user.name}\n' \
-		  f'&#128298; Урон: {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier * (10 - user1.changable_values.injury)/ 10)} \n ' \
-		  f'&#10084; Здоровье: {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier * (10 - user1.changable_values.injury) / 10)} \n' \
-		  f'&#9889; Энергия: {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier * (10 - user1.changable_values.injury) / 10)} \n\n' \
+		  f'&#128298; Урон: {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier)} / {math.ceil(user1.user.damage * user1.changable_values.damage_multiplier )} \n ' \
+		  f'&#10084; Здоровье: {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier)} / {math.ceil(user1.user.health_max * user1.changable_values.hp_multiplier )} \n' \
+		  f'&#9889; Энергия: {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier)} / {math.ceil(user1.user.energy_max * user1.changable_values.energy_multiplier )} \n\n' \
 		  f'-----Характеристики {user2.user.name}\n' \
-		  f'&#128298; Урон: {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
-		  f'&#10084; Здоровье: {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier * (10 - user2.changable_values.injury) / 10)} \n' \
-		  f'&#9889; Энергия: {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier * (10 - user2.changable_values.injury) / 10)} \n'
+		  f'&#128298; Урон: {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier)} / {math.ceil(user2.user.damage * user2.changable_values.damage_multiplier) } \n' \
+		  f'&#10084; Здоровье: {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier)} / {math.ceil(user2.user.health_max * user2.changable_values.hp_multiplier )} \n' \
+		  f'&#9889; Энергия: {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier)} / {math.ceil(user2.user.energy_max * user2.changable_values.energy_multiplier )} \n'
 	key = keyboard.user_fight_attack_menu()
 	photo = None
 
@@ -1481,15 +1481,17 @@ def interface_damage(user):
 
 
 def interface_health(user):
-	msg = f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max * user.changable_values.hp_multiplier * (10-user.changable_values.injury) / 10)}\n" + utils.indecators_view(
+	msg = f"❤ Здоровье: {user.changable_values.health_now}/{math.ceil(user.user.health_max * user.changable_values.hp_multiplier)}\n" + utils.indecators_view(
 		user.changable_values.health_now, math.ceil(user.user.health_max * user.changable_values.hp_multiplier))
 	return msg
 
 
 def interface_energy(user):
-	return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max * user.changable_values.energy_multiplier * (10-user.changable_values.injury) / 10)}\n" + utils.indecators_view(
+	return f"⚡ Энергия: {user.changable_values.energy_now}/{math.ceil(user.user.energy_max * user.changable_values.energy_multiplier)}\n" + utils.indecators_view(
 		user.changable_values.energy_now, math.ceil(user.user.energy_max * user.changable_values.energy_multiplier))
 
+def interface_injury(user):
+	return f"💀Травм: {user.changable_values.injury}"
 
 def balnce(user):
 	return f"💳Баланс: {user.user.money}\n"

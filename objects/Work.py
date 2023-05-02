@@ -90,12 +90,8 @@ class Work():
 
 
 	def status_check(self,user):
-		if user.user.status in ('fight'):
-			raise Exception('крыса дерется')
-		if user.user.status in ('name_setup'):
-			raise Exception('крыса меняет имя')
-		if user.user.status in ('registration'):
-			raise Exception('крыса еще не зарегистрирована')
+		user.not_in_check('registration','dungeon','fight','name_change')
+		
 
 
 	def delete_model(self):

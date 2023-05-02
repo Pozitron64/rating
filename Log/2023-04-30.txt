@@ -1,0 +1,40 @@
+2023-04-30 16:57:56.543784 - (2003, "Can't connect to MySQL server on '151.248.114.2' (timed out)")
+2023-04-30 19:54:48.568418 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:54:52.253828 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:55:00.461017 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:55:16.491509 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:55:28.503988 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:55:51.063707 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:55:54.210384 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:56:03.636794 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:57:18.538589 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:57:53.988771 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 19:58:05.296884 - 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+2023-04-30 20:04:20.301382 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-30 20:04:26.936227 - list index out of range
+2023-04-30 20:04:27.943854 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [306489154, 1, 0]
+2023-04-30 20:04:45.255885 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [306489154, 1, 0]
+2023-04-30 20:04:54.326884 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [306489154, 1, 0]
+2023-04-30 20:04:56.755013 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [306489154, 1, 0]
+2023-04-30 20:04:57.965794 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [-190195384, 1, 0]
+2023-04-30 20:05:03.163338 - <Model: Appearance_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`body`, `t1`.`ears`, `t1`.`mouth`, `t1`.`legs`, `t1`.`weapons`, `t1`.`musket`, `t1`.`tale`, `t1`.`eyes`, `t1`.`fone`, `t1`.`medal` FROM `Appearance_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [306489154, 1, 0]
+2023-04-30 20:10:22.770080 - <Model: ChangableValues_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`health_now`, `t1`.`energy_now`, `t1`.`damage_now`, `t1`.`damage_multiplier`, `t1`.`hp_multiplier`, `t1`.`energy_multiplier`, `t1`.`dungeon_lvl_now`, `t1`.`injury` FROM `ChangableValues_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [222429122, 1, 0]
+2023-04-30 20:12:05.617051 - <Model: ChangableValues_model> instance matching query does not exist:
+SQL: SELECT `t1`.`vk_id`, `t1`.`health_now`, `t1`.`energy_now`, `t1`.`damage_now`, `t1`.`damage_multiplier`, `t1`.`hp_multiplier`, `t1`.`energy_multiplier`, `t1`.`dungeon_lvl_now`, `t1`.`injury` FROM `ChangableValues_model` AS `t1` WHERE (`t1`.`vk_id` = %s) LIMIT %s OFFSET %s
+Params: [352298742, 1, 0]
