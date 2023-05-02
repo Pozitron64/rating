@@ -52,6 +52,10 @@ def doing_foto(user):
 	musket = Image.open(f"foto/Усы/{user.appearance.musket}.png")
 	tale = Image.open(f"foto/Хвост/{user.appearance.tale}.png")
 	eyes = Image.open(f"foto/Глаза/{user.appearance.eyes}.png")
+	if user.user.premium in ('admin', "prime"):
+		crown = Image.open(f"foto/Головной_убор/Корона.png")
+		clothes_1 = Image.open(f"foto/Одежда/Красный_плащ/Красный_плащ_1.png")
+		clothes_2 = Image.open(f"foto/Одежда/Красный_плащ/Красный_плащ_2.png")
 	# if user.appearance.medal != "None":
 	# 	medal = Image.open(f"foto/Медали/{user.appearance.medal}.png")
 
@@ -65,6 +69,10 @@ def doing_foto(user):
 	res.paste(mouth, mask=mouth)
 	res.paste(musket, mask=musket)
 	res.paste(eyes, mask=eyes)
+	if user.user.premium in ('admin', "prime"):
+		res.paste(crown, mask=crown)
+		res.paste(clothes_1, mask=clothes_1)
+		res.paste(clothes_2, mask=clothes_2)
 	res.save("res.jpg")
 	res.close()
 
