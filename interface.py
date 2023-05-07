@@ -98,6 +98,31 @@ def street(user, chat_id):
 	return out
 
 
+def settings(user, chat_id):
+	msg = 'Привет, тех помощь на связи\n'
+	key = keyboard.user_settings_menu() if (
+			chat_id == None) else keyboard.chat_settings_menu()
+	photo = None
+
+	out = {
+		'msg': msg,
+		'key': key,
+		'photo': photo,
+	}
+	return out
+
+
+def referal(user, chat_id):
+	msg = f'💸 Приглашай друзей в игру при помощи ссылки - https://vk.me/club{config.group_id}?ref_source={user.user.vk_id}&ref=fnwc\n' \
+		  f'Если человек перейдет по ссылке, ты получишь 10 хавчика🧀, а если дойдет до 4 уровня крысюка получишь ещё 400 хавчика🧀\n'
+	photo = None
+	out = {
+		'msg': msg,
+		'photo': photo,
+	}
+	return out
+
+
 def food_search(user, chat_id):
 	msg = 'Ну, граждане алкоголики, хулиганы, тунеядцы… Кто хочет сегодня поработать? А?!?\n'
 	key = keyboard.user_taverna_menu() if (

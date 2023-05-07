@@ -6,6 +6,7 @@ import utils
 from model.Fight_model import Fight_model
 from objects.BJ import BlackJack
 from objects.Fight import Fight
+from objects.User import User
 from objects.Work import Work
 from objects.Casino import Casino
 from objects.Dungeon import Dungeon
@@ -157,6 +158,30 @@ async def inventory(vk_session, user, event_message, chat_id=None):
 			utils.exceptions(vk_session,user,chat_id,exception)
 
 
+async def settings(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('настройки⚙',):
+		try:
+			user.not_dungeon_check()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.settings(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
+async def referal(vk_session, user, event_message, chat_id=None):
+	if event_message.lower() in ('реферальная ссылка',):
+		try:
+			user.not_dungeon_check()
+			user.not_registration_check()
+			user.not_fight_check()
+			user.not_name_change_check()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.referal(user,chat_id),chat_id)
+		except Exception as exception:
+			utils.exceptions(vk_session,user,chat_id,exception)
+
+
 async def shop(vk_session, user, event_message, chat_id=None):
 	if event_message.lower() in ('магазин',):
 		try:
@@ -242,13 +267,20 @@ async def buy(vk_session, user, event_message, chat_id=None):
 					utils.exceptions(vk_session,user,chat_id,exception)
 
 
-async def registration(vk_session, user, event_message, chat_id=None):
+async def registration(vk_session, user, event_message, event):
 	if event_message.lower() in ('начать',):
 		try:
 			user.registration()
-			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,chat_id),chat_id)
+			rtu = event.obj.message.get("ref_source")
+			if (rtu != None) and (rtu != user.user.vk_id):
+				user.user.parent_id = int(rtu)
+				user_parent = User(int(rtu))
+				user_parent.give_money(10)
+				user.give_money(100)
+				user.save()
+			utils.send_some_msg(vk_session,user.user.vk_id,interface.name_change(user,event.chat_id),event.chat_id)
 		except Exception as exception:
-			utils.exceptions(vk_session,user,chat_id,exception)
+			utils.exceptions(vk_session,user,event.chat_id,exception)
 
 
 async def name_change(vk_session, user, event_message, chat_id=None):

@@ -166,6 +166,8 @@ class User():
 			if self.user.xp >= 120:
 				self.user.lvl+=1
 				self.user.points+=2
+				if self.user.parent_id != None:
+					User(self.user.parent_id).give_money(400)
 				self.save()
 				return [True,120]
 			return [False,120]

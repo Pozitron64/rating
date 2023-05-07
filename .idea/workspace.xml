@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="5254aaa9-4e15-4c24-8d87-a4b5276731fe" name="Changes" comment="Исправление файта">
-      <change afterPath="$PROJECT_DIR$/foto/Головной_убор/Корона.png" afterDir="false" />
+    <list default="true" id="5254aaa9-4e15-4c24-8d87-a4b5276731fe" name="Changes" comment="Добавление внешки под премиум аккаунт">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bot.py" beforeDir="false" afterPath="$PROJECT_DIR$/bot.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/BaseModel.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/BaseModel.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/res.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/res.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/test.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/handler.py" beforeDir="false" afterPath="$PROJECT_DIR$/handler.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/interface.py" beforeDir="false" afterPath="$PROJECT_DIR$/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/keyboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/keyboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/Character.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/Character.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -162,7 +160,14 @@
       <option name="project" value="LOCAL" />
       <updated>1682767782857</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Добавление внешки под премиум аккаунт">
+      <created>1683021533632</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1683021533632</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -192,7 +197,8 @@
     <MESSAGE value="Синхронизирование" />
     <MESSAGE value="save_result" />
     <MESSAGE value="Исправление файта" />
-    <option name="LAST_COMMIT_MESSAGE" value="Исправление файта" />
+    <MESSAGE value="Добавление внешки под премиум аккаунт" />
+    <option name="LAST_COMMIT_MESSAGE" value="Добавление внешки под премиум аккаунт" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -202,7 +208,17 @@
           <line>86</line>
           <option name="timeStamp" value="29" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/bot.py</url>
+          <line>24</line>
+          <option name="timeStamp" value="34" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <watches-manager>
+      <configuration name="PythonConfigurationType">
+        <watch expression="event" />
+      </configuration>
+    </watches-manager>
   </component>
 </project>

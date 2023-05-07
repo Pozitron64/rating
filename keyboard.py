@@ -169,7 +169,17 @@ def user_my_rat_menu():
 	keyboard.add_button(label="Моя крыса", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_button(label="Инвентарь", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
+	keyboard.add_button(label="Настройки⚙", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
 	keyboard.add_button(label="На улицу", color=VkKeyboardColor.PRIMARY)
+	return keyboard
+
+
+def user_settings_menu():
+	keyboard = VkKeyboard(one_time=False, inline=False)
+	keyboard.add_button(label="Реферальная ссылка", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 
@@ -401,11 +411,20 @@ def chat_clan_menu():
 
 def chat_my_rat_menu():
 	keyboard = VkKeyboard(inline=True)
-	keyboard.add_button(label="Мой крысюк", color=VkKeyboardColor.PRIMARY)
-	keyboard.add_line()
+	keyboard.add_button(label="Мой крысюк", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_button(label="Инвентарь", color=VkKeyboardColor.SECONDARY)
 	keyboard.add_line()
+	keyboard.add_button(label="Настройки⚙", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
 	keyboard.add_button(label="На улицу", color=VkKeyboardColor.NEGATIVE)
+	return keyboard
+
+
+def chat_settings_menu():
+	keyboard = VkKeyboard(inline=True)
+	keyboard.add_button(label="Реферальная ссылка", color=VkKeyboardColor.SECONDARY)
+	keyboard.add_line()
+	keyboard.add_button(label="Моя нора", color=VkKeyboardColor.PRIMARY)
 	return keyboard
 
 

@@ -40,7 +40,7 @@ class Vk_bot:
 						# if "[club216937413|@theratbot] " in msg:
 						# 	msg = msg[27:]
 						user = User(event.message.get("from_id"))
-						await handler.registration(self.vk_session,user,msg,event.chat_id)
+						await handler.registration(self.vk_session,user,msg,event)
 						await handler.my_rat(self.vk_session,user,msg,event.chat_id)
 						await handler.my_hole(self.vk_session,user,msg,event.chat_id)
 						await handler.street(self.vk_session,user,msg,event.chat_id)
@@ -79,6 +79,8 @@ class Vk_bot:
 						await handler.dungeon_bag(self.vk_session,user,msg,event.chat_id)
 						await handler.barber(self.vk_session,user,msg,event.chat_id)
 						await handler.hair_cut(self.vk_session, user, msg, event.chat_id)
+						await handler.settings(self.vk_session, user, msg, event.chat_id)
+						await handler.referal(self.vk_session, user, msg, event.chat_id)
 						# await handler.isGroup(self.vk_session, user, msg, event.chat_id)
 				# 		await handler.pve(self.vk_session, user, msg, event.chat_id)
 						# await handler.pve(self.vk_session, user, msg, event.chat_id)
